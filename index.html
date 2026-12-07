@@ -283,6 +283,89 @@ select:focus { border-color: var(--accent); }
 .subj-score-track { height: 10px; border-radius: 99px; background: var(--surface2); border: 1px solid var(--border); overflow: hidden; }
 .subj-score-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2563EB, #10B981); }
 
+/* Today's 3-Step Routine Card (Choice Overload Relief) */
+.routine-card {
+  background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(124,58,237,0.08));
+  border: 1.5px solid rgba(37,99,235,0.28); border-radius: 18px;
+  padding: 14px 15px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+body.dark .routine-card {
+  background: linear-gradient(135deg, rgba(37,99,235,0.16), rgba(124,58,237,0.16));
+  border-color: rgba(96,165,250,0.34);
+}
+.routine-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 10px;
+}
+.routine-head h3 { margin: 0; font-size: 14.8px; font-weight: 900; letter-spacing: -0.2px; }
+.routine-dday {
+  font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 99px;
+  background: linear-gradient(135deg, #2563EB, #7C3AED); color: #fff; white-space: nowrap;
+}
+.routine-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+}
+.routine-btn {
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 13px; padding: 10px 11px; font-family: inherit; cursor: pointer;
+  text-align: left; transition: all 0.13s; display: flex; flex-direction: column; gap: 3px;
+  min-width: 0;
+}
+.routine-btn:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.14); }
+.routine-btn.urgent { border-color: #F59E0B; background: #FFFBEB; }
+body.dark .routine-btn.urgent { border-color: #D97706; background: #3B1E06; }
+.routine-btn.repeat-hot { border-color: #BE123C; background: #FFF1F2; }
+body.dark .routine-btn.repeat-hot { border-color: #FB7185; background: #4C0519; }
+.routine-btn.done { border-color: var(--ok); }
+.routine-step-lbl {
+  font-size: 10px; font-weight: 900; color: var(--accent); letter-spacing: 0.3px;
+}
+.routine-btn.urgent .routine-step-lbl { color: #B45309; }
+body.dark .routine-btn.urgent .routine-step-lbl { color: #FCD34D; }
+.routine-btn.repeat-hot .routine-step-lbl { color: #BE123C; }
+body.dark .routine-btn.repeat-hot .routine-step-lbl { color: #FDA4AF; }
+.routine-btn b { font-size: 12.8px; font-weight: 900; line-height: 1.3; word-break: keep-all; }
+.routine-btn span {
+  font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.35;
+  word-break: keep-all;
+}
+/* 5-Pair Interleaving Confusion Drill Grid */
+.il-card {
+  background: var(--surface); border: 1.5px solid rgba(124,58,237,0.26);
+  border-radius: 18px; padding: 13px 14px; margin-top: 12px; box-shadow: var(--shadow);
+}
+.il-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px;
+}
+.il-btn {
+  border: 1.5px solid var(--border); background: var(--surface2); color: var(--text);
+  border-radius: 12px; padding: 10px 11px; font-family: inherit; cursor: pointer;
+  text-align: left; transition: all 0.13s; position: relative; display: flex; flex-direction: column; gap: 3px;
+}
+.il-btn:hover { border-color: var(--violet); background: var(--surface); transform: translateY(-1px); }
+.il-btn.wide { grid-column: 1 / -1; }
+.il-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.il-btn b { font-size: 12.8px; font-weight: 900; word-break: keep-all; }
+.il-tag {
+  font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+  background: var(--violet-bg); color: var(--violet); white-space: nowrap; flex-shrink: 0;
+}
+.il-btn small { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.35; word-break: keep-all; }
+/* Compare table 1-tap cellophane mode */
+.cmp-tape {
+  width: 100%; border: 1.5px dashed #D97706; background: #FEF3C7; color: #92400E;
+  border-radius: 9px; padding: 8px 9px; font-family: inherit; font-size: 12.5px; font-weight: 800;
+  cursor: pointer; text-align: center; transition: all 0.13s; word-break: keep-all;
+}
+body.dark .cmp-tape { background: #451A03; color: #FDE68A; border-color: #D97706; }
+.cmp-tape.open {
+  border: 1.5px solid var(--ok); background: var(--ok-bg); color: var(--ok); text-align: left;
+}
+@media (max-width: 620px) {
+  .routine-grid { grid-template-columns: 1fr; }
+  .il-grid { grid-template-columns: 1fr; }
+}
+
 /* Quick Cheat Launch Banner */
 .cheat-banner {
   background: linear-gradient(135deg, #1E3A8A 0%, #0F766E 100%);
@@ -856,6 +939,31 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
       </div>
     </div>
 
+    <!-- Today's 3-Step Pass Routine Card (P1-5 Choice Overload Relief) -->
+    <div class="routine-card">
+      <div class="routine-head">
+        <h3>📌 오늘의 합격 3단계 루틴</h3>
+        <span class="routine-dday" id="routineDday">D-54 · 2027.01.30</span>
+      </div>
+      <div class="routine-grid">
+        <button class="routine-btn" id="routineStep1" onclick="runRoutineStep1()">
+          <div class="routine-step-lbl">STEP 1 · 망각 차단</div>
+          <b id="routineStep1Title">📅 오늘 복습</b>
+          <span id="routineStep1Sub">신규 60:20:20 추천 15Q</span>
+        </button>
+        <button class="routine-btn" id="routineStep2" onclick="runRoutineStep2()">
+          <div class="routine-step-lbl">STEP 2 · 오늘 진도</div>
+          <b id="routineStep2Title">🧠 1장 백지→실전</b>
+          <span id="routineStep2Sub">미완료 다음 장 자동 연결</span>
+        </button>
+        <button class="routine-btn" id="routineStep3" onclick="runRoutineStep3()">
+          <div class="routine-step-lbl">STEP 3 · 약점 격파</div>
+          <b id="routineStep3Title">🎯 안전법 4지선다 20Q</b>
+          <span id="routineStep3Sub">60% 배점 · 미풀이 우선</span>
+        </button>
+      </div>
+    </div>
+
     <!-- Busan Metro BTC 50-Min Real Mock Exam + Killer 90 Banner -->
     <div class="mock-banner">
       <h3>🏆 부산교통공사(BTC) 실전 50분 모의고사 & 복기 킬러팩</h3>
@@ -912,7 +1020,7 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
       </div>
       <div class="select-row">
         <select id="setSelect" onchange="state.selectedSet=this.value;updateDashboard()">
-          <option value="all">📚 선택한 법령 전체 세트 (30세트 · 771문항)</option>
+          <option value="all">📚 선택한 법령 전체 세트 (33세트 · 861문항)</option>
         </select>
         <select id="cntSelect" style="flex:0 0 135px;min-width:130px" onchange="state.roundSize=parseInt(this.value,10)">
           <option value="10">⚡ 10문제 (3분)</option>
@@ -968,16 +1076,44 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
         <div class="mode-desc">기간·금액·속도·비율·거리 숫자만 골라 집중 암기!</div>
       </div>
       <div class="mode-card sci" onclick="startCompareMode()">
-        <span class="mode-tag">15개 표</span>
+        <span class="mode-tag" id="cmpCountTag">15개 표</span>
         <span class="mode-ico">⚖️</span>
         <div class="mode-title">비교표 채우기</div>
-        <div class="mode-desc">철도 vs 도시철도 · 면허 vs 관제 나란히 교차 비교!</div>
+        <div class="mode-desc">철도 vs 도시철도 · 면허 vs 관제 나란히 비교 (타이핑/셀로판지 + SRS)!</div>
       </div>
       <div class="mode-card sci" onclick="startBlurtMode()">
         <span class="mode-tag" id="blurtCountTag">18장 · 211카드</span>
         <span class="mode-ico">🧠</span>
         <div class="mode-title">5단계 백지 복원 체크리스트</div>
         <div class="mode-desc">조문 완전체 211카드! 훅 → 함정 칩 → 초성 → 셀로판지 → 실전퀴즈 + 🔊음성</div>
+      </div>
+    </div>
+
+    <!-- 5-Pair Interleaving High-Confusion Drill (Brunmair & Richter 2019) -->
+    <div class="il-card">
+      <div class="section-label" style="margin-bottom:2px">4. 🔀 5대 헷갈림 교차 함정 드릴 (유사 범주 집중 변별)</div>
+      <div style="font-size:11.8px;color:var(--muted);font-weight:700">표면이 비슷해 시험장에서 가장 많이 섞이는 쌍만 1:1 교대 출제! (위 문항 수 설정 반영)</div>
+      <div class="il-grid">
+        <button class="il-btn" onclick="startInterleaveDrill('rules_vs')">
+          <div class="il-head"><b>🚇 도규 vs 🚄 철규</b><span class="il-tag" id="ilCnt_rules_vs">0문항</span></div>
+          <small>상설/상치 · 한계 · 접근/오너라 · 지도통신/지도식</small>
+        </button>
+        <button class="il-btn" onclick="startInterleaveDrill('lic_vs_ctrl')">
+          <div class="il-head"><b>🚆 운전면허 vs 📡 관제자격</b><span class="il-tag" id="ilCnt_lic_vs_ctrl">0문항</span></div>
+          <small>시간·교수·과락 · 2월 vs 15일 · 20h vs 40h</small>
+        </button>
+        <button class="il-btn" onclick="startInterleaveDrill('penalty')">
+          <div class="il-head"><b>⚖️ 과태료 · 벌칙 · 정지 · 과징금</b><span class="il-tag" id="ilCnt_penalty">0문항</span></div>
+          <small>징역·벌금·과태료·과징금·업무정지·별표6 차수</small>
+        </button>
+        <button class="il-btn" onclick="startInterleaveDrill('accident')">
+          <div class="il-head"><b>🚨 사고 · 준사고 · 장애 · 보고</b><span class="il-tag" id="ilCnt_accident">0문항</span></div>
+          <small>정의 기준 · 즉시/초기/의무/자율보고 · 조사위</small>
+        </button>
+        <button class="il-btn wide" onclick="startInterleaveDrill('med_alc')">
+          <div class="il-head"><b>🧪 신체 · 적성 · 음주(0.02/0.03%) · 위해물품 kPa</b><span class="il-tag" id="ilCnt_med_alc">0문항</span></div>
+          <small>신체·적성검사 · 음주/약물 직무 기준 · 위험물·보안검색·kPa</small>
+        </button>
       </div>
     </div>
   </div>
@@ -1136,13 +1272,15 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
       <button class="icon-btn" onclick="goTab('home')">← 홈으로</button>
       <div class="play-pills">
         <span class="pill" id="cmpCounter">1 / 15</span>
+        <span class="pill" id="cmpHistBadge" style="font-size:11.2px;padding:3px 9px">미실시</span>
       </div>
     </div>
     <div class="card" style="padding:14px 16px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
         <span class="law-tag all" id="cmpLawTag">3대 법령 교차비교</span>
-        <div style="display:flex;gap:6px">
-          <button class="icon-btn" onclick="toggleCompareHints()">💡 초성 힌트 보기</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="icon-btn" id="btnCmpTapMode" onclick="toggleCompareTapMode()" title="타이핑 없이 탭해서 정답 확인">👁️ 셀로판지 모드</button>
+          <button class="icon-btn" id="btnCmpHint" onclick="toggleCompareHints()">💡 초성 힌트 보기</button>
           <select id="cmpSelect" style="min-width:150px;padding:6px 9px;font-size:12px" onchange="loadCompareTable(parseInt(this.value,10))"></select>
         </div>
       </div>
@@ -1155,6 +1293,10 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
         <div class="feedback-body" id="cmpFbBody"></div>
       </div>
       <button class="primary-btn" id="btnCmpGrade" onclick="gradeCompareTable()">✅ 이 비교표 전체 채점하기</button>
+      <div class="btn-row hidden" id="cmpTapActions" style="margin-top:0">
+        <button class="primary-btn" style="background:linear-gradient(135deg,#059669,#10B981)" onclick="saveCompareSelfGrade(true)">✅ 전부 떠올림 (SRS 진급)</button>
+        <button class="secondary-btn" style="color:var(--bad);border-color:var(--bad)" onclick="saveCompareSelfGrade(false)">🔴 일부 놓침 (내일 복습)</button>
+      </div>
       <div class="btn-row">
         <button class="secondary-btn" onclick="prevCompareTable()">← 이전 표</button>
         <button class="secondary-btn" onclick="nextCompareTable()">다음 표 →</button>
@@ -1443,7 +1585,8 @@ function defaultProfile() {
     starCleared: {},    // id -> ts
     srs: {},            // id -> {box: 1..5, due: ms, ts: ms}
     notes: {},          // id -> {text: str, ts: ms}
-    blurt: {},          // sheetId -> {missed: [idx...], pct: int, best: int, runs: int, scratch: str, ts: ms}
+    blurt: {},          // sheetId -> {missed: [idx...], pct: int, best: int, runs: int, srsBox, due, scratch: str, ts: ms}
+    cmp: {},            // cmpId -> {pct: int, best: int, runs: int, srsBox: 1..5, due: ms, ts: ms}
     sound: true, dark: false,
     updatedAt: 0
   };
@@ -1457,6 +1600,7 @@ function loadProfile() {
     if (!p.srs) p.srs = {};
     if (!p.notes) p.notes = {};
     if (!p.blurt) p.blurt = {};
+    if (!p.cmp) p.cmp = {};
     if (!p.wrongHist) p.wrongHist = {};
     if (!p.repeatCleared) p.repeatCleared = {};
     if (!p.repeatStreak) p.repeatStreak = {};
@@ -1509,10 +1653,13 @@ const state = {
   timeScore: 0,
   timePaused: false,
   lastBlurtQuiz: null,
+  lastInterleave: null,
   timerHandle: null,
   advanceTimer: null,
   cmpIdx: 0,
   cmpHintsVisible: false,
+  cmpTapMode: false,
+  cmpOpenCells: {},
   cmpGraded: false
 };
 
@@ -1663,6 +1810,27 @@ function mergeProfiles(local, remote) {
         srsBox: newer.srsBox !== undefined ? newer.srsBox : (older.srsBox || 0),
         due: newer.due !== undefined ? newer.due : (older.due || 0),
         scratch: newer.scratch !== undefined ? newer.scratch : (older.scratch || ""),
+        ts: Math.max(a.ts || 0, b.ts || 0)
+      };
+    }
+  });
+
+  // Merge comparison tables SRS records
+  const allCmp = new Set([...Object.keys(local.cmp || {}), ...Object.keys(remote.cmp || {})]);
+  allCmp.forEach(id => {
+    const a = local.cmp && local.cmp[id];
+    const b = remote.cmp && remote.cmp[id];
+    if (a && !b) m.cmp[id] = a;
+    else if (b && !a) m.cmp[id] = b;
+    else if (a && b) {
+      const newer = (a.ts || 0) >= (b.ts || 0) ? a : b;
+      const older = newer === a ? b : a;
+      m.cmp[id] = {
+        pct: newer.pct || 0,
+        best: Math.max(a.best || 0, b.best || 0),
+        runs: Math.max(a.runs || 0, b.runs || 0),
+        srsBox: newer.srsBox !== undefined ? newer.srsBox : (older.srsBox || 0),
+        due: newer.due !== undefined ? newer.due : (older.due || 0),
         ts: Math.max(a.ts || 0, b.ts || 0)
       };
     }
@@ -2050,6 +2218,267 @@ function updateDashboard() {
       ? (blurtPerfect === BLURT_DATA.length ? "18/18 정복!" : `${blurtDone}/${BLURT_DATA.length} 진행`)
       : `${BLURT_DATA.length}장 · ${BLURT_DATA.reduce((a, s) => a + s.items.length, 0)}카드`;
   }
+
+  // Compare Tables SRS badge (keeps fresh DOM text "15개 표")
+  const cmpDone = COMPARE_DATA.filter(t => profile.cmp && profile.cmp[t.id] && profile.cmp[t.id].runs > 0).length;
+  const cmpPerfect = COMPARE_DATA.filter(t => profile.cmp && profile.cmp[t.id] && profile.cmp[t.id].runs > 0 && profile.cmp[t.id].pct === 100).length;
+  const dueCmpCnt = getDueCompareCount();
+  const cmpTagEl = document.getElementById("cmpCountTag");
+  if (dueCmpCnt > 0) {
+    cmpTagEl.textContent = `⏰ 복습 ${dueCmpCnt}개`;
+    cmpTagEl.style.background = "#FEF3C7";
+    cmpTagEl.style.color = "#B45309";
+  } else {
+    cmpTagEl.style.background = "";
+    cmpTagEl.style.color = "";
+    cmpTagEl.textContent = cmpDone
+      ? (cmpPerfect === COMPARE_DATA.length ? "15/15 정복!" : `${cmpDone}/${COMPARE_DATA.length} 진행`)
+      : `${COMPARE_DATA.length}개 표`;
+  }
+
+  // 5-Pair Interleaving Drill live counts
+  Object.keys(INTERLEAVE_CLUSTERS).forEach(key => {
+    const el = document.getElementById(`ilCnt_${key}`);
+    if (el) el.textContent = getInterleavePool(key).total + "문항";
+  });
+
+  // Today's 3-Step Routine Card (D-Day + smart recommendations)
+  updateTodayRoutineUI(dueIds.length, dueBlurtCnt, dueCmpCnt);
+}
+
+// === Today's 3-Step Routine (P1-5 Choice Overload Relief) ===
+function getExamDdayLabel() {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const exam = new Date(2027, 0, 30); // 2027-01-30(토) 부산교통공사 BTC 입교시험
+  const diff = Math.round((exam.getTime() - today.getTime()) / 86400000);
+  if (diff > 0) return `D-${diff} · 2027.01.30`;
+  if (diff === 0) return "D-DAY · 합격 기원! 🔥";
+  return `D+${Math.abs(diff)} · 2027.01.30`;
+}
+
+function getNextBlurtSheetIdx() {
+  for (let i = 0; i < BLURT_DATA.length; i++) {
+    const rec = profile.blurt && profile.blurt[BLURT_DATA[i].id];
+    if (!rec || !rec.runs || rec.pct < 100) return i;
+  }
+  // All 18 sheets 100% mastered -> pick earliest due date for maintenance
+  let bestIdx = 0, minDue = Infinity;
+  BLURT_DATA.forEach((s, i) => {
+    const d = (profile.blurt && profile.blurt[s.id] && profile.blurt[s.id].due) || 0;
+    if (d < minDue) { minDue = d; bestIdx = i; }
+  });
+  return bestIdx;
+}
+
+function updateTodayRoutineUI(dueSrs, dueBlurt, dueCmp) {
+  document.getElementById("routineDday").textContent = getExamDdayLabel();
+
+  // STEP 1: Today's Review (SRS + Blurt + Compare)
+  const s1Btn = document.getElementById("routineStep1");
+  const totalDue = dueSrs + dueBlurt + dueCmp;
+  s1Btn.classList.toggle("urgent", totalDue > 0);
+  s1Btn.classList.toggle("done", totalDue === 0 && Object.keys(profile.srs || {}).length > 0);
+  if (totalDue > 0) {
+    const parts = [];
+    if (dueSrs > 0) parts.push(`SRS ${dueSrs}`);
+    if (dueBlurt > 0) parts.push(`백지 ${dueBlurt}장`);
+    if (dueCmp > 0) parts.push(`비교표 ${dueCmp}`);
+    document.getElementById("routineStep1Title").textContent = dueSrs > 0
+      ? `📅 SRS 복습 (${Math.min(dueSrs, 20)}Q)`
+      : (dueBlurt > 0 ? `⏰ 백지 복습 (${dueBlurt}장)` : `⚖️ 비교표 복습 (${dueCmp}개)`);
+    document.getElementById("routineStep1Sub").textContent = `대기: ${parts.join(" · ")}`;
+  } else {
+    document.getElementById("routineStep1Title").textContent = "📅 오늘 복습 완료!";
+    document.getElementById("routineStep1Sub").textContent = "신규 60:20:20 추천 15Q →";
+  }
+
+  // STEP 2: Next incomplete blurt chapter (1~4단계 -> Lv.5 실전퀴즈)
+  const nextIdx = getNextBlurtSheetIdx();
+  const sheet = BLURT_DATA[nextIdx];
+  const sRec = profile.blurt && profile.blurt[sheet.id];
+  const shortTitle = sheet.title.replace(/^★\s*/, "").split("(")[0].trim();
+  const clipped = shortTitle.length > 15 ? shortTitle.slice(0, 15) + "…" : shortTitle;
+  document.getElementById("routineStep2Title").textContent = `🧠 ${nextIdx + 1}장 ${clipped}`;
+  if (!sRec || !sRec.runs) {
+    document.getElementById("routineStep2Sub").textContent = `미실시 (${sheet.items.length}카드) · 1~4→실전`;
+  } else if (sRec.pct < 100) {
+    const mLen = (sRec.missed && sRec.missed.length) || 0;
+    document.getElementById("routineStep2Sub").textContent = `최근 ${sRec.pct}% · 🔴${mLen}개 집중 보강`;
+  } else {
+    document.getElementById("routineStep2Sub").textContent = "18장 정복! 다음 점검 장 →";
+  }
+
+  // STEP 3: Repeat Wrongs (if any) OR Safety Law 4-Choice 20Q (60% exam weight)
+  const s3Btn = document.getElementById("routineStep3");
+  const allRep = getRepeatWrongIds();
+  const quizRepCnt = allRep.filter(id => OX_MAP[id] || MC_MAP[id] || CLOZE_MAP[id]).length;
+  s3Btn.classList.toggle("repeat-hot", allRep.length > 0);
+  if (quizRepCnt > 0) {
+    document.getElementById("routineStep3Title").textContent = `🔁 상습오답 (${quizRepCnt}Q)`;
+    document.getElementById("routineStep3Sub").textContent = "2연속 정답으로 졸업 도전!";
+  } else if (allRep.length > 0) {
+    document.getElementById("routineStep3Title").textContent = `🔁 상습 백지 (${allRep.length}개)`;
+    document.getElementById("routineStep3Sub").textContent = "상습오답함 바로 복원 →";
+  } else {
+    document.getElementById("routineStep3Title").textContent = "🎯 안전법 4지선다 20Q";
+    document.getElementById("routineStep3Sub").textContent = "60% 핵심 배점 · 미풀이 우선";
+  }
+}
+
+function runRoutineStep1() {
+  if (getDueSrsIds().length > 0) {
+    startSrsReview();
+    return;
+  }
+  const dueBlurtIdx = BLURT_DATA.findIndex(s => isBlurtSheetDue(s.id));
+  if (dueBlurtIdx >= 0) {
+    blurtState.idx = dueBlurtIdx;
+    startBlurtMode();
+    setBlurtLevel(3); // Jump straight into Lv.3 초성 recall for due review
+    return;
+  }
+  const dueCmpIdx = COMPARE_DATA.findIndex(t => isCompareTableDue(t.id));
+  if (dueCmpIdx >= 0) {
+    state.cmpIdx = dueCmpIdx;
+    startCompareMode();
+    return;
+  }
+  startSrsReview();
+}
+
+function runRoutineStep2() {
+  const nextIdx = getNextBlurtSheetIdx();
+  const sheet = BLURT_DATA[nextIdx];
+  const rec = profile.blurt && profile.blurt[sheet.id];
+  const hasMissed = !!(rec && Array.isArray(rec.missed) && rec.missed.length > 0);
+  stopTimers();
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById("navTabs").classList.add("hidden");
+  document.getElementById("viewBlurt").classList.remove("hidden");
+  loadBlurtSheet(nextIdx, hasMissed, false);
+}
+
+function startSafetyFocus20() {
+  const safetyAll = MC_DATA.filter(c => c.law === "safety");
+  const unseen = shuffle(safetyAll.filter(c => !profile.srs[c.id]));
+  const seen = shuffle(safetyAll.filter(c => !!profile.srs[c.id]));
+  const picked = unseen.concat(seen).slice(0, 20);
+  launchSession("safety_20", picked.map(item => ({ type: "mc", item, options: buildMcOptions(item) })));
+}
+
+function runRoutineStep3() {
+  const allRep = getRepeatWrongIds();
+  const quizRep = allRep.filter(id => OX_MAP[id] || MC_MAP[id] || CLOZE_MAP[id]);
+  if (quizRep.length > 0) startRepeatDrill();
+  else if (allRep.length > 0) goTab("repeat");
+  else startSafetyFocus20();
+}
+
+// === 5-Pair Interleaving High-Confusion Drill (Brunmair & Richter 2019) ===
+const INTERLEAVE_CLUSTERS = {
+  rules_vs: {
+    name: "🔀 도규 vs 철규 교차 드릴",
+    build() {
+      const re = /상설|상치|건축한계|차량한계|접근|오너라|지도통신|지도식|폐색|전령|퇴행|무인|서행|시계|입환|제동|정거장|노면전차|신호|전호|표지/;
+      const all = MC_DATA.map(item => ({ type: "mc", item })).concat(OX_DATA.map(item => ({ type: "ox", item })));
+      const urban = all.filter(x => x.item.law === "urban" && ([14,15,16,17,31].includes(x.item.setId) || re.test(x.item.q + " " + x.item.exp)));
+      const rail = all.filter(x => x.item.law === "rail" && ([4,5,6,7,8,9,32].includes(x.item.setId) || re.test(x.item.q + " " + x.item.exp)));
+      return { a: urban, b: rail };
+    }
+  },
+  lic_vs_ctrl: {
+    name: "🔀 운전면허 vs 관제자격 교차 드릴",
+    build() {
+      const all = MC_DATA.map(item => ({ type: "mc", item })).concat(OX_DATA.map(item => ({ type: "ox", item })));
+      const lic = all.filter(x => x.item.law === "safety" && ([20, 21].includes(x.item.setId) || (x.item.setId >= 29 && /운전면허|운전업무수행|제2종|디젤차량|고속철도차량|노면전차\s*운전|실무수습/.test(x.item.q) && !/관제/.test(x.item.q))));
+      const ctrl = all.filter(x => x.item.law === "safety" && (x.item.setId === 22 || (x.item.setId >= 29 && /관제자격|관제업무|관제교육|철도교통관제/.test(x.item.q))));
+      return { a: lic, b: ctrl };
+    }
+  },
+  penalty: {
+    name: "🔀 과태료·벌칙·정지·과징금 교차 드릴",
+    build() {
+      const reFine = /과태료|과징금|시·도지사|별표\s*6/;
+      const reCrim = /징역|벌금|벌칙|양벌|업무정지|효력정지|자격정지|면허정지|면허취소|자격취소/;
+      const all = MC_DATA.map(item => ({ type: "mc", item })).concat(OX_DATA.map(item => ({ type: "ox", item })));
+      const a = [], b = [];
+      all.forEach(x => {
+        const txt = x.item.q + " " + x.item.exp;
+        if (reFine.test(txt)) a.push(x);
+        else if (x.item.setId === 28 || reCrim.test(txt)) b.push(x);
+      });
+      return { a, b };
+    }
+  },
+  accident: {
+    name: "🔀 사고·준사고·장애·보고 교차 드릴",
+    build() {
+      const reDef = /철도사고|철도준사고|준사고|운행장애|소훼|탈선|충돌|파괴|중상자|사망자/;
+      const reRep = /즉시보고|초기보고|의무보고|자율보고|사고조사|항공·철도사고조사|비밀보장|면책/;
+      const all = MC_DATA.map(item => ({ type: "mc", item })).concat(OX_DATA.map(item => ({ type: "ox", item })));
+      const a = [], b = [];
+      all.forEach(x => {
+        const txt = x.item.q + " " + x.item.exp;
+        if (x.item.setId === 26 || reRep.test(txt)) b.push(x);
+        else if (reDef.test(txt)) a.push(x);
+      });
+      return { a, b };
+    }
+  },
+  med_alc: {
+    name: "🔀 신체·적성·음주·위해물품 교차 드릴",
+    build() {
+      const reMed = /신체검사|적성검사|시력|청력|색각|간질|뇌전증|당뇨|혈압|정신질환/;
+      const reAlc = /혈중알코올|알코올|음주|0\.02|0\.03|마약|약물|위해물품|위험물|kPa|킬로파스칼|보안검색|고압가스|폭발성|인화성/;
+      const all = MC_DATA.map(item => ({ type: "mc", item })).concat(OX_DATA.map(item => ({ type: "ox", item })));
+      const a = [], b = [];
+      all.forEach(x => {
+        const txt = x.item.q + " " + x.item.exp;
+        if (reMed.test(txt)) a.push(x);
+        else if (reAlc.test(txt)) b.push(x);
+      });
+      return { a, b };
+    }
+  }
+};
+
+function interleaveTwo(listA, listB, limit) {
+  const a = shuffle(listA), b = shuffle(listB);
+  const out = [], seen = new Set();
+  const maxLen = Math.max(a.length, b.length);
+  for (let i = 0; i < maxLen && out.length < limit; i++) {
+    if (i < a.length && !seen.has(a[i].item.id)) { seen.add(a[i].item.id); out.push(a[i]); }
+    if (out.length >= limit) break;
+    if (i < b.length && !seen.has(b[i].item.id)) { seen.add(b[i].item.id); out.push(b[i]); }
+  }
+  return out;
+}
+
+const _ilCache = {};
+function getInterleavePool(key) {
+  if (!_ilCache[key]) {
+    const def = INTERLEAVE_CLUSTERS[key];
+    if (!def) return { a: [], b: [], total: 0 };
+    const built = def.build();
+    const ids = new Set(built.a.concat(built.b).map(x => x.item.id));
+    _ilCache[key] = { a: built.a, b: built.b, total: ids.size };
+  }
+  return _ilCache[key];
+}
+
+function startInterleaveDrill(key) {
+  const pool = getInterleavePool(key);
+  const limit = state.roundSize || 20;
+  const raw = interleaveTwo(pool.a, pool.b, limit);
+  if (!raw.length) { alert("해당 교차 드릴 문항이 없습니다."); return; }
+  const queue = raw.map(x => x.type === "mc"
+    ? { type: "mc", item: x.item, options: buildMcOptions(x.item) }
+    : { type: "ox", item: x.item });
+  state.lastInterleave = key;
+  launchSession("interleave", queue);
 }
 
 function setLaw(law) {
@@ -2857,39 +3286,84 @@ function quitGame() {
   else goTab("home");
 }
 
-// === Cross-Law Comparison Table Mode ===
+// === Cross-Law Comparison Table Mode (Typing + 1-Tap Cellophane + SRS) ===
+function isCompareTableDue(cmpId) {
+  const rec = profile.cmp && profile.cmp[cmpId];
+  return !!(rec && rec.runs > 0 && rec.due && rec.due <= Date.now());
+}
+function getDueCompareCount() {
+  return COMPARE_DATA.filter(t => isCompareTableDue(t.id)).length;
+}
+function populateCompareSelect() {
+  const sel = document.getElementById("cmpSelect");
+  sel.innerHTML = COMPARE_DATA.map((t, i) => {
+    const rec = profile.cmp && profile.cmp[t.id];
+    const isDue = isCompareTableDue(t.id);
+    let st = "미실시";
+    if (rec && rec.runs > 0) {
+      st = (isDue ? "⏰" : "") + (rec.pct === 100 ? "✅100%" : `${rec.pct}%`);
+    }
+    return `<option value="${i}">${i + 1}. [${st}] ${escapeHtml(t.title)}</option>`;
+  }).join("");
+  sel.value = state.cmpIdx;
+}
+function refreshCompareHeaderMeta() {
+  const tbl = COMPARE_DATA[state.cmpIdx];
+  const rec = profile.cmp && profile.cmp[tbl.id];
+  populateCompareSelect();
+  const hb = document.getElementById("cmpHistBadge");
+  if (rec && rec.runs > 0) {
+    let revNote = "";
+    if (rec.due) {
+      if (rec.due <= Date.now()) revNote = " · ⏰ 오늘 복습!";
+      else revNote = ` · ${Math.max(1, Math.ceil((rec.due - Date.now()) / 86400000))}일 후 복습`;
+    }
+    hb.textContent = (rec.pct === 100 ? `✅ 100% (${rec.runs}회)` : `최근 ${rec.pct}%`) + revNote;
+    if (rec.due && rec.due <= Date.now()) {
+      hb.style.background = "#FEF3C7"; hb.style.color = "#B45309"; hb.style.borderColor = "#D97706";
+    } else {
+      hb.style.background = rec.pct === 100 ? "var(--ok-bg)" : "var(--bad-bg)";
+      hb.style.color = rec.pct === 100 ? "var(--ok)" : "var(--bad)";
+      hb.style.borderColor = rec.pct === 100 ? "var(--ok)" : "var(--bad)";
+    }
+  } else {
+    hb.textContent = "미실시";
+    hb.style.background = ""; hb.style.color = ""; hb.style.borderColor = "";
+  }
+}
+
 function startCompareMode() {
   stopTimers();
   ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
   document.getElementById("navTabs").classList.add("hidden");
   document.getElementById("viewCompare").classList.remove("hidden");
-
-  const sel = document.getElementById("cmpSelect");
-  sel.innerHTML = COMPARE_DATA.map((t, i) => `<option value="${i}">${i + 1}. ${escapeHtml(t.title)}</option>`).join("");
   loadCompareTable(state.cmpIdx || 0);
 }
 
-function loadCompareTable(idx) {
-  state.cmpIdx = (idx + COMPARE_DATA.length) % COMPARE_DATA.length;
-  state.cmpHintsVisible = false;
-  state.cmpGraded = false;
+function renderCompareTableBody() {
   const tbl = COMPARE_DATA[state.cmpIdx];
-  document.getElementById("cmpSelect").value = state.cmpIdx;
-  document.getElementById("cmpCounter").textContent = `${state.cmpIdx + 1} / ${COMPARE_DATA.length}`;
-  document.getElementById("cmpLawTag").textContent = LAW_LABELS[tbl.law] || "교차비교";
-  document.getElementById("cmpTitle").textContent = tbl.title;
-  document.getElementById("cmpFeedback").className = "feedback";
-  document.getElementById("btnCmpGrade").textContent = "✅ 이 비교표 전체 채점하기";
-  document.getElementById("btnCmpGrade").disabled = false;
+  const tapBtn = document.getElementById("btnCmpTapMode");
+  tapBtn.textContent = state.cmpTapMode ? "⌨️ 타이핑 모드" : "👁️ 셀로판지 모드";
+  tapBtn.classList.toggle("synced", !!state.cmpTapMode);
+  document.getElementById("btnCmpGrade").classList.toggle("hidden", !!state.cmpTapMode);
+  document.getElementById("cmpTapActions").classList.toggle("hidden", !state.cmpTapMode);
 
   let html = `<thead><tr>${tbl.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>`;
   tbl.rows.forEach((row, rIdx) => {
     html += `<tr><td class="cmp-row-lbl">${escapeHtml(row[0])}</td>`;
     for (let cIdx = 1; cIdx < row.length; cIdx++) {
-      html += `<td>
-        <input type="text" class="cmp-cell-input" data-r="${rIdx}" data-c="${cIdx}" placeholder="직접 입력" autocomplete="off">
-        <div class="cmp-cell-ans hidden" id="cmpAns_${rIdx}_${cIdx}"></div>
-      </td>`;
+      const cell = row[cIdx];
+      if (state.cmpTapMode) {
+        const isOpen = !!state.cmpOpenCells[`${rIdx}_${cIdx}`];
+        const lbl = isOpen ? cell.ans : (state.cmpHintsVisible ? cell.hint : "? (탭해서 확인)");
+        html += `<td><button class="cmp-tape${isOpen ? " open" : ""}" onclick="tapCompareCell(${rIdx},${cIdx})">${escapeHtml(lbl)}</button></td>`;
+      } else {
+        const ph = state.cmpHintsVisible ? cell.hint : "직접 입력";
+        html += `<td>
+          <input type="text" class="cmp-cell-input" data-r="${rIdx}" data-c="${cIdx}" placeholder="${escapeHtml(ph)}" autocomplete="off">
+          <div class="cmp-cell-ans hidden" id="cmpAns_${rIdx}_${cIdx}"></div>
+        </td>`;
+      }
     }
     html += `</tr>`;
   });
@@ -2897,13 +3371,98 @@ function loadCompareTable(idx) {
   document.getElementById("cmpTable").innerHTML = html;
 }
 
+function loadCompareTable(idx) {
+  state.cmpIdx = (idx + COMPARE_DATA.length) % COMPARE_DATA.length;
+  state.cmpHintsVisible = false;
+  state.cmpOpenCells = {};
+  state.cmpGraded = false;
+  const tbl = COMPARE_DATA[state.cmpIdx];
+  document.getElementById("cmpCounter").textContent = `${state.cmpIdx + 1} / ${COMPARE_DATA.length}`;
+  document.getElementById("cmpLawTag").textContent = LAW_LABELS[tbl.law] || "교차비교";
+  document.getElementById("cmpTitle").textContent = tbl.title;
+  document.getElementById("cmpFeedback").className = "feedback";
+  document.getElementById("btnCmpGrade").textContent = "✅ 이 비교표 전체 채점하기";
+  document.getElementById("btnCmpGrade").disabled = false;
+  document.getElementById("btnCmpHint").textContent = "💡 초성 힌트 보기";
+  refreshCompareHeaderMeta();
+  renderCompareTableBody();
+}
+
+function toggleCompareTapMode() {
+  state.cmpTapMode = !state.cmpTapMode;
+  state.cmpOpenCells = {};
+  state.cmpGraded = false;
+  document.getElementById("cmpFeedback").className = "feedback";
+  document.getElementById("btnCmpGrade").textContent = "✅ 이 비교표 전체 채점하기";
+  document.getElementById("btnCmpGrade").disabled = false;
+  renderCompareTableBody();
+}
+
+function tapCompareCell(rIdx, cIdx) {
+  const key = `${rIdx}_${cIdx}`;
+  if (state.cmpOpenCells[key]) delete state.cmpOpenCells[key];
+  else state.cmpOpenCells[key] = true;
+  renderCompareTableBody();
+}
+
 function toggleCompareHints() {
   state.cmpHintsVisible = !state.cmpHintsVisible;
+  document.getElementById("btnCmpHint").textContent = state.cmpHintsVisible ? "💡 힌트 숨기기" : "💡 초성 힌트 보기";
+  if (state.cmpTapMode) {
+    renderCompareTableBody();
+    return;
+  }
   const tbl = COMPARE_DATA[state.cmpIdx];
   document.querySelectorAll("#cmpTable .cmp-cell-input").forEach(inp => {
     const r = parseInt(inp.dataset.r, 10), c = parseInt(inp.dataset.c, 10);
     inp.placeholder = state.cmpHintsVisible ? tbl.rows[r][c].hint : "직접 입력";
   });
+}
+
+function recordCompareSrs(tbl, pct, firstSave = true) {
+  if (!profile.cmp) profile.cmp = {};
+  const prev = profile.cmp[tbl.id] || { pct: 0, best: 0, runs: 0, srsBox: 0, due: 0, ts: 0 };
+  const now = Date.now();
+  const baseBox = firstSave ? (prev.srsBox || 0) : Math.max(0, (prev.srsBox || 1) - (prev.pct === 100 ? 1 : 0));
+  const nextBox = pct === 100 ? Math.min(5, baseBox + 1) : 1;
+  const nextDue = now + SRS_DAYS[nextBox] * 86400000;
+  profile.cmp[tbl.id] = {
+    pct,
+    best: Math.max(prev.best || 0, pct),
+    runs: (prev.runs || 0) + (firstSave ? 1 : 0),
+    srsBox: nextBox,
+    due: nextDue,
+    ts: now
+  };
+  return SRS_DAYS[nextBox];
+}
+
+function saveCompareSelfGrade(allOk) {
+  const tbl = COMPARE_DATA[state.cmpIdx];
+  const total = tbl.rows.reduce((acc, r) => acc + (r.length - 1), 0);
+  // Reveal all cells so learner sees the complete side-by-side table
+  tbl.rows.forEach((row, rIdx) => {
+    for (let cIdx = 1; cIdx < row.length; cIdx++) state.cmpOpenCells[`${rIdx}_${cIdx}`] = true;
+  });
+  renderCompareTableBody();
+  const firstSave = !state.cmpGraded;
+  let gain = 0;
+  if (firstSave) {
+    state.cmpGraded = true;
+    gain = allOk ? total * 8 : total * 3;
+    profile.xp += gain;
+  }
+  const nextDays = recordCompareSrs(tbl, allOk ? 100 : 60, firstSave);
+  saveProfile(true);
+  refreshCompareHeaderMeta();
+  const fb = document.getElementById("cmpFeedback");
+  fb.className = "feedback show " + (allOk ? "ok" : "bad");
+  document.getElementById("cmpFbTitle").textContent = allOk
+    ? `🎉 셀로판지 100% 기억!${gain ? ` (+${gain} XP)` : ""} · ${nextDays}일 후 복습`
+    : `🔴 일부 놓침 기록${gain ? ` (+${gain} XP)` : ""} · 내일 다시 복습!`;
+  document.getElementById("cmpFbBody").textContent = tbl.exp;
+  playSfx(allOk ? "win" : "ok", 2);
+  if (allOk) burstConfetti();
 }
 
 function gradeCompareTable() {
@@ -2924,16 +3483,19 @@ function gradeCompareTable() {
     if (isOk) okCnt++;
   });
 
+  const pct = total ? Math.round((okCnt / total) * 100) : 0;
+  const nextDays = recordCompareSrs(tbl, pct);
   const gain = okCnt * 12;
   profile.xp += gain;
   profile.solved += total;
   profile.correct += okCnt;
   saveProfile(true);
+  refreshCompareHeaderMeta();
   playSfx(okCnt >= total * 0.7 ? "win" : "ok", 2);
 
   const fb = document.getElementById("cmpFeedback");
   fb.className = "feedback show " + (okCnt >= total * 0.7 ? "ok" : "bad");
-  document.getElementById("cmpFbTitle").textContent = `⚖️ 채점 결과: ${okCnt} / ${total}칸 정답! (+${gain} XP)`;
+  document.getElementById("cmpFbTitle").textContent = `⚖️ 채점 결과: ${okCnt} / ${total}칸 정답 (${pct}%) · +${gain} XP · ${nextDays}일 후 복습`;
   document.getElementById("cmpFbBody").textContent = tbl.exp;
   document.getElementById("btnCmpGrade").textContent = "채점 완료 (다음 표로 이동해 보세요)";
   document.getElementById("btnCmpGrade").disabled = true;
@@ -3997,7 +4559,11 @@ function finishSession() {
     busan_killer: "🔥 부교공 복기 킬러 특화팩",
     blurt_quiz: state.lastBlurtQuiz && BLURT_DATA[state.lastBlurtQuiz.sheetIdx]
       ? `⚡ 실전퀴즈 · ${BLURT_DATA[state.lastBlurtQuiz.sheetIdx].title}`
-      : "⚡ 이 장 실전퀴즈"
+      : "⚡ 이 장 실전퀴즈",
+    interleave: (state.lastInterleave && INTERLEAVE_CLUSTERS[state.lastInterleave])
+      ? INTERLEAVE_CLUSTERS[state.lastInterleave].name
+      : "🔀 5대 헷갈림 교차 드릴",
+    safety_20: "🎯 오늘의 안전법 4지선다 20Q"
   };
   document.getElementById("resModeLabel").textContent = modeNames[state.mode] || "라운드 완료!";
 
@@ -4046,6 +4612,10 @@ function retrySameMode() {
     blurtState.idx = state.lastBlurtQuiz.sheetIdx;
     startBlurtChapterQuiz(state.lastBlurtQuiz.kind, state.lastBlurtQuiz.limit);
   }
+  else if (state.mode === "interleave" && state.lastInterleave) {
+    startInterleaveDrill(state.lastInterleave);
+  }
+  else if (state.mode === "safety_20") startSafetyFocus20();
   else startGame(state.mode);
 }
 
