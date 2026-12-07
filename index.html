@@ -108,12 +108,16 @@ body {
 
 /* Nav Tabs */
 .nav-tabs {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 14px;
 }
 .nav-tab {
   border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-  border-radius: 13px; padding: 11px 8px; font-size: 13.5px; font-weight: 800;
-  cursor: pointer; text-align: center; transition: all 0.15s;
+  border-radius: 13px; padding: 10px 6px; font-size: 12.8px; font-weight: 800;
+  cursor: pointer; text-align: center; transition: all 0.15s; white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .nav-tabs { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .nav-tab { font-size: 12.6px; padding: 9px 6px; }
 }
 .nav-tab.active {
   background: var(--accent); color: #fff; border-color: var(--accent);
@@ -550,6 +554,8 @@ body.dark .blurt-phase.grade { background: #451A03; color: #FCD34D; }
   border: 1px solid var(--border); border-radius: 99px; padding: 2px 7px; white-space: nowrap; flex-shrink: 0;
 }
 .blurt-lock.prev-miss { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+.blurt-lock.rep-miss { background: #FCE7F3; color: #BE123C; border-color: #FDA4AF; }
+body.dark .blurt-lock.rep-miss { background: #4C0519; color: #FDA4AF; border-color: #9F1239; }
 .blurt-hook {
   margin-top: 7px; padding: 6px 10px; border-radius: 8px;
   background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;
@@ -788,6 +794,7 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
   <div class="nav-tabs" id="navTabs">
     <button class="nav-tab active" data-tab="home" onclick="goTab('home')">🎮 게임 시작</button>
     <button class="nav-tab" data-tab="wrong" onclick="goTab('wrong')">🚨 오답노트<span class="badge-cnt" id="wrongBadge">0</span></button>
+    <button class="nav-tab" data-tab="repeat" onclick="goTab('repeat')">🔁 상습오답<span class="badge-cnt" id="repeatBadge" style="background:#BE123C">0</span></button>
     <button class="nav-tab" data-tab="star" onclick="goTab('star')">⭐ 별표함<span class="badge-cnt" id="starBadge" style="background:var(--gold)">0</span></button>
   </div>
 
@@ -1268,6 +1275,28 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
     <div id="wrongListArea"></div>
   </div>
 
+  <!-- REPEAT WRONG (상습오답 전용 함) VIEW -->
+  <div id="viewRepeat" class="hidden">
+    <div class="card" style="border-color:rgba(190,18,60,0.32)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <div>
+          <div style="font-size:16px;font-weight:900">🔁 상습오답함 (<span id="repeatTotalCnt">0</span>개)</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">누적 <b id="repeatMinLbl">2</b>회 이상 계속 틀린 문제(퀴즈·모의고사·백지복원)가 자동 저장됩니다! <b>격파전 2연속 정답</b> 시 졸업!</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <select id="repeatMinSelect" style="flex:0 0 auto;min-width:96px;padding:6px 8px;font-size:12px" onchange="changeRepeatMin()" title="상습오답 자동 저장 기준">
+            <option value="2">2회↑ (추천)</option>
+            <option value="3">3회↑</option>
+            <option value="4">4회↑</option>
+          </select>
+          <button class="icon-btn" onclick="clearRepeatAll()" style="color:var(--bad)">🗑️ 비우기</button>
+        </div>
+      </div>
+      <button class="primary-btn" id="btnStartRepeat" style="background:linear-gradient(135deg,#BE123C,#9F1239)" onclick="startRepeatDrill()">🔥 상습오답 퀴즈 집중 격파전 시작!</button>
+    </div>
+    <div id="repeatListArea"></div>
+  </div>
+
   <!-- STARRED VIEW -->
   <div id="viewStar" class="hidden">
     <div class="card">
@@ -1298,7 +1327,7 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
 
     <div id="paneSyncGist">
       <div class="sync-step">
-        <b>폰과 PC에서 오답노트·별표·XP·간격반복 상자·암기 메모·백지복원 기록을 자동 연동합니다!</b><br>
+        <b>폰과 PC에서 오답노트·상습오답·별표·XP·간격반복 상자·암기 메모·백지복원 기록을 자동 연동합니다!</b><br>
         1️⃣ <a href="https://github.com/settings/tokens/new?scopes=gist&description=RailLawQuizSync" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">여기(GitHub 토큰 발급)</a>를 눌러 <b>Expiration: No expiration</b> 선택 후 맨 아래 <b>Generate token</b> 클릭 <i>(gist 권한 1개만 자동 체크됨)</i><br>
         2️⃣ 생성된 <code>ghp_...</code> 토큰을 PC와 폰에 <b>한 번만 붙여넣기</b>하면, 내 비공개 Gist에 자동 저장·병합됩니다!
       </div>
@@ -1376,6 +1405,10 @@ function defaultProfile() {
     xp: 0, solved: 0, correct: 0, bestCombo: 0, timeBest: 0, survBest: 0, mockBest: 0,
     wrongs: {},         // id -> {count, ts}
     wrongCleared: {},   // id -> ts
+    wrongHist: {},      // id (incl. 'bl_0#3') -> {count, ts} (lifetime cumulative misses)
+    repeatCleared: {},  // id -> ts (graduated from 상습오답함)
+    repeatStreak: {},   // id -> {ok: 0|1, ts} (2 consecutive ok in repeat drill -> graduate!)
+    repeatMin: 2,       // threshold for auto-adding to 상습오답함 (2 | 3 | 4)
     stars: {},          // id -> ts
     starCleared: {},    // id -> ts
     srs: {},            // id -> {box: 1..5, due: ms, ts: ms}
@@ -1394,6 +1427,18 @@ function loadProfile() {
     if (!p.srs) p.srs = {};
     if (!p.notes) p.notes = {};
     if (!p.blurt) p.blurt = {};
+    if (!p.wrongHist) p.wrongHist = {};
+    if (!p.repeatCleared) p.repeatCleared = {};
+    if (!p.repeatStreak) p.repeatStreak = {};
+    if (![2, 3, 4].includes(p.repeatMin)) p.repeatMin = 2;
+    // Seed lifetime wrongHist from existing wrongs so legacy 2+ misses appear immediately!
+    Object.entries(p.wrongs || {}).forEach(([id, w]) => {
+      if (!w || !w.count) return;
+      const prev = p.wrongHist[id];
+      if (!prev || w.count > (prev.count || 0)) {
+        p.wrongHist[id] = { count: w.count, ts: Math.max((prev && prev.ts) || 0, w.ts || 1) };
+      }
+    });
     return p;
   } catch (e) { return def; }
 }
@@ -1509,6 +1554,30 @@ function mergeProfiles(local, remote) {
     if (ts > (m.wrongCleared[id] || 0)) {
       m.wrongs[id] = { count: Math.max((a && a.count) || 0, (b && b.count) || 0) || 1, ts };
     }
+  });
+
+  // Merge cumulative wrongHist, repeatCleared, repeatStreak (상습오답함)
+  m.repeatMin = [2, 3, 4].includes(local.repeatMin) ? local.repeatMin : ([2, 3, 4].includes(remote.repeatMin) ? remote.repeatMin : 2);
+  const allRClear = new Set([...Object.keys(local.repeatCleared || {}), ...Object.keys(remote.repeatCleared || {})]);
+  allRClear.forEach(id => {
+    m.repeatCleared[id] = Math.max((local.repeatCleared && local.repeatCleared[id]) || 0, (remote.repeatCleared && remote.repeatCleared[id]) || 0);
+  });
+  const allWH = new Set([...Object.keys(local.wrongHist || {}), ...Object.keys(remote.wrongHist || {})]);
+  allWH.forEach(id => {
+    const a = local.wrongHist && local.wrongHist[id];
+    const b = remote.wrongHist && remote.wrongHist[id];
+    m.wrongHist[id] = {
+      count: Math.max((a && a.count) || 0, (b && b.count) || 0),
+      ts: Math.max((a && a.ts) || 0, (b && b.ts) || 0)
+    };
+  });
+  const allRS = new Set([...Object.keys(local.repeatStreak || {}), ...Object.keys(remote.repeatStreak || {})]);
+  allRS.forEach(id => {
+    const a = local.repeatStreak && local.repeatStreak[id];
+    const b = remote.repeatStreak && remote.repeatStreak[id];
+    if (a && !b) m.repeatStreak[id] = a;
+    else if (b && !a) m.repeatStreak[id] = b;
+    else if (a && b) m.repeatStreak[id] = (a.ts || 0) >= (b.ts || 0) ? a : b;
   });
 
   const allSClear = new Set([...Object.keys(local.starCleared || {}), ...Object.keys(remote.starCleared || {})]);
@@ -1706,6 +1775,7 @@ async function syncNow(showMessage = false) {
     updateSyncButtonUI("synced");
     updateDashboard();
     if (!document.getElementById("viewWrong").classList.contains("hidden")) renderReviewList("wrong");
+    if (!document.getElementById("viewRepeat").classList.contains("hidden")) renderReviewList("repeat");
     if (!document.getElementById("viewStar").classList.contains("hidden")) renderReviewList("star");
     if (!document.getElementById("viewBlurt").classList.contains("hidden")) refreshBlurtHeaderMeta();
     renderSyncModalState();
@@ -1909,6 +1979,7 @@ function updateDashboard() {
   document.getElementById("mockBestLbl").textContent = profile.mockBest ? `${profile.mockBest} / 50 (${profile.mockBest * 2}점)` : "미응시";
 
   document.getElementById("wrongBadge").textContent = Object.keys(profile.wrongs).length;
+  document.getElementById("repeatBadge").textContent = getRepeatWrongIds().length;
   document.getElementById("starBadge").textContent = Object.keys(profile.stars).length;
 
   // SRS & Mastery
@@ -1961,7 +2032,7 @@ function populateSetSelect() {
 
 function goTab(tab) {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.remove("hidden");
@@ -1973,6 +2044,9 @@ function goTab(tab) {
   } else if (tab === "wrong") {
     document.getElementById("viewWrong").classList.remove("hidden");
     renderReviewList("wrong");
+  } else if (tab === "repeat") {
+    document.getElementById("viewRepeat").classList.remove("hidden");
+    renderReviewList("repeat");
   } else if (tab === "star") {
     document.getElementById("viewStar").classList.remove("hidden");
     renderReviewList("star");
@@ -2045,7 +2119,7 @@ function startBusanMock(startIdx = 30) {
   mockState.startedAt = Date.now();
   mockState.submitted = false;
 
-  ["viewHome", "viewPlay", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
@@ -2144,7 +2218,7 @@ function submitMockExam(autoTimeout = false) {
   mockState.submitted = true;
   mockState.elapsedSec = Math.min(3000, Math.round((Date.now() - mockState.startedAt) / 1000));
 
-  let sOk = 0, uOk = 0, rOk = 0;
+  let sOk = 0, uOk = 0, rOk = 0, repEntered = 0;
   mockState.items.forEach(m => {
     const isOk = m.picked !== null && !!m.options[m.picked].isCorrect;
     m.isOk = isOk;
@@ -2160,6 +2234,7 @@ function submitMockExam(autoTimeout = false) {
         count: ((profile.wrongs[m.item.id] && profile.wrongs[m.item.id].count) || 0) + 1,
         ts: Date.now()
       };
+      if (recordWrongHistory(m.item.id).enteredRepeat) repEntered++;
     }
   });
 
@@ -2177,7 +2252,7 @@ function submitMockExam(autoTimeout = false) {
   const mm = Math.floor(mockState.elapsedSec / 60), ss = mockState.elapsedSec % 60;
   document.getElementById("mrMeta").textContent = `${autoTimeout ? "시간 종료 자동 채점" : "부교공 실전 50분 모의고사 완료"} · 소요 ${mm}분 ${ss}초`;
   document.getElementById("mrScore").textContent = `${totOk * 2}점`;
-  document.getElementById("mrSub").textContent = `${totOk} / 50문항 정답 · +${gain} XP 획득!`;
+  document.getElementById("mrSub").textContent = `${totOk} / 50문항 정답 · +${gain} XP 획득!${repEntered ? ` · 🔁 상습오답 ${repEntered}개 저장` : ""}`;
   document.getElementById("mrEmoji").textContent = totOk >= 44 ? "👑" : (totOk >= 38 ? "🎉" : "🔥");
 
   document.getElementById("mrSafetyTxt").textContent = `${sOk} / 30 (${Math.round(sOk / 30 * 100)}%)`;
@@ -2256,6 +2331,12 @@ function startWrongRevenge() {
   launchSession("wrong", shuffle(ids).map(buildQueueItemById).filter(Boolean));
 }
 
+function startRepeatDrill() {
+  const qIds = getRepeatWrongIds().filter(id => OX_MAP[id] || MC_MAP[id] || CLOZE_MAP[id]);
+  if (!qIds.length) { alert("상습오답함에 풀 수 있는 퀴즈 문항이 없습니다! 계속 틀리는 문제가 생기면 자동으로 모입니다 😊"); return; }
+  launchSession("repeat", shuffle(qIds).map(buildQueueItemById).filter(Boolean));
+}
+
 function startStarDrill() {
   const ids = Object.keys(profile.stars);
   if (!ids.length) { alert("별표 친 문항이 아직 없습니다! 문제 풀다가 ☆ 버튼을 눌러 담아보세요."); return; }
@@ -2279,7 +2360,7 @@ function launchSession(mode, queue) {
   state.timeLeft = 60;
   state.timeScore = 0;
 
-  ["viewHome", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  ["viewHome", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
   document.getElementById("navTabs").classList.add("hidden");
   document.getElementById("viewPlay").classList.remove("hidden");
 
@@ -2512,10 +2593,27 @@ function handleGrade(isOk, cur, expText) {
     playSfx("ok", state.combo);
     qCard.classList.add("pop");
 
+    let repeatStatus = "";
     if (state.mode === "wrong" && profile.wrongs[cur.item.id]) {
       delete profile.wrongs[cur.item.id];
       profile.wrongCleared[cur.item.id] = Date.now();
       clearedRevenge = true;
+    }
+    if (state.mode === "repeat") {
+      const prevSt = (profile.repeatStreak[cur.item.id] && profile.repeatStreak[cur.item.id].ok) || 0;
+      const nowTs = Date.now();
+      if (prevSt + 1 >= 2) {
+        profile.repeatCleared[cur.item.id] = nowTs;
+        profile.repeatStreak[cur.item.id] = { ok: 0, ts: nowTs };
+        if (profile.wrongs[cur.item.id]) {
+          delete profile.wrongs[cur.item.id];
+          profile.wrongCleared[cur.item.id] = nowTs;
+        }
+        repeatStatus = "graduated";
+      } else {
+        profile.repeatStreak[cur.item.id] = { ok: prevSt + 1, ts: nowTs };
+        repeatStatus = "step1";
+      }
     }
     if (state.mode === "time") {
       state.timeLeft += 2;
@@ -2524,9 +2622,13 @@ function handleGrade(isOk, cur, expText) {
     }
     fb.className = "feedback show ok";
     const srsNote = ` · 다음 복습 ${SRS_DAYS[newBox]}일 후`;
-    document.getElementById("fbTitle").textContent = clearedRevenge
-      ? `🎉 오답 정복 완료! (+${gain} XP${srsNote})`
-      : (state.combo >= 3 ? `🔥 정답! ${state.combo}연속 콤보! (+${gain} XP${srsNote})` : `✅ 정답입니다! (+${gain} XP${srsNote})`);
+    document.getElementById("fbTitle").textContent = repeatStatus === "graduated"
+      ? `🏆 상습오답 완전 졸업! (2연속 정답 · +${gain} XP${srsNote})`
+      : (repeatStatus === "step1"
+        ? `✅ 정답! 상습오답 졸업까지 1번 더! (+${gain} XP${srsNote})`
+        : (clearedRevenge
+          ? `🎉 오답 정복 완료! (+${gain} XP${srsNote})`
+          : (state.combo >= 3 ? `🔥 정답! ${state.combo}연속 콤보! (+${gain} XP${srsNote})` : `✅ 정답입니다! (+${gain} XP${srsNote})`)));
   } else {
     state.wrongCnt++;
     state.combo = 0;
@@ -2537,6 +2639,7 @@ function handleGrade(isOk, cur, expText) {
       count: ((profile.wrongs[cur.item.id] && profile.wrongs[cur.item.id].count) || 0) + 1,
       ts: Date.now()
     };
+    const rh = recordWrongHistory(cur.item.id);
     if (state.mode === "time") {
       state.timeLeft = Math.max(0, state.timeLeft - 3);
       updateTimerUI();
@@ -2546,7 +2649,9 @@ function handleGrade(isOk, cur, expText) {
       document.getElementById("playHearts").textContent = "❤️".repeat(Math.max(0, state.hearts)) + "🖤".repeat(3 - Math.max(0, state.hearts));
     }
     fb.className = "feedback show bad";
-    document.getElementById("fbTitle").textContent = "❌ 오답! (오답노트 저장 · 간격반복 1상자 초기화)";
+    document.getElementById("fbTitle").textContent = rh.enteredRepeat
+      ? `❌ 오답! 🔁 누적 ${rh.count}회 → [상습오답함] 자동 저장!`
+      : "❌ 오답! (오답노트 저장 · 간격반복 1상자 초기화)";
   }
 
   document.getElementById("fbBody").textContent = expText;
@@ -2588,7 +2693,7 @@ function quitGame() { stopTimers(); goTab("home"); }
 // === Cross-Law Comparison Table Mode ===
 function startCompareMode() {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewBlurt", "viewResult", "viewWrong", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
   document.getElementById("navTabs").classList.add("hidden");
   document.getElementById("viewCompare").classList.remove("hidden");
 
@@ -2930,7 +3035,7 @@ function speakSingleBlurtItem(itemIdx) {
 // === Entry / Exit / Meta ===
 function startBlurtMode() {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewResult", "viewWrong", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
@@ -3286,9 +3391,11 @@ function renderBlurtBody() {
     const hookVisible = blurtState.showHooks || !!blurtState.hookPeek[i];
     const hookHtml = (it.hook && hookVisible) ? `<div class="blurt-hook">💡 ${escapeHtml(it.hook)}</div>` : "";
     const refHtml = it.ref ? `<div class="blurt-ref">📌 ${escapeHtml(it.ref)}</div>` : "";
+    const repKey = `${sheet.id}#${i}`;
+    const repCnt = isActiveRepeatWrong(repKey) ? (profile.wrongHist[repKey].count || 0) : 0;
     const headTools = `
       <div class="blurt-item-tools">
-        ${wasMiss ? `<span class="blurt-lock prev-miss">🔴주의</span>` : ""}
+        ${repCnt ? `<span class="blurt-lock rep-miss">🔁상습${repCnt}회</span>` : (wasMiss ? `<span class="blurt-lock prev-miss">🔴주의</span>` : "")}
         ${lv >= 2 && !blurtState.showHooks && it.hook ? `<button class="blurt-mini-ico" onclick="peekBlurtHook(${i})" title="두문자 힌트 1개만 보기">💡</button>` : ""}
         <button class="blurt-mini-ico" onclick="speakSingleBlurtItem(${i})" title="이 항목 음성 듣기">🔊</button>
       </div>`;
@@ -3473,12 +3580,17 @@ function saveBlurtResult() {
   const passOkCnt = active.filter(i => blurtState.grades[i] === true).length;
   const perXp = blurtState.lv >= 4 ? 7 : 5;
 
-  let gain = 0;
+  let gain = 0, repBlurtSaved = 0;
   const firstSave = !blurtState.xpAwardedThisRound;
   if (firstSave) {
     gain = passOkCnt * perXp + (fullPct === 100 ? 30 : 0);
     profile.xp += gain;
     blurtState.xpAwardedThisRound = true;
+    active.forEach(i => {
+      if (blurtState.grades[i] === false) {
+        if (recordWrongHistory(`${sheet.id}#${i}`).enteredRepeat) repBlurtSaved++;
+      }
+    });
   }
 
   profile.blurt[sheet.id] = {
@@ -3509,7 +3621,7 @@ function saveBlurtResult() {
     burstConfetti();
   } else {
     fb.className = "feedback show bad";
-    document.getElementById("blurtFbTitle").textContent = `🔴 Lv.${blurtState.lv} 기억률 ${fullPct}% (${fullOkCnt}/${totalItems}) · 빨간펜 ${newMissed.length}개${gain ? ` · +${gain} XP` : ""}`;
+    document.getElementById("blurtFbTitle").textContent = `🔴 Lv.${blurtState.lv} 기억률 ${fullPct}% (${fullOkCnt}/${totalItems}) · 빨간펜 ${newMissed.length}개${gain ? ` · +${gain} XP` : ""}${repBlurtSaved ? ` · 🔁 상습오답 ${repBlurtSaved}개 저장!` : ""}`;
     document.getElementById("blurtFbBody").textContent = "아래 빨간 버튼으로 놓친 항목만 다시 테스트해 100%로 만드세요! (폰·PC 자동 동기화됨)";
     retryBtn.textContent = `🔴 놓친 항목(${newMissed.length}개)만 다시 테스트!`;
     retryBtn.classList.remove("hidden");
@@ -3550,6 +3662,7 @@ function finishSession() {
     cloze: "✍️ 빈칸 채우기", cloze_num: "🔢 숫자만 집중 빈칸",
     srs: "📅 오늘의 간격반복 복습", time: "⏱️ 60초 타임어택",
     surv: "💀 무한 서바이벌", wrong: "🔥 오답 집중 복수전",
+    repeat: "🔁 상습오답 집중 격파전",
     star: "⭐ 별표 집중 훈련", cheat: "🔥 치트시트 3세트 4지선다 돌파",
     busan_killer: "🔥 부교공 복기 킬러 특화팩"
   };
@@ -3593,11 +3706,98 @@ function retrySameMode() {
   else if (state.mode === "busan_killer") startBusanKillerPack();
   else if (state.mode === "srs") startSrsReview();
   else if (state.mode === "wrong") startWrongRevenge();
+  else if (state.mode === "repeat") startRepeatDrill();
   else if (state.mode === "star") startStarDrill();
   else startGame(state.mode);
 }
 
-// === Review Lists (오답노트 / 별표함) ===
+// === Repeat-Wrong (🔁 상습오답 전용 함) Helpers ===
+function parseBlurtRef(id) {
+  if (!id || !id.includes("#")) return null;
+  const parts = id.split("#");
+  const sIdx = BLURT_DATA.findIndex(s => s.id === parts[0]);
+  const cIdx = parseInt(parts[1], 10);
+  if (sIdx < 0 || isNaN(cIdx) || cIdx < 0 || cIdx >= BLURT_DATA[sIdx].items.length) return null;
+  return { sIdx, cIdx, sheet: BLURT_DATA[sIdx], item: BLURT_DATA[sIdx].items[cIdx] };
+}
+
+function recordWrongHistory(id) {
+  if (!profile.wrongHist) profile.wrongHist = {};
+  if (!profile.repeatStreak) profile.repeatStreak = {};
+  const prevCleared = (profile.repeatCleared && profile.repeatCleared[id]) || 0;
+  const now = Math.max(Date.now(), prevCleared + 1);
+  const prev = (profile.wrongHist[id] && profile.wrongHist[id].count) || 0;
+  const count = prev + 1;
+  profile.wrongHist[id] = { count, ts: now };
+  profile.repeatStreak[id] = { ok: 0, ts: now };
+  const threshold = profile.repeatMin || 2;
+  return { count, enteredRepeat: count >= threshold };
+}
+
+function isActiveRepeatWrong(id) {
+  const rec = profile.wrongHist && profile.wrongHist[id];
+  if (!rec) return false;
+  const threshold = profile.repeatMin || 2;
+  if ((rec.count || 0) < threshold) return false;
+  const clearedTs = (profile.repeatCleared && profile.repeatCleared[id]) || 0;
+  if ((rec.ts || 0) <= clearedTs) return false;
+  return !!(OX_MAP[id] || MC_MAP[id] || CLOZE_MAP[id] || parseBlurtRef(id));
+}
+
+function getRepeatWrongIds() {
+  const ids = Object.keys(profile.wrongHist || {}).filter(isActiveRepeatWrong);
+  ids.sort((a, b) => {
+    const ca = (profile.wrongHist[a] && profile.wrongHist[a].count) || 0;
+    const cb = (profile.wrongHist[b] && profile.wrongHist[b].count) || 0;
+    if (cb !== ca) return cb - ca;
+    return ((profile.wrongHist[b] && profile.wrongHist[b].ts) || 0) - ((profile.wrongHist[a] && profile.wrongHist[a].ts) || 0);
+  });
+  return ids;
+}
+
+function changeRepeatMin() {
+  const val = parseInt(document.getElementById("repeatMinSelect").value, 10);
+  if ([2, 3, 4].includes(val)) {
+    profile.repeatMin = val;
+    saveProfile(true);
+    renderReviewList("repeat");
+  }
+}
+
+function openRepeatBlurtCard(sheetIdx, cardIdx) {
+  stopTimers();
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById("navTabs").classList.add("hidden");
+  document.getElementById("viewBlurt").classList.remove("hidden");
+  blurtState.focusMode = true;
+  loadBlurtSheet(sheetIdx, false, false);
+  blurtState.lv = 3; // Jump straight into Lv.3 초성 recall!
+  resetBlurtLevelState();
+  blurtState.focusPos = Math.max(0, Math.min(cardIdx, blurtState.activeIndices.length - 1));
+  renderBlurtBody();
+}
+
+function renderBlurtRepeatItemHtml(id) {
+  const ref = parseBlurtRef(id);
+  if (!ref) return "";
+  const cnt = (profile.wrongHist[id] && profile.wrongHist[id].count) || 0;
+  return `<div class="review-item" style="border-left:4px solid #BE123C">
+    <div class="review-head">
+      <span class="law-tag ${ref.sheet.law}">${escapeHtml(`${LAW_LABELS[ref.sheet.law]} · 백지복원 ${ref.sIdx + 1}장 #${ref.cIdx + 1} · 누적 ${cnt}회 놓침`)}</span>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn" style="padding:3px 8px;font-size:11.5px" onclick="openRepeatBlurtCard(${ref.sIdx},${ref.cIdx})">🧠 바로 복원</button>
+        <button class="del-btn" onclick="removeReviewItem('repeat','${id}')">✕ 졸업</button>
+      </div>
+    </div>
+    <div class="review-q">${escapeHtml(ref.item.k)}</div>
+    <div class="review-a" style="white-space:pre-line">${escapeHtml(ref.item.v)}</div>
+    ${ref.item.hook ? `<div class="memo-badge">💡 ${escapeHtml(ref.item.hook)}</div>` : ""}
+  </div>`;
+}
+
+// === Review Lists (오답노트 / 상습오답함 / 별표함) ===
 function renderItemHtml(id, showDelete, listType) {
   const ox = OX_MAP[id], mc = MC_MAP[id], cl = CLOZE_MAP[id];
   if (!ox && !mc && !cl) return "";
@@ -3613,10 +3813,16 @@ function renderItemHtml(id, showDelete, listType) {
     a = `[정답: ${cl.ans}] ${cl.exp}`;
   }
   const wCnt = profile.wrongs[id] ? profile.wrongs[id].count : 0;
-  const delHtml = showDelete ? `<button class="del-btn" onclick="removeReviewItem('${listType}','${id}')">✕ 삭제</button>` : "";
-  const cntBadge = (listType === "wrong" && wCnt > 1) ? ` · ${wCnt}회 오답` : "";
+  const hCnt = (profile.wrongHist && profile.wrongHist[id]) ? profile.wrongHist[id].count : wCnt;
+  const rStreak = (profile.repeatStreak && profile.repeatStreak[id]) ? (profile.repeatStreak[id].ok || 0) : 0;
+  const delLbl = listType === "repeat" ? "✕ 졸업" : "✕ 삭제";
+  const delHtml = showDelete ? `<button class="del-btn" onclick="removeReviewItem('${listType}','${id}')">${delLbl}</button>` : "";
+  const cntBadge = (listType === "repeat")
+    ? ` · 🔁 누적 ${hCnt}회 오답${rStreak ? ` (${rStreak}/2 정답)` : ""}`
+    : ((listType === "wrong" && wCnt > 1) ? ` · ${wCnt}회 오답` : "");
+  const borderStyle = listType === "repeat" ? ' style="border-left:4px solid #BE123C"' : "";
   const memoTxt = profile.notes[id] && profile.notes[id].text ? `<div class="memo-badge">🧠 내 메모: ${escapeHtml(profile.notes[id].text)}</div>` : "";
-  return `<div class="review-item">
+  return `<div class="review-item"${borderStyle}>
     <div class="review-head">
       <span class="law-tag ${law}">${escapeHtml(tagText + cntBadge)}</span>
       ${delHtml}
@@ -3628,6 +3834,33 @@ function renderItemHtml(id, showDelete, listType) {
 }
 
 function renderReviewList(type) {
+  if (type === "repeat") {
+    const allRep = getRepeatWrongIds();
+    const quizRep = allRep.filter(id => OX_MAP[id] || MC_MAP[id] || CLOZE_MAP[id]);
+    const blurtRep = allRep.filter(id => !OX_MAP[id] && !MC_MAP[id] && !CLOZE_MAP[id] && parseBlurtRef(id));
+    const minVal = profile.repeatMin || 2;
+    document.getElementById("repeatTotalCnt").textContent = allRep.length;
+    document.getElementById("repeatMinLbl").textContent = minVal;
+    document.getElementById("repeatMinSelect").value = String(minVal);
+    document.getElementById("btnStartRepeat").classList.toggle("hidden", !quizRep.length);
+    document.getElementById("btnStartRepeat").textContent = `🔥 상습오답 퀴즈 (${quizRep.length}문항) 집중 격파전 시작!`;
+    if (!allRep.length) {
+      document.getElementById("repeatListArea").innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:36px 16px">🎉 누적 ${minVal}회 이상 계속 틀린 문제가 아직 없습니다!<br><small>퀴즈·모의고사·백지복원에서 ${minVal}번 이상 틀리면 여기에 자동으로 모입니다.</small></div>`;
+    } else {
+      let html = "";
+      if (quizRep.length) {
+        html += `<div class="section-label" style="padding-left:4px;margin-top:2px">🎯 반복 오답 퀴즈 (${quizRep.length}문항 · 많이 틀린 순)</div>`;
+        html += quizRep.map(id => renderItemHtml(id, true, "repeat")).join("");
+      }
+      if (blurtRep.length) {
+        html += `<div class="section-label" style="padding-left:4px;margin-top:12px">🧠 반복 놓친 백지복원 카드 (${blurtRep.length}개)</div>`;
+        html += blurtRep.map(renderBlurtRepeatItemHtml).join("");
+      }
+      document.getElementById("repeatListArea").innerHTML = html;
+    }
+    updateDashboard();
+    return;
+  }
   const ids = Object.keys(type === "wrong" ? profile.wrongs : profile.stars);
   if (type === "wrong") {
     ids.sort((a, b) => (profile.wrongs[b].count - profile.wrongs[a].count) || (profile.wrongs[b].ts - profile.wrongs[a].ts));
@@ -3647,10 +3880,25 @@ function renderReviewList(type) {
 }
 
 function removeReviewItem(type, id) {
-  if (type === "wrong") { delete profile.wrongs[id]; profile.wrongCleared[id] = Date.now(); }
-  else { delete profile.stars[id]; profile.starCleared[id] = Date.now(); }
+  const now = Date.now();
+  if (type === "wrong") { delete profile.wrongs[id]; profile.wrongCleared[id] = now; }
+  else if (type === "repeat") { profile.repeatCleared[id] = now; profile.repeatStreak[id] = { ok: 0, ts: now }; }
+  else { delete profile.stars[id]; profile.starCleared[id] = now; }
   saveProfile(true);
   renderReviewList(type);
+}
+function clearRepeatAll() {
+  const ids = getRepeatWrongIds();
+  if (!ids.length) return;
+  if (confirm("상습오답함을 전부 졸업(비우기) 처리할까요? (나중에 다시 틀리면 자동 재등록됩니다)")) {
+    const now = Date.now();
+    ids.forEach(id => {
+      profile.repeatCleared[id] = now;
+      profile.repeatStreak[id] = { ok: 0, ts: now };
+    });
+    saveProfile(true);
+    renderReviewList("repeat");
+  }
 }
 function clearWrongAll() {
   const ids = Object.keys(profile.wrongs);
