@@ -628,6 +628,23 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
 .bchip-btn.reveal-trap {
   opacity: 0.45; text-decoration: line-through; box-shadow: none; cursor: default;
 }
+/* Lv.5 Spoken Slot-by-Slot Free Recall (말백지) */
+.bslot-grid {
+  display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px;
+}
+.bslot-btn {
+  border: 1.5px dashed #DC2626; background: var(--bad-bg); color: var(--bad);
+  border-radius: 10px; padding: 8px 12px; min-width: 78px;
+  font-family: inherit; font-size: 12.6px; font-weight: 900;
+  cursor: pointer; text-align: center; transition: all 0.13s; word-break: keep-all;
+}
+.bslot-btn:hover { transform: translateY(-1px); border-style: solid; }
+.bslot-btn.ok {
+  border: 1.5px solid var(--ok); background: var(--ok); color: #fff; min-width: 0;
+}
+.bslot-btn.bad {
+  border: 1.5px solid var(--bad); background: var(--bad); color: #fff; min-width: 0;
+}
 .blurt-grade-row {
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px;
 }
@@ -1160,7 +1177,7 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
         <button class="blurt-lv-btn lv2" id="btnBlurtLv2" onclick="setBlurtLevel(2)">🧩 2.칩게임<br><span style="font-size:9.5px;font-weight:700;opacity:0.9">함정거르기</span></button>
         <button class="blurt-lv-btn lv3" id="btnBlurtLv3" onclick="setBlurtLevel(3)">🟡 3.초성<br><span style="font-size:9.5px;font-weight:700;opacity:0.9">ㄱㄷ·□□</span></button>
         <button class="blurt-lv-btn lv4" id="btnBlurtLv4" onclick="setBlurtLevel(4)">🟠 4.가리기<br><span style="font-size:9.5px;font-weight:700;opacity:0.9">셀로판지</span></button>
-        <button class="blurt-lv-btn lv5" id="btnBlurtLv5" onclick="setBlurtLevel(5)">🔴 5.백지<br><span style="font-size:9.5px;font-weight:700;opacity:0.9">0% 최종</span></button>
+        <button class="blurt-lv-btn lv5" id="btnBlurtLv5" onclick="setBlurtLevel(5)">🔴 5.말백지<br><span style="font-size:9.5px;font-weight:700;opacity:0.9">요소별 말하기</span></button>
       </div>
 
       <!-- Quick Toolbar -->
@@ -1199,9 +1216,9 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
         <button class="primary-btn" id="btnBlurtToLv2" style="background:linear-gradient(135deg,#059669,#2563EB)" onclick="goNextBlurtLevel()">🧩 2단계 [함정 칩 게임]으로 바로 암기 테스트 →</button>
       </div>
 
-      <!-- Lv.5 Step 1 (Hidden) Actions -->
-      <div id="blurtStep1Actions" class="hidden">
-        <button class="primary-btn" id="btnBlurtReveal" onclick="revealBlurt()">👁️ 정답 펼치고 빨간펜 채점하기</button>
+      <!-- Lv.5 Step 1 (Bulk Reveal Helper) -->
+      <div id="blurtStep1Actions" class="hidden" style="margin-bottom:8px">
+        <button class="secondary-btn" id="btnBlurtReveal" onclick="revealBlurt()">👁️ 전체 카드 한 번에 펼치기</button>
       </div>
 
       <!-- Quick Retry Previous Missed (shown on Lv.1/2/3/4/5 when prevMissed exists & not retrying) -->
@@ -2867,6 +2884,7 @@ const blurtState = {
   retryOnly: false,
   activeIndices: [],
   openToks: {},       // "itemIdx_tokIdx" -> true (cellophane peeled open)
+  slotStates: {},     // "itemIdx_tokIdx" -> "ok" | "bad" (Lv.5 spoken slot recall)
   chipGames: {},      // itemIdx -> { pool:[{text,ok}], pickedOk:Set, pickedBad:Set, done:bool }
   grades: {},         // itemIdx -> true | false
   savedThisRound: false,
@@ -3026,7 +3044,8 @@ function speakSingleBlurtItem(itemIdx) {
     return;
   }
   const it = BLURT_DATA[blurtState.idx].items[itemIdx];
-  const txt = (blurtState.lv === 5 && !blurtState.revealed)
+  const lv5AllOpen = isLv5CardOpen(itemIdx, it);
+  const txt = (blurtState.lv === 5 && !blurtState.revealed && !lv5AllOpen)
     ? `${itemIdx + 1}번. ${it.k}`
     : `${itemIdx + 1}번. ${it.k}. ${it.v}. ${it.hook || ""}`;
   speakUtterance(txt);
@@ -3146,6 +3165,7 @@ function resetBlurtLevelState() {
   blurtState.hookPeek = {};
   blurtState.revealed = false;
   blurtState.openToks = {};
+  blurtState.slotStates = {};
   blurtState.grades = {};
   blurtState.savedThisRound = false;
   blurtState.xpAwardedThisRound = false;
@@ -3236,6 +3256,34 @@ function toggleAllBlurtMasks() {
 
 function toggleBlurtLenHint() {
   blurtState.showLenHint = !blurtState.showLenHint;
+  renderBlurtBody();
+}
+
+function isLv5CardOpen(itemIdx, it) {
+  const toks = getBlurtTokens(it);
+  return toks.length > 0 && toks.every((_, tIdx) => !!blurtState.slotStates[`${itemIdx}_${tIdx}`]);
+}
+
+function tapBlurtSlot(itemIdx, tokIdx) {
+  const key = `${itemIdx}_${tokIdx}`;
+  const cur = blurtState.slotStates[key];
+  if (!cur) {
+    blurtState.slotStates[key] = "ok";
+    playSfx("ok", 2);
+  } else if (cur === "ok") {
+    blurtState.slotStates[key] = "bad";
+    playSfx("bad");
+  } else {
+    blurtState.slotStates[key] = "ok";
+    playSfx("ok", 3);
+  }
+  const it = BLURT_DATA[blurtState.idx].items[itemIdx];
+  const toks = getBlurtTokens(it);
+  if (toks.every((_, t) => !!blurtState.slotStates[`${itemIdx}_${t}`])) {
+    const hasBad = toks.some((_, t) => blurtState.slotStates[`${itemIdx}_${t}`] === "bad");
+    blurtState.grades[itemIdx] = !hasBad;
+    blurtState.savedThisRound = false;
+  }
   renderBlurtBody();
 }
 
@@ -3357,10 +3405,10 @@ function renderBlurtBody() {
       : `🟠 4단계 블라인드 셀로판지 — 글자수 힌트 없는 동일 폭 [?] 테이프! 막힐 때만 [📏 글자수]를 켜보세요!`;
   } else if (!blurtState.revealed) {
     phaseEl.className = "blurt-phase";
-    phaseEl.textContent = `🔴 5단계 완전 백지 (${totalActive}개) — 2~4단계를 통과했으니 이제 소제목만 보고 최종 복원해 보세요!`;
+    phaseEl.textContent = `🗣️ 5단계 말백지 (${totalActive}개 · 문맥 ZERO!) — 핵심어를 입으로 말한 뒤 슬롯을 탭! (1탭=열기 ✅ · 못 말했으면 한 번 더 탭 ❌)`;
   } else {
     phaseEl.className = "blurt-phase grade";
-    phaseEl.textContent = `🔴 5단계 빨간펜 채점 — 떠올린 항목은 ✅, 막힌 항목은 ❌를 누른 뒤 [채점 저장]하세요!`;
+    phaseEl.textContent = `🔴 5단계 전체 펼쳐짐 — 각 항목을 ✅ 떠올림 / ❌ 놓침으로 체크하고 [채점 저장]하세요!`;
   }
 
   // Tallies & progress bar
@@ -3373,8 +3421,7 @@ function renderBlurtBody() {
   let progPct = 0;
   if (lv === 1) progPct = blurtState.focusMode && totalActive ? Math.round(((blurtState.focusPos + 1) / totalActive) * 100) : 100;
   else if (lv === 2) progPct = totalActive ? Math.round((chipDoneCnt / totalActive) * 100) : 0;
-  else if (lv === 3 || lv === 4) progPct = totalActive ? Math.round((gradedCnt / totalActive) * 100) : 0;
-  else progPct = blurtState.revealed && totalActive ? Math.round((gradedCnt / totalActive) * 100) : 0;
+  else if (lv === 3 || lv === 4 || lv === 5) progPct = totalActive ? Math.round((gradedCnt / totalActive) * 100) : 0;
   document.getElementById("blurtProgBar").style.width = progPct + "%";
 
   // Items to render (all vs single focused item)
@@ -3437,17 +3484,41 @@ function renderBlurtBody() {
           <button class="blurt-gbtn bad${g === false ? " active" : ""}" onclick="gradeBlurtItem(${i}, false)">❌ 놓침(빨간펜)</button>
         </div>`;
     } else {
-      // Lv.5 완전 백지
-      if (!blurtState.revealed) {
-        bodyHtml = `${hookHtml}<div style="margin-top:6px;font-size:11.5px;color:var(--muted);font-weight:700">🔒 정답 숨김 — 속으로 말하거나 메모장에 적은 뒤 아래 버튼을 누르세요</div>`;
-      } else {
-        bodyHtml = `${it.hook ? `<div class="blurt-hook">💡 ${escapeHtml(it.hook)}</div>` : ""}
-          <div class="blurt-ans">${renderTokenizedAnswer(i, it, "hl")}</div>${refHtml}
-          <div class="blurt-grade-row">
-            <button class="blurt-gbtn ok${g === true ? " active" : ""}" onclick="gradeBlurtItem(${i}, true)">✅ 떠올림</button>
-            <button class="blurt-gbtn bad${g === false ? " active" : ""}" onclick="gradeBlurtItem(${i}, false)">❌ 놓침(빨간펜)</button>
-          </div>`;
-      }
+      // Lv.5 요소별 말하기 자유 인출 (말백지 — Tauber 2018 & MacLeod 2010)
+      const toks = getBlurtTokens(it);
+      const circ = ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩"];
+      let openCnt = 0, missSlotCnt = 0;
+      toks.forEach((_, tIdx) => {
+        const st = blurtState.slotStates[`${i}_${tIdx}`];
+        if (st) openCnt++;
+        if (st === "bad") missSlotCnt++;
+      });
+      const cardDone = blurtState.revealed || (toks.length > 0 && openCnt === toks.length);
+      const slotsHtml = toks.map((tk, tIdx) => {
+        const st = blurtState.slotStates[`${i}_${tIdx}`];
+        const num = circ[tIdx] || `${tIdx + 1}.`;
+        if (!st && !blurtState.revealed) {
+          return `<button class="bslot-btn" onclick="tapBlurtSlot(${i},${tIdx})" title="입으로 말한 뒤 탭해서 확인">${num} ?</button>`;
+        }
+        const eff = st || "ok";
+        const icon = eff === "ok" ? "✓ " : "✕ ";
+        return `<button class="bslot-btn ${eff}" onclick="tapBlurtSlot(${i},${tIdx})" title="탭하여 떠올림(✓)/놓침(✕) 전환">${icon}${escapeHtml(tk)}</button>`;
+      }).join("");
+      const metaLeft = cardDone
+        ? (missSlotCnt === 0
+          ? `<span style="color:var(--ok)">🗣️ ${toks.length}/${toks.length} 확인 완료! (놓친 조각 있으면 탭→✕)</span>`
+          : `<span style="color:var(--bad)">🗣️ ${toks.length - missSlotCnt}/${toks.length} 떠올림 · 누락 ${missSlotCnt}개 (빨간펜 ❌)</span>`)
+        : `🗣️ 핵심 <b>${toks.length}개</b> 소리 내어 말하기 (${openCnt}/${toks.length} 확인)`;
+      const revealBlock = cardDone
+        ? `${it.hook ? `<div class="blurt-hook">💡 ${escapeHtml(it.hook)}</div>` : ""}
+           <div class="blurt-ans">${renderTokenizedAnswer(i, it, "hl")}</div>${refHtml}
+           <div class="blurt-grade-row compact">
+             <button class="blurt-gbtn ok${g === true ? " active" : ""}" onclick="gradeBlurtItem(${i}, true)">✅ 떠올림</button>
+             <button class="blurt-gbtn bad${g === false ? " active" : ""}" onclick="gradeBlurtItem(${i}, false)">❌ 놓침(빨간펜)</button>
+           </div>`
+        : hookHtml;
+      bodyHtml = `<div class="bchip-meta"><span>${metaLeft}</span><span>1탭=✓ · 2탭=✕</span></div>
+        <div class="bslot-grid">${slotsHtml}</div>${revealBlock}`;
     }
 
     return `<div class="${cls.join(" ")}" data-idx="${i}">
@@ -3460,9 +3531,10 @@ function renderBlurtBody() {
   }).join("");
 
   // Toggle bottom action sections cleanly
+  const allLv5Open = (lv === 5) && active.every(i => isLv5CardOpen(i, sheet.items[i]));
   document.getElementById("blurtLv1Actions").classList.toggle("hidden", lv !== 1);
-  document.getElementById("blurtStep1Actions").classList.toggle("hidden", !(lv === 5 && !blurtState.revealed));
-  const showStep2 = (lv === 2 || lv === 3 || lv === 4 || (lv === 5 && blurtState.revealed));
+  document.getElementById("blurtStep1Actions").classList.toggle("hidden", !(lv === 5 && !blurtState.revealed && !allLv5Open));
+  const showStep2 = (lv === 2 || lv === 3 || lv === 4 || (lv === 5 && (blurtState.revealed || gradedCnt > 0)));
   document.getElementById("blurtStep2Actions").classList.toggle("hidden", !showStep2);
 
   const qRetry = document.getElementById("btnBlurtQuickRetry");
@@ -3530,6 +3602,12 @@ function revealBlurt() {
   stopBlurtTimer();
   flushBlurtScratch(false);
   blurtState.revealed = true;
+  const sheet = BLURT_DATA[blurtState.idx];
+  blurtState.activeIndices.forEach(i => {
+    getBlurtTokens(sheet.items[i]).forEach((_, t) => {
+      if (!blurtState.slotStates[`${i}_${t}`]) blurtState.slotStates[`${i}_${t}`] = "ok";
+    });
+  });
   renderBlurtBody();
 }
 
