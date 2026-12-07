@@ -456,6 +456,7 @@ body.dark .pill.timer { background: #450A0A; color: #FCA5A5; border-color: #991B
 .blurt-dot.done-full { background: var(--ok); color: #fff; border-color: var(--ok); }
 .blurt-dot.done-part { background: #FEF3C7; color: #B45309; border-color: #F59E0B; }
 body.dark .blurt-dot.done-part { background: #451A03; color: #FCD34D; border-color: #B45309; }
+.blurt-dot.due-rev { border-color: #D97706; box-shadow: 0 0 0 2px rgba(217,119,6,0.38); }
 .blurt-dot.current { outline: 2.5px solid var(--text); outline-offset: 1px; }
 .blurt-day-tag {
   font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--surface2);
@@ -475,7 +476,7 @@ body.dark .blurt-dot.done-part { background: #451A03; color: #FCD34D; border-col
 .blurt-lv-btn.lv2.active { background: #2563EB; }
 .blurt-lv-btn.lv3.active { background: #D97706; }
 .blurt-lv-btn.lv4.active { background: #EA580C; }
-.blurt-lv-btn.lv5.active { background: #DC2626; }
+.blurt-lv-btn.lv5.active { background: linear-gradient(135deg, #7C3AED, #2563EB); }
 .blurt-sub-bar {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 9px;
 }
@@ -628,23 +629,38 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
 .bchip-btn.reveal-trap {
   opacity: 0.45; text-decoration: line-through; box-shadow: none; cursor: default;
 }
-/* Lv.5 Spoken Slot-by-Slot Free Recall (말백지) */
-.bslot-grid {
-  display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px;
+/* Lv.5 Inline Chapter Quiz Launcher */
+.blurt-quiz-card {
+  border: 1.5px solid rgba(124,58,237,0.32); background: var(--surface2);
+  border-radius: 16px; padding: 16px 15px;
 }
-.bslot-btn {
-  border: 1.5px dashed #DC2626; background: var(--bad-bg); color: var(--bad);
-  border-radius: 10px; padding: 8px 12px; min-width: 78px;
-  font-family: inherit; font-size: 12.6px; font-weight: 900;
-  cursor: pointer; text-align: center; transition: all 0.13s; word-break: keep-all;
+.blurt-quiz-tags {
+  display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 12px;
 }
-.bslot-btn:hover { transform: translateY(-1px); border-style: solid; }
-.bslot-btn.ok {
-  border: 1.5px solid var(--ok); background: var(--ok); color: #fff; min-width: 0;
+.blurt-quiz-tag {
+  font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+  background: var(--violet-bg); color: var(--violet); border: 1px solid rgba(124,58,237,0.22);
 }
-.bslot-btn.bad {
-  border: 1.5px solid var(--bad); background: var(--bad); color: #fff; min-width: 0;
+.blurt-quiz-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
 }
+.blurt-qbtn {
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 12px; padding: 12px 10px; font-family: inherit; cursor: pointer;
+  text-align: left; transition: all 0.13s; display: flex; flex-direction: column; gap: 3px;
+}
+.blurt-qbtn:hover:not(:disabled) { border-color: var(--violet); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124,58,237,0.12); }
+.blurt-qbtn.primary { background: linear-gradient(135deg, #7C3AED, #2563EB); color: #fff; border-color: transparent; }
+.blurt-qbtn.primary span { color: rgba(255,255,255,0.88); }
+.blurt-qbtn.warn { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); grid-column: 1 / -1; text-align: center; align-items: center; }
+.blurt-qbtn b { font-size: 13.5px; font-weight: 900; }
+.blurt-qbtn span { font-size: 11.3px; font-weight: 700; color: var(--muted); }
+.lucky-btn {
+  margin-top: 9px; color: #B45309; border-color: #F59E0B; background: #FFFBEB;
+  font-size: 12px; font-weight: 800; padding: 6px 11px;
+}
+body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A03; }
+.lucky-btn:disabled { opacity: 0.78; cursor: default; color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
 .blurt-grade-row {
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px;
 }
@@ -932,7 +948,7 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
         <span class="mode-tag">❤️❤️❤️</span>
         <span class="mode-ico">💀</span>
         <div class="mode-title">무한 서바이벌</div>
-        <div class="mode-desc">O/X 300 + 실전 4지선다 771 혼합! 목숨 3개 생존 도전!</div>
+        <div class="mode-desc">O/X 300 + 실전 4지선다 861 혼합! 목숨 3개 생존 도전!</div>
       </div>
     </div>
 
@@ -961,7 +977,7 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
         <span class="mode-tag" id="blurtCountTag">18장 · 211카드</span>
         <span class="mode-ico">🧠</span>
         <div class="mode-title">5단계 백지 복원 체크리스트</div>
-        <div class="mode-desc">조문 완전체 211카드! 훅 → 함정 칩 게임 → 초성 → 셀로판지 → 백지 + 🔊음성</div>
+        <div class="mode-desc">조문 완전체 211카드! 훅 → 함정 칩 → 초성 → 셀로판지 → 실전퀴즈 + 🔊음성</div>
       </div>
     </div>
   </div>
@@ -1020,6 +1036,7 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
     <div class="feedback" id="feedbackBox">
       <div class="feedback-title" id="fbTitle"></div>
       <div class="feedback-body" id="fbBody"></div>
+      <button class="icon-btn lucky-btn hidden" id="btnLuckyGuess" onclick="markLuckyGuess()">🤔 찍어서 맞힘 (내일 다시 복습)</button>
       <div class="memo-box">
         <div style="font-size:11.5px;font-weight:800;color:var(--muted)">🧠 나만의 암기 이유·장면 메모 (자동 저장·동기화)</div>
         <div class="memo-row">
@@ -1177,12 +1194,12 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
         <button class="blurt-lv-btn lv2" id="btnBlurtLv2" onclick="setBlurtLevel(2)">🧩 2.칩게임<br><span style="font-size:9.5px;font-weight:700;opacity:0.9">함정거르기</span></button>
         <button class="blurt-lv-btn lv3" id="btnBlurtLv3" onclick="setBlurtLevel(3)">🟡 3.초성<br><span style="font-size:9.5px;font-weight:700;opacity:0.9">ㄱㄷ·□□</span></button>
         <button class="blurt-lv-btn lv4" id="btnBlurtLv4" onclick="setBlurtLevel(4)">🟠 4.가리기<br><span style="font-size:9.5px;font-weight:700;opacity:0.9">셀로판지</span></button>
-        <button class="blurt-lv-btn lv5" id="btnBlurtLv5" onclick="setBlurtLevel(5)">🔴 5.말백지<br><span style="font-size:9.5px;font-weight:700;opacity:0.9">요소별 말하기</span></button>
+        <button class="blurt-lv-btn lv5" id="btnBlurtLv5" onclick="setBlurtLevel(5)">⚡ 5.실전퀴즈<br><span style="font-size:9.5px;font-weight:700;opacity:0.9">이 장 바로풀기</span></button>
       </div>
 
       <!-- Quick Toolbar -->
       <div class="blurt-sub-bar">
-        <button class="blurt-sub-btn" id="btnBlurtFocus" onclick="toggleBlurtFocus()">🎯 1개씩 집중</button>
+        <button class="blurt-sub-btn" id="btnBlurtFocus" onclick="toggleBlurtFocus()" title="전체 → 3개씩 묶기 → 1개씩 집중 전환">📋 전체 보기</button>
         <button class="blurt-sub-btn on" id="btnBlurtHook" onclick="toggleBlurtHook()">💡 암기훅 ON</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtMaskAll" onclick="toggleAllBlurtMasks()">👁️ 칩 전부열기</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtLenHint" onclick="toggleBlurtLenHint()" title="4단계 셀로판지 정확한 1:1 글자수 힌트 켜기/끄기">📏 글자수 OFF</button>
@@ -1214,11 +1231,6 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
       <!-- Lv.1 Action -->
       <div id="blurtLv1Actions">
         <button class="primary-btn" id="btnBlurtToLv2" style="background:linear-gradient(135deg,#059669,#2563EB)" onclick="goNextBlurtLevel()">🧩 2단계 [함정 칩 게임]으로 바로 암기 테스트 →</button>
-      </div>
-
-      <!-- Lv.5 Step 1 (Bulk Reveal Helper) -->
-      <div id="blurtStep1Actions" class="hidden" style="margin-bottom:8px">
-        <button class="secondary-btn" id="btnBlurtReveal" onclick="revealBlurt()">👁️ 전체 카드 한 번에 펼치기</button>
       </div>
 
       <!-- Quick Retry Previous Missed (shown on Lv.1/2/3/4/5 when prevMissed exists & not retrying) -->
@@ -1266,6 +1278,7 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
         <div class="stat-pill"><b id="resMaxCombo">9</b><span>최대 콤보</span></div>
       </div>
       <button class="primary-btn" id="btnRevenge" onclick="startWrongRevenge()">🔥 방금 틀린 오답만 바로 복수전!</button>
+      <button class="secondary-btn hidden" id="btnBackToBlurt" style="margin-top:8px;border-color:var(--violet);color:var(--violet)" onclick="returnToBlurtSheet()">🧠 방금 보던 백지복원 장으로 돌아가기</button>
       <div class="btn-row">
         <button class="secondary-btn" onclick="retrySameMode()">🔄 같은 모드 다시하기</button>
         <button class="secondary-btn" onclick="goTab('home')">🏠 홈으로</button>
@@ -1494,6 +1507,8 @@ const state = {
   hearts: 3,
   timeLeft: 60,
   timeScore: 0,
+  timePaused: false,
+  lastBlurtQuiz: null,
   timerHandle: null,
   advanceTimer: null,
   cmpIdx: 0,
@@ -1645,6 +1660,8 @@ function mergeProfiles(local, remote) {
         best: Math.max(a.best || 0, b.best || 0),
         runs: Math.max(a.runs || 0, b.runs || 0),
         bestLv: Math.max(a.bestLv || 0, b.bestLv || 0),
+        srsBox: newer.srsBox !== undefined ? newer.srsBox : (older.srsBox || 0),
+        due: newer.due !== undefined ? newer.due : (older.due || 0),
         scratch: newer.scratch !== undefined ? newer.scratch : (older.scratch || ""),
         ts: Math.max(a.ts || 0, b.ts || 0)
       };
@@ -2006,7 +2023,7 @@ function updateDashboard() {
   document.getElementById("btnStartSrs").textContent = dueIds.length ? `오늘 복습 (${Math.min(dueIds.length, 20)}문항) →` : "신규 추천 15문항 →";
   document.getElementById("srsDesc").textContent = dueIds.length
     ? `망각 직전 ${dueIds.length}문항 대기 중 · 장기기억 마스터(14~30일 상자) ${mst.masteredTotal}문항`
-    : `오늘 예정 복습 완료! 신규 추천 15문항(빈칸+O/X+4지선다)으로 간격반복을 쌓아보세요!`;
+    : `오늘 예정 복습 완료! 부교공 60:20:20 비중 신규 추천 15문항으로 간격반복을 쌓아보세요!`;
   document.getElementById("mRailPct").textContent = mst.rail + "%";
   document.getElementById("mRailBar").style.width = mst.rail + "%";
   document.getElementById("mUrbanPct").textContent = mst.urban + "%";
@@ -2020,9 +2037,19 @@ function updateDashboard() {
   document.getElementById("clozeNumTag").textContent = getFilteredCloze(true).length + "문항";
   const blurtDone = BLURT_DATA.filter(s => profile.blurt && profile.blurt[s.id] && profile.blurt[s.id].runs > 0).length;
   const blurtPerfect = BLURT_DATA.filter(s => profile.blurt && profile.blurt[s.id] && profile.blurt[s.id].runs > 0 && profile.blurt[s.id].pct === 100).length;
-  document.getElementById("blurtCountTag").textContent = blurtDone
-    ? (blurtPerfect === BLURT_DATA.length ? "18/18 정복!" : `${blurtDone}/${BLURT_DATA.length} 진행`)
-    : `${BLURT_DATA.length}장 · ${BLURT_DATA.reduce((a, s) => a + s.items.length, 0)}카드`;
+  const dueBlurtCnt = getDueBlurtCount();
+  const blurtTagEl = document.getElementById("blurtCountTag");
+  if (dueBlurtCnt > 0) {
+    blurtTagEl.textContent = `⏰ 복습 ${dueBlurtCnt}장`;
+    blurtTagEl.style.background = "#FEF3C7";
+    blurtTagEl.style.color = "#B45309";
+  } else {
+    blurtTagEl.style.background = "";
+    blurtTagEl.style.color = "";
+    blurtTagEl.textContent = blurtDone
+      ? (blurtPerfect === BLURT_DATA.length ? "18/18 정복!" : `${blurtDone}/${BLURT_DATA.length} 진행`)
+      : `${BLURT_DATA.length}장 · ${BLURT_DATA.reduce((a, s) => a + s.items.length, 0)}카드`;
+  }
 }
 
 function setLaw(law) {
@@ -2078,18 +2105,52 @@ function buildQueueItemById(id) {
   return null;
 }
 
+function pickBalancedLawItems(law, count, onlyUnseen, excludeSet) {
+  const filterFn = x => x.law === law && (!onlyUnseen || !profile.srs[x.id]) && !excludeSet.has(x.id);
+  const cl = shuffle(CLOZE_DATA.filter(filterFn)).map(item => ({ type: "cl", item }));
+  const ox = shuffle(OX_DATA.filter(filterFn)).map(item => ({ type: "ox", item }));
+  const mc = shuffle(MC_DATA.filter(filterFn)).map(item => ({ type: "mc", item, options: buildMcOptions(item) }));
+  const per = Math.floor(count / 3);
+  const picked = cl.slice(0, per).concat(ox.slice(0, per), mc.slice(0, count - per * 2));
+  if (picked.length < count) {
+    const rest = shuffle(cl.slice(per).concat(ox.slice(per), mc.slice(count - per * 2)));
+    picked.push(...rest.slice(0, count - picked.length));
+  }
+  picked.forEach(q => excludeSet.add(q.item.id));
+  return picked.slice(0, count);
+}
+
 function startSrsReview() {
   const due = getDueSrsIds().slice(0, 20);
   let qList = due.map(buildQueueItemById).filter(Boolean);
   if (!qList.length) {
-    // Pick 15 unseen high-yield mixed items (5 cloze + 5 O/X + 5 4-choice)
-    const unseenCl = shuffle(CLOZE_DATA.filter(x => !profile.srs[x.id])).slice(0, 5).map(item => ({ type: "cl", item }));
-    const unseenOx = shuffle(OX_DATA.filter(x => !profile.srs[x.id])).slice(0, 5).map(item => ({ type: "ox", item }));
-    const unseenMc = shuffle(MC_DATA.filter(x => !profile.srs[x.id])).slice(0, 5).map(item => ({ type: "mc", item, options: buildMcOptions(item) }));
-    qList = shuffle(unseenCl.concat(unseenOx, unseenMc));
-    if (!qList.length) {
-      qList = shuffle(CLOZE_DATA).slice(0, 15).map(item => ({ type: "cl", item }));
+    const used = new Set();
+    if (state.law !== "all") {
+      qList = pickBalancedLawItems(state.law, 15, true, used);
+      if (qList.length < 15) {
+        qList = qList.concat(pickBalancedLawItems(state.law, 15 - qList.length, false, used));
+      }
+    } else {
+      // Busan BTC actual 60:20:20 exam weight (safety 9 + urban 3 + rail 3 = 15Q)
+      const quotas = [["safety", 9], ["urban", 3], ["rail", 3]];
+      quotas.forEach(([law, cnt]) => {
+        qList.push(...pickBalancedLawItems(law, cnt, true, used));
+      });
+      if (qList.length < 15) {
+        quotas.forEach(([law]) => {
+          if (qList.length < 15) qList.push(...pickBalancedLawItems(law, 15 - qList.length, true, used));
+        });
+      }
+      if (qList.length < 15) {
+        quotas.forEach(([law, cnt]) => {
+          const have = qList.filter(q => q.item.law === law).length;
+          if (have < cnt && qList.length < 15) {
+            qList.push(...pickBalancedLawItems(law, Math.min(cnt - have, 15 - qList.length), false, used));
+          }
+        });
+      }
     }
+    qList = shuffle(qList);
   }
   launchSession("srs", qList);
 }
@@ -2376,6 +2437,7 @@ function launchSession(mode, queue) {
   state.hearts = 3;
   state.timeLeft = 60;
   state.timeScore = 0;
+  state.timePaused = false;
 
   ["viewHome", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
   document.getElementById("navTabs").classList.add("hidden");
@@ -2387,6 +2449,7 @@ function launchSession(mode, queue) {
   if (mode === "time") {
     updateTimerUI();
     state.timerHandle = setInterval(() => {
+      if (state.timePaused) return;
       state.timeLeft--;
       updateTimerUI();
       if (state.timeLeft <= 0) finishSession();
@@ -2403,7 +2466,10 @@ function stopTimers() {
   stopBlurtTts();
 }
 function updateTimerUI() {
-  document.getElementById("playTimer").textContent = `⏱️ ${Math.max(0, state.timeLeft)}s · ${state.timeScore}점`;
+  const s = Math.max(0, state.timeLeft);
+  document.getElementById("playTimer").textContent = state.timePaused
+    ? `⏸️ 해설 확인 중 (${s}s)`
+    : `⏱️ ${s}s · ${state.timeScore}점`;
 }
 
 function renderQuestion() {
@@ -2437,7 +2503,9 @@ function renderQuestion() {
     document.getElementById("playHearts").textContent = "❤️".repeat(state.hearts) + "🖤".repeat(3 - state.hearts);
     document.getElementById("progBar").style.width = Math.min(100, state.correctCnt * 4) + "%";
   } else {
-    document.getElementById("playCounter").textContent = `${state.idx + 1} / ${state.queue.length}`;
+    document.getElementById("playCounter").textContent = cur.isRetry
+      ? `${state.idx + 1} / ${state.queue.length} · 🔁재도전`
+      : `${state.idx + 1} / ${state.queue.length}`;
     document.getElementById("progBar").style.width = ((state.idx / state.queue.length) * 100) + "%";
   }
 
@@ -2491,7 +2559,21 @@ function renderQuestion() {
     setTimeout(() => inp.focus(), 60);
   }
 
+  const qSubEl = document.getElementById("qSub");
+  if (cur.isRetry) {
+    qSubEl.textContent = "🔁 방금 틀린 문제 즉시 재도전! (스스로 맞히고 기억 고정!)";
+    qSubEl.style.color = "#D97706";
+    qSubEl.style.fontWeight = "800";
+  } else {
+    qSubEl.style.color = "";
+    qSubEl.style.fontWeight = "";
+  }
+
   updateStarBtn(cur.item.id);
+  const lgBtn = document.getElementById("btnLuckyGuess");
+  lgBtn.classList.add("hidden");
+  lgBtn.disabled = false;
+  lgBtn.textContent = "🤔 찍어서 맞힘 (내일 다시 복습)";
   document.getElementById("feedbackBox").className = "feedback";
   document.getElementById("btnNext").classList.add("hidden");
   document.getElementById("memoInput").value = (profile.notes[cur.item.id] && profile.notes[cur.item.id].text) || "";
@@ -2590,11 +2672,58 @@ function answerMC(idx) {
   handleGrade(isOk, cur, cur.item.exp);
 }
 
+function markLuckyGuess() {
+  const cur = state.queue[state.idx];
+  if (!cur || !state.answered || cur.isRetry) return;
+  const id = cur.item.id;
+  const prevCleared = (profile.wrongCleared && profile.wrongCleared[id]) || 0;
+  const now = Math.max(Date.now(), prevCleared + 1);
+  profile.srs[id] = { box: 1, due: now + 86400000, ts: now };
+  const prevW = (profile.wrongs[id] && profile.wrongs[id].count) || 0;
+  profile.wrongs[id] = { count: Math.max(1, prevW), ts: now };
+  // Intentionally do NOT increment wrongHist so honest lucky-guess calibration adds no repeat penalty
+  const btn = document.getElementById("btnLuckyGuess");
+  btn.disabled = true;
+  btn.textContent = "✅ 내일 복습 & 오답노트에 담았습니다";
+  saveProfile(true);
+  document.getElementById("wrongBadge").textContent = Object.keys(profile.wrongs).length;
+}
+
 function handleGrade(isOk, cur, expText) {
-  profile.solved++;
-  recordSRS(cur.item.id, isOk);
   const qCard = document.getElementById("qCard");
   const fb = document.getElementById("feedbackBox");
+  const lgBtn = document.getElementById("btnLuckyGuess");
+  lgBtn.classList.add("hidden");
+  lgBtn.disabled = false;
+  lgBtn.textContent = "🤔 찍어서 맞힘 (내일 다시 복습)";
+
+  // In-session Successive Relearning retry item (Rawson & Dunlosky 2011/2013)
+  // Does NOT prematurely promote SRS past box 1, clear wrongs, advance repeatStreak, or double-penalize wrongHist
+  if (cur.isRetry) {
+    if (isOk) {
+      state.xpGain += 5;
+      profile.xp += 5;
+      playSfx("ok", 4);
+      qCard.classList.add("pop");
+      fb.className = "feedback show ok";
+      document.getElementById("fbTitle").textContent = "🎯 즉시 재인출 성공! (+5 XP · 1상자 유지, 내일 한 번 더 고정)";
+    } else {
+      playSfx("bad");
+      qCard.classList.add("shake");
+      fb.className = "feedback show bad";
+      document.getElementById("fbTitle").textContent = "🔁 재도전 오답! 핵심어·숫자를 소리 내어 한 번 더 읽고 넘어가세요 (1상자 유지)";
+    }
+    document.getElementById("fbBody").textContent = expText;
+    saveProfile(true);
+    document.getElementById("btnNext").textContent = (state.idx + 1 >= state.queue.length)
+      ? "결과 확인하기 🏆 (Enter)"
+      : "다음 문제 → (Enter / Space)";
+    document.getElementById("btnNext").classList.remove("hidden");
+    return;
+  }
+
+  profile.solved++;
+  recordSRS(cur.item.id, isOk);
   let clearedRevenge = false;
   const newBox = profile.srs[cur.item.id].box;
 
@@ -2636,6 +2765,9 @@ function handleGrade(isOk, cur, expText) {
       state.timeLeft += 2;
       state.timeScore += 100 + (state.combo - 1) * 20;
       updateTimerUI();
+    } else {
+      // Show 1-tap lucky-guess calibration button (Butterfield & Metcalfe 2001)
+      lgBtn.classList.remove("hidden");
     }
     fb.className = "feedback show ok";
     const srsNote = ` · 다음 복습 ${SRS_DAYS[newBox]}일 후`;
@@ -2657,8 +2789,19 @@ function handleGrade(isOk, cur, expText) {
       ts: Date.now()
     };
     const rh = recordWrongHistory(cur.item.id);
+    let requeueNote = "";
+    if (state.mode !== "time" && state.mode !== "surv") {
+      const retryItem = cur.type === "mc"
+        ? { type: "mc", item: cur.item, options: buildMcOptions(cur.item), isRetry: true }
+        : { type: cur.type, item: cur.item, isRetry: true };
+      const insertAt = Math.min(state.queue.length, state.idx + 4);
+      state.queue.splice(insertAt, 0, retryItem);
+      const gap = insertAt - state.idx - 1;
+      requeueNote = gap === 0 ? " · 🔁 바로 다음 자동 재출제!" : ` · 🔁 ${gap}문제 뒤 자동 재출제!`;
+    }
     if (state.mode === "time") {
       state.timeLeft = Math.max(0, state.timeLeft - 3);
+      if (state.timeLeft > 0) state.timePaused = true;
       updateTimerUI();
     }
     if (state.mode === "surv") {
@@ -2666,9 +2809,9 @@ function handleGrade(isOk, cur, expText) {
       document.getElementById("playHearts").textContent = "❤️".repeat(Math.max(0, state.hearts)) + "🖤".repeat(3 - Math.max(0, state.hearts));
     }
     fb.className = "feedback show bad";
-    document.getElementById("fbTitle").textContent = rh.enteredRepeat
+    document.getElementById("fbTitle").textContent = (rh.enteredRepeat
       ? `❌ 오답! 🔁 누적 ${rh.count}회 → [상습오답함] 자동 저장!`
-      : "❌ 오답! (오답노트 저장 · 간격반복 1상자 초기화)";
+      : "❌ 오답! (오답노트 저장 · 1상자 초기화)") + requeueNote;
   }
 
   document.getElementById("fbBody").textContent = expText;
@@ -2681,6 +2824,7 @@ function handleGrade(isOk, cur, expText) {
         if (state.mode === "time" && state.answered && state.timeLeft > 0) nextQuestion();
       }, 550);
     } else {
+      document.getElementById("btnNext").textContent = "해설 확인 완료 · 타이머 재개 → (Enter)";
       document.getElementById("btnNext").classList.remove("hidden");
     }
     return;
@@ -2700,12 +2844,18 @@ function handleGrade(isOk, cur, expText) {
 
 function nextQuestion() {
   if (state.advanceTimer) { clearTimeout(state.advanceTimer); state.advanceTimer = null; }
+  if (state.timePaused) { state.timePaused = false; updateTimerUI(); }
   if (state.mode === "surv" && state.hearts <= 0) { finishSession(); return; }
   state.idx++;
   renderQuestion();
 }
 
-function quitGame() { stopTimers(); goTab("home"); }
+function quitGame() {
+  const backBlurt = (state.mode === "blurt_quiz" && state.lastBlurtQuiz);
+  stopTimers();
+  if (backBlurt) returnToBlurtSheet();
+  else goTab("home");
+}
 
 // === Cross-Law Comparison Table Mode ===
 function startCompareMode() {
@@ -2871,20 +3021,99 @@ function cleanTextForTts(s) {
     .replace(/\bO\b/g, "해당");
 }
 
+// 1:1 mapping from 18 Blurting sheets to exact SETS_DATA IDs for Lv.5 inline chapter quiz
+const BLURT_SET_MAP = {
+  bl_0: [18],
+  bl_1: [19],
+  bl_2: [20],
+  bl_3: [21],
+  bl_4: [22],
+  bl_5: [23],
+  bl_6: [24],
+  bl_7: [25],
+  bl_8: [26],
+  bl_9: [27],
+  bl_10: [28],
+  bl_11: [29, 30],
+  bl_12: [10, 11],
+  bl_13: [12, 13, 14],
+  bl_14: [14, 15, 16, 17, 31],
+  bl_15: [0, 1, 2],
+  bl_16: [2, 3],
+  bl_17: [4, 5, 6, 7, 8, 9, 32]
+};
+
+function isBlurtSheetDue(sheetId) {
+  const rec = profile.blurt && profile.blurt[sheetId];
+  return !!(rec && rec.runs > 0 && rec.due && rec.due <= Date.now());
+}
+function getDueBlurtCount() {
+  return BLURT_DATA.filter(s => isBlurtSheetDue(s.id)).length;
+}
+function getBlurtChapterPool(sheet) {
+  const setIds = BLURT_SET_MAP[sheet.id] || [];
+  const idSet = new Set(setIds);
+  const oxList = OX_DATA.filter(x => idSet.has(x.setId));
+  const mcList = MC_DATA.filter(x => idSet.has(x.setId));
+  return { setIds, oxList, mcList };
+}
+function startBlurtChapterQuiz(kind, limit) {
+  const sheet = BLURT_DATA[blurtState.idx];
+  if (!sheet) return;
+  const { oxList, mcList } = getBlurtChapterPool(sheet);
+  let qList = [];
+  if (kind === "mix") {
+    const oxPick = shuffle(oxList).slice(0, Math.min(5, oxList.length)).map(item => ({ type: "ox", item }));
+    const mcPick = shuffle(mcList).slice(0, Math.max(0, limit - oxPick.length)).map(item => ({ type: "mc", item, options: buildMcOptions(item) }));
+    qList = oxPick.concat(mcPick);
+    if (qList.length < limit) {
+      const used = new Set(qList.map(q => q.item.id));
+      const extraOx = shuffle(oxList.filter(x => !used.has(x.id))).map(item => ({ type: "ox", item }));
+      qList = qList.concat(extraOx.slice(0, limit - qList.length));
+    }
+    qList = shuffle(qList);
+  } else if (kind === "mc") {
+    qList = shuffle(mcList).slice(0, limit).map(item => ({ type: "mc", item, options: buildMcOptions(item) }));
+  } else if (kind === "ox") {
+    qList = shuffle(oxList).slice(0, limit).map(item => ({ type: "ox", item }));
+  } else if (kind === "wrong") {
+    const wrongIds = oxList.concat(mcList).filter(x => profile.wrongs && profile.wrongs[x.id]).map(x => x.id);
+    qList = shuffle(wrongIds).map(buildQueueItemById).filter(Boolean);
+  } else {
+    qList = shuffle(
+      oxList.map(item => ({ type: "ox", item }))
+        .concat(mcList.map(item => ({ type: "mc", item, options: buildMcOptions(item) })))
+    );
+  }
+  if (!qList.length) { alert("이 장에 해당하는 문항이 없습니다."); return; }
+  state.lastBlurtQuiz = { sheetIdx: blurtState.idx, kind, limit };
+  flushBlurtScratch(false);
+  launchSession("blurt_quiz", qList);
+}
+function returnToBlurtSheet() {
+  stopTimers();
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById("navTabs").classList.add("hidden");
+  document.getElementById("viewBlurt").classList.remove("hidden");
+  const targetIdx = (state.lastBlurtQuiz && typeof state.lastBlurtQuiz.sheetIdx === "number") ? state.lastBlurtQuiz.sheetIdx : blurtState.idx;
+  blurtState.lv = 5;
+  loadBlurtSheet(targetIdx, false, true);
+}
+
 const blurtState = {
   idx: 0,
-  lv: 1,              // 1:암기 | 2:칩게임 | 3:초성 | 4:가리기 | 5:완전백지
-  focusMode: false,   // false: 전체 보기 | true: 1개씩 집중
+  lv: 1,              // 1:암기 | 2:칩게임 | 3:초성 | 4:가리기 | 5:실전퀴즈
+  focusMode: 0,       // 0: 전체 보기 | 3: 3개씩 묶기 | 1: 1개씩 집중
   focusPos: 0,        // index within activeIndices
-  showHooks: true,    // global hook visibility (auto ON for lv1, OFF for lv2~5)
+  showHooks: true,    // global hook visibility (auto ON for lv1, OFF for lv2~4)
   showLenHint: false, // lv4 cellophane: false=uniform '?' (no length cue), true=exact 1:1 char slots
   hookPeek: {},       // itemIdx -> true (1-item peek when global OFF)
   scratchOpen: false,
-  revealed: false,    // used in lv5 (full blank)
   retryOnly: false,
   activeIndices: [],
   openToks: {},       // "itemIdx_tokIdx" -> true (cellophane peeled open)
-  slotStates: {},     // "itemIdx_tokIdx" -> "ok" | "bad" (Lv.5 spoken slot recall)
   chipGames: {},      // itemIdx -> { pool:[{text,ok}], pickedOk:Set, pickedBad:Set, done:bool }
   grades: {},         // itemIdx -> true | false
   savedThisRound: false,
@@ -2991,8 +3220,8 @@ function runBlurtTtsStep() {
   const sheet = BLURT_DATA[blurtState.idx];
   const it = sheet.items[itemIdx];
   blurtState.ttsActiveItem = itemIdx;
-  if (blurtState.focusMode) {
-    blurtState.focusPos = blurtState.ttsPos;
+  if (blurtState.focusMode > 0 && blurtState.lv !== 5) {
+    blurtState.focusPos = blurtState.focusMode === 3 ? Math.floor(blurtState.ttsPos / 3) * 3 : blurtState.ttsPos;
     renderBlurtBody();
   } else {
     document.querySelectorAll("#blurtList .blurt-item").forEach(el => {
@@ -3023,7 +3252,7 @@ function toggleBlurtTts() {
     return;
   }
   blurtState.ttsOn = true;
-  blurtState.ttsPos = blurtState.focusMode ? blurtState.focusPos : 0;
+  blurtState.ttsPos = blurtState.focusMode > 0 ? blurtState.focusPos : 0;
   const btn = document.getElementById("btnBlurtTts");
   btn.textContent = "⏹️ 중지";
   btn.classList.add("synced");
@@ -3044,10 +3273,7 @@ function speakSingleBlurtItem(itemIdx) {
     return;
   }
   const it = BLURT_DATA[blurtState.idx].items[itemIdx];
-  const lv5AllOpen = isLv5CardOpen(itemIdx, it);
-  const txt = (blurtState.lv === 5 && !blurtState.revealed && !lv5AllOpen)
-    ? `${itemIdx + 1}번. ${it.k}`
-    : `${itemIdx + 1}번. ${it.k}. ${it.v}. ${it.hook || ""}`;
+  const txt = `${itemIdx + 1}번. ${it.k}. ${it.v}. ${it.hook || ""}`;
   speakUtterance(txt);
 }
 
@@ -3078,11 +3304,12 @@ function populateBlurtSelect() {
   const emo = { safety: "🛡️", urban: "🚇", rail: "🚄" };
   sel.innerHTML = BLURT_DATA.map((s, i) => {
     const rec = profile.blurt && profile.blurt[s.id];
+    const isDue = isBlurtSheetDue(s.id);
     let st = "미실시";
     if (rec && rec.runs > 0) {
       const mLen = (rec.missed && rec.missed.length) || 0;
       const lvTxt = rec.bestLv ? `L${rec.bestLv}·` : "";
-      st = mLen === 0 ? `✅${lvTxt}100%` : `${lvTxt}${rec.pct}%·🔴${mLen}`;
+      st = (isDue ? "⏰" : "") + (mLen === 0 ? `✅${lvTxt}100%` : `${lvTxt}${rec.pct}%·🔴${mLen}`);
     }
     return `<option value="${i}">${i + 1}. ${emo[s.law] || "🧠"} [${st}] ${escapeHtml(s.title)} (${s.items.length})</option>`;
   }).join("");
@@ -3092,10 +3319,13 @@ function populateBlurtSelect() {
 function renderBlurtMap() {
   document.getElementById("blurtMap").innerHTML = BLURT_DATA.map((s, i) => {
     const rec = profile.blurt && profile.blurt[s.id];
+    const isDue = isBlurtSheetDue(s.id);
     const cls = ["blurt-dot"];
     if (rec && rec.runs > 0) cls.push(rec.pct === 100 ? "done-full" : "done-part");
+    if (isDue) cls.push("due-rev");
     if (i === blurtState.idx) cls.push("current");
-    return `<button class="${cls.join(" ")}" title="${escapeHtml(s.title)}" onclick="loadBlurtSheet(${i})">${i + 1}</button>`;
+    const tip = isDue ? `${s.title} · ⏰ 복습 예정!` : s.title;
+    return `<button class="${cls.join(" ")}" title="${escapeHtml(tip)}" onclick="loadBlurtSheet(${i})">${i + 1}</button>`;
   }).join("");
 }
 
@@ -3108,12 +3338,23 @@ function refreshBlurtHeaderMeta() {
   if (rec && rec.runs > 0) {
     const mLen = (rec.missed && rec.missed.length) || 0;
     const lvTag = rec.bestLv ? `Lv.${rec.bestLv} · ` : "";
-    hb.textContent = mLen === 0
-      ? `✅ ${lvTag}100% 정복 (${rec.runs}회)`
-      : `${lvTag}최근 ${rec.pct}% · 🔴${mLen}개`;
-    hb.style.background = mLen === 0 ? "var(--ok-bg)" : "var(--bad-bg)";
-    hb.style.color = mLen === 0 ? "var(--ok)" : "var(--bad)";
-    hb.style.borderColor = mLen === 0 ? "var(--ok)" : "var(--bad)";
+    let revNote = "";
+    if (rec.due) {
+      if (rec.due <= Date.now()) revNote = " · ⏰ 오늘 복습!";
+      else revNote = ` · ${Math.max(1, Math.ceil((rec.due - Date.now()) / 86400000))}일 후 복습`;
+    }
+    hb.textContent = (mLen === 0
+      ? `✅ ${lvTag}100% (${rec.runs}회)`
+      : `${lvTag}최근 ${rec.pct}% · 🔴${mLen}개`) + revNote;
+    if (rec.due && rec.due <= Date.now()) {
+      hb.style.background = "#FEF3C7";
+      hb.style.color = "#B45309";
+      hb.style.borderColor = "#D97706";
+    } else {
+      hb.style.background = mLen === 0 ? "var(--ok-bg)" : "var(--bad-bg)";
+      hb.style.color = mLen === 0 ? "var(--ok)" : "var(--bad)";
+      hb.style.borderColor = mLen === 0 ? "var(--ok)" : "var(--bad)";
+    }
   } else {
     hb.textContent = "미실시";
     hb.style.background = "";
@@ -3163,9 +3404,7 @@ function resetBlurtLevelState() {
   blurtState.focusPos = 0;
   blurtState.showHooks = (blurtState.lv === 1);
   blurtState.hookPeek = {};
-  blurtState.revealed = false;
   blurtState.openToks = {};
-  blurtState.slotStates = {};
   blurtState.grades = {};
   blurtState.savedThisRound = false;
   blurtState.xpAwardedThisRound = false;
@@ -3198,15 +3437,23 @@ function goNextBlurtLevel() {
 }
 
 function toggleBlurtFocus() {
-  blurtState.focusMode = !blurtState.focusMode;
-  blurtState.focusPos = Math.min(blurtState.focusPos, Math.max(0, blurtState.activeIndices.length - 1));
+  // Cycle: 0 (전체 보기) -> 3 (3개씩 묶기) -> 1 (1개씩 집중) -> 0
+  if (blurtState.focusMode === 0) blurtState.focusMode = 3;
+  else if (blurtState.focusMode === 3) blurtState.focusMode = 1;
+  else blurtState.focusMode = 0;
+  const maxIdx = Math.max(0, blurtState.activeIndices.length - 1);
+  blurtState.focusPos = Math.min(blurtState.focusPos, maxIdx);
+  if (blurtState.focusMode === 3) blurtState.focusPos = Math.floor(blurtState.focusPos / 3) * 3;
   renderBlurtBody();
 }
 
 function moveBlurtFocus(delta) {
   const n = blurtState.activeIndices.length;
   if (!n) return;
-  blurtState.focusPos = (blurtState.focusPos + delta + n) % n;
+  const step = blurtState.focusMode === 3 ? 3 : 1;
+  const totalPages = Math.ceil(n / step);
+  const curPage = Math.floor(blurtState.focusPos / step);
+  blurtState.focusPos = ((curPage + delta + totalPages) % totalPages) * step;
   renderBlurtBody();
 }
 
@@ -3256,34 +3503,6 @@ function toggleAllBlurtMasks() {
 
 function toggleBlurtLenHint() {
   blurtState.showLenHint = !blurtState.showLenHint;
-  renderBlurtBody();
-}
-
-function isLv5CardOpen(itemIdx, it) {
-  const toks = getBlurtTokens(it);
-  return toks.length > 0 && toks.every((_, tIdx) => !!blurtState.slotStates[`${itemIdx}_${tIdx}`]);
-}
-
-function tapBlurtSlot(itemIdx, tokIdx) {
-  const key = `${itemIdx}_${tokIdx}`;
-  const cur = blurtState.slotStates[key];
-  if (!cur) {
-    blurtState.slotStates[key] = "ok";
-    playSfx("ok", 2);
-  } else if (cur === "ok") {
-    blurtState.slotStates[key] = "bad";
-    playSfx("bad");
-  } else {
-    blurtState.slotStates[key] = "ok";
-    playSfx("ok", 3);
-  }
-  const it = BLURT_DATA[blurtState.idx].items[itemIdx];
-  const toks = getBlurtTokens(it);
-  if (toks.every((_, t) => !!blurtState.slotStates[`${itemIdx}_${t}`])) {
-    const hasBad = toks.some((_, t) => blurtState.slotStates[`${itemIdx}_${t}`] === "bad");
-    blurtState.grades[itemIdx] = !hasBad;
-    blurtState.savedThisRound = false;
-  }
   renderBlurtBody();
 }
 
@@ -3353,10 +3572,14 @@ function renderBlurtBody() {
   }
   // Update toolbar buttons
   const fBtn = document.getElementById("btnBlurtFocus");
-  fBtn.classList.toggle("on", blurtState.focusMode);
-  fBtn.textContent = blurtState.focusMode ? "📋 전체 보기" : "🎯 1개씩 집중";
+  fBtn.classList.toggle("hidden", lv === 5);
+  fBtn.classList.toggle("on", blurtState.focusMode > 0);
+  fBtn.textContent = blurtState.focusMode === 3
+    ? "🧩 3개씩 집중"
+    : (blurtState.focusMode === 1 ? "🎯 1개씩 집중" : "📋 전체 보기");
 
   const hBtn = document.getElementById("btnBlurtHook");
+  hBtn.classList.toggle("hidden", lv === 5);
   hBtn.classList.toggle("on", blurtState.showHooks);
   hBtn.textContent = blurtState.showHooks ? "💡 암기훅 ON" : "💡 암기훅 OFF";
 
@@ -3374,41 +3597,110 @@ function renderBlurtBody() {
   }
   document.getElementById("btnBlurtScratchToggle").classList.toggle("on", blurtState.scratchOpen);
 
-  // Focus nav bar
+  // Focus nav bar (0: all, 3: 3-card chunk, 1: single card)
   const fNav = document.getElementById("blurtFocusNav");
-  if (blurtState.focusMode && totalActive > 1) {
+  const chunkSize = blurtState.focusMode;
+  let chunkStart = 0;
+  if (lv !== 5 && chunkSize > 0 && totalActive > chunkSize) {
     fNav.classList.remove("hidden");
     blurtState.focusPos = Math.max(0, Math.min(blurtState.focusPos, totalActive - 1));
-    document.getElementById("blurtFocusPos").textContent = `${blurtState.focusPos + 1} / ${totalActive} 항목`;
+    chunkStart = chunkSize === 3 ? Math.floor(blurtState.focusPos / 3) * 3 : blurtState.focusPos;
+    const chunkEnd = Math.min(totalActive, chunkStart + chunkSize);
+    document.getElementById("blurtFocusPos").textContent = chunkSize === 3
+      ? `${chunkStart + 1}~${chunkEnd} / ${totalActive} 항목`
+      : `${chunkStart + 1} / ${totalActive} 항목`;
   } else {
     fNav.classList.add("hidden");
   }
 
   // Phase banner
   const phaseEl = document.getElementById("blurtPhaseBanner");
-  if (blurtState.retryOnly) {
+  if (lv === 5) {
+    phaseEl.className = "blurt-phase";
+    phaseEl.textContent = `⚡ 5단계 이 장 실전퀴즈 — 방금 1~4단계로 외운 조문을 실제 O/X · 4지선다 함정 문제로 바로 검증하세요!`;
+  } else if (blurtState.retryOnly) {
     phaseEl.className = "blurt-phase retry";
     phaseEl.textContent = `🔴 빨간펜 재시험 (놓친 ${totalActive}개만 집중!) — 현재 Lv.${lv} 단계에서 복원 중!`;
   } else if (lv === 1) {
     phaseEl.className = "blurt-phase lv1";
-    phaseEl.textContent = `🟢 1단계 암기 (${totalActive}개) — 💡 두문자 훅과 보라색 핵심어를 소리 내어 1번 읽거나 [🔊 듣기]를 눌러 귀로 익히세요!`;
+    phaseEl.textContent = `🟢 1단계 암기 (${totalActive}개) — 💡 두문자 훅과 보라색 핵심어를 소리 내어 1번 읽거나 [🧩 3개씩]으로 쪼개 익히세요!`;
   } else if (lv === 2) {
     phaseEl.className = "blurt-phase lv2";
     phaseEl.textContent = `🧩 2단계 함정 칩 게임 — 타이핑 ZERO! 기출 오답 미끼를 피해 진짜 핵심어 칩만 톡톡 골라내세요!`;
   } else if (lv === 3) {
     phaseEl.className = "blurt-phase grade";
     phaseEl.textContent = `🟡 3단계 초성 셀로판지 — [ㄱㄷ·□□] 초성만 보고 떠올린 뒤, 각 칩을 1개씩 탭해 확인하고 ✅/❌ 체크하세요!`;
-  } else if (lv === 4) {
+  } else {
     phaseEl.className = "blurt-phase grade";
     phaseEl.textContent = blurtState.showLenHint
       ? `🟠 4단계 블라인드 (1:1 글자수 힌트 ON · ●글자/□숫자) — 각 칩을 1개씩 탭해 확인하고 ✅/❌ 체크하세요!`
       : `🟠 4단계 블라인드 셀로판지 — 글자수 힌트 없는 동일 폭 [?] 테이프! 막힐 때만 [📏 글자수]를 켜보세요!`;
-  } else if (!blurtState.revealed) {
-    phaseEl.className = "blurt-phase";
-    phaseEl.textContent = `🗣️ 5단계 말백지 (${totalActive}개 · 문맥 ZERO!) — 핵심어를 입으로 말한 뒤 슬롯을 탭! (1탭=열기 ✅ · 못 말했으면 한 번 더 탭 ❌)`;
-  } else {
-    phaseEl.className = "blurt-phase grade";
-    phaseEl.textContent = `🔴 5단계 전체 펼쳐짐 — 각 항목을 ✅ 떠올림 / ❌ 놓침으로 체크하고 [채점 저장]하세요!`;
+  }
+
+  // Lv.5 Inline Chapter Quiz Launcher
+  if (lv === 5) {
+    const { setIds, oxList, mcList } = getBlurtChapterPool(sheet);
+    const allPool = oxList.concat(mcList);
+    const totalQ = allPool.length;
+    const learnedQ = allPool.filter(x => profile.srs[x.id] && profile.srs[x.id].box >= 2).length;
+    const chapWrongCnt = allPool.filter(x => profile.wrongs && profile.wrongs[x.id]).length;
+    const mastPct = totalQ ? Math.round((learnedQ / totalQ) * 100) : 0;
+    document.getElementById("blurtProgBar").style.width = mastPct + "%";
+
+    const setTagsHtml = setIds.map(sid => {
+      const s = SET_MAP[sid];
+      return s ? `<span class="blurt-quiz-tag">${escapeHtml(s.name)}</span>` : "";
+    }).join("");
+    const mixCnt = Math.min(15, totalQ);
+    const mcCnt = Math.min(20, mcList.length);
+    const wrongBtnHtml = chapWrongCnt > 0
+      ? `<button class="blurt-qbtn warn" onclick="startBlurtChapterQuiz('wrong', 999)"><b>🚨 이 장 오답만 바로 복수 (${chapWrongCnt}문항)</b><span>틀렸던 문제만 쏙 골라 즉시 재도전</span></button>`
+      : "";
+    const oxBtnHtml = oxList.length > 0
+      ? `<button class="blurt-qbtn" onclick="startBlurtChapterQuiz('ox', 999)"><b>⭕ O/X ${oxList.length}문제 전체</b><span>숫자·단어 함정 1초 컷</span></button>`
+      : `<button class="blurt-qbtn" disabled style="opacity:0.45;cursor:default"><b>⭕ O/X 문항 없음</b><span>4지선다 집중 챕터</span></button>`;
+
+    document.getElementById("blurtList").innerHTML = `
+      <div class="blurt-quiz-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="font-size:15px;font-weight:900">🎯 이 장 연결 실전 문제은행</div>
+          <span class="pill" style="font-size:11.5px;padding:3px 9px">숙달 ${learnedQ}/${totalQ} (${mastPct}%)</span>
+        </div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-top:4px">
+          O/X <b>${oxList.length}</b>문항 · 실전 4지선다 <b>${mcList.length}</b>문항 · 총 <b>${totalQ}</b>문항 대기 중 (틀리면 +3문제 뒤 자동 재출제!)
+        </div>
+        <div class="blurt-quiz-tags">${setTagsHtml}</div>
+        <div class="blurt-quiz-grid">
+          <button class="blurt-qbtn primary" onclick="startBlurtChapterQuiz('mix', 15)">
+            <b>⚡ 혼합 실전 ${mixCnt}문제</b>
+            <span>추천! O/X + 4지선다 5분 컷</span>
+          </button>
+          <button class="blurt-qbtn" onclick="startBlurtChapterQuiz('mc', 20)">
+            <b>🎯 4지선다 ${mcCnt}문제</b>
+            <span>부교공 실전 4선지 변별 훈련</span>
+          </button>
+          ${oxBtnHtml}
+          <button class="blurt-qbtn" onclick="startBlurtChapterQuiz('all', 999)">
+            <b>🔥 이 장 전체 ${totalQ}문제</b>
+            <span>O/X + 4지선다 전 문항 돌파</span>
+          </button>
+          ${wrongBtnHtml}
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:11px;line-height:1.5">
+          💡 4지선다 객관식 시험은 문맥 없는 백지 암기보다 <b>3·4단계 셀로판지 → 즉시 이 장 실전퀴즈</b> 흐름이 기억 정착과 함정 변별에 훨씬 효과적입니다.
+        </div>
+      </div>`;
+
+    document.getElementById("blurtLv1Actions").classList.add("hidden");
+    document.getElementById("blurtStep2Actions").classList.add("hidden");
+    const qRetry = document.getElementById("btnBlurtQuickRetry");
+    if (!blurtState.retryOnly && prevMissedSet.size > 0) {
+      qRetry.classList.remove("hidden");
+      qRetry.textContent = `🔴 지난번 놓친 카드(${prevMissedSet.size}개)만 바로 재시험`;
+    } else {
+      qRetry.classList.add("hidden");
+    }
+    return;
   }
 
   // Tallies & progress bar
@@ -3419,13 +3711,13 @@ function renderBlurtBody() {
     if (blurtState.chipGames[i] && blurtState.chipGames[i].done) chipDoneCnt++;
   });
   let progPct = 0;
-  if (lv === 1) progPct = blurtState.focusMode && totalActive ? Math.round(((blurtState.focusPos + 1) / totalActive) * 100) : 100;
+  if (lv === 1) progPct = chunkSize > 0 && totalActive ? Math.round((Math.min(totalActive, chunkStart + chunkSize) / totalActive) * 100) : 100;
   else if (lv === 2) progPct = totalActive ? Math.round((chipDoneCnt / totalActive) * 100) : 0;
-  else if (lv === 3 || lv === 4 || lv === 5) progPct = totalActive ? Math.round((gradedCnt / totalActive) * 100) : 0;
+  else if (lv === 3 || lv === 4) progPct = totalActive ? Math.round((gradedCnt / totalActive) * 100) : 0;
   document.getElementById("blurtProgBar").style.width = progPct + "%";
 
-  // Items to render (all vs single focused item)
-  const visible = blurtState.focusMode ? [active[blurtState.focusPos]] : active;
+  // Items to render (all vs 3-card chunk vs single focused item)
+  const visible = chunkSize > 0 ? active.slice(chunkStart, chunkStart + chunkSize) : active;
 
   document.getElementById("blurtList").innerHTML = visible.map(i => {
     const it = sheet.items[i];
@@ -3475,7 +3767,7 @@ function renderBlurtBody() {
         : hookHtml;
       bodyHtml = `<div class="bchip-meta"><span>${statusTxt}</span><span>함정 ${cg.pool.length - cg.totalOk}개 숨어있음</span></div>
         <div class="bchip-grid">${chipsHtml}</div>${doneAns}`;
-    } else if (lv === 3 || lv === 4) {
+    } else {
       const mMode = lv === 3 ? "cho" : "blind";
       const allToksOpen = getBlurtTokens(it).every((_, tIdx) => !!blurtState.openToks[`${i}_${tIdx}`]);
       bodyHtml = `${hookHtml}<div class="blurt-ans">${renderTokenizedAnswer(i, it, mMode)}</div>${(allToksOpen || g !== undefined) ? refHtml : ""}
@@ -3483,42 +3775,6 @@ function renderBlurtBody() {
           <button class="blurt-gbtn ok${g === true ? " active" : ""}" onclick="gradeBlurtItem(${i}, true)">✅ 떠올림</button>
           <button class="blurt-gbtn bad${g === false ? " active" : ""}" onclick="gradeBlurtItem(${i}, false)">❌ 놓침(빨간펜)</button>
         </div>`;
-    } else {
-      // Lv.5 요소별 말하기 자유 인출 (말백지 — Tauber 2018 & MacLeod 2010)
-      const toks = getBlurtTokens(it);
-      const circ = ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩"];
-      let openCnt = 0, missSlotCnt = 0;
-      toks.forEach((_, tIdx) => {
-        const st = blurtState.slotStates[`${i}_${tIdx}`];
-        if (st) openCnt++;
-        if (st === "bad") missSlotCnt++;
-      });
-      const cardDone = blurtState.revealed || (toks.length > 0 && openCnt === toks.length);
-      const slotsHtml = toks.map((tk, tIdx) => {
-        const st = blurtState.slotStates[`${i}_${tIdx}`];
-        const num = circ[tIdx] || `${tIdx + 1}.`;
-        if (!st && !blurtState.revealed) {
-          return `<button class="bslot-btn" onclick="tapBlurtSlot(${i},${tIdx})" title="입으로 말한 뒤 탭해서 확인">${num} ?</button>`;
-        }
-        const eff = st || "ok";
-        const icon = eff === "ok" ? "✓ " : "✕ ";
-        return `<button class="bslot-btn ${eff}" onclick="tapBlurtSlot(${i},${tIdx})" title="탭하여 떠올림(✓)/놓침(✕) 전환">${icon}${escapeHtml(tk)}</button>`;
-      }).join("");
-      const metaLeft = cardDone
-        ? (missSlotCnt === 0
-          ? `<span style="color:var(--ok)">🗣️ ${toks.length}/${toks.length} 확인 완료! (놓친 조각 있으면 탭→✕)</span>`
-          : `<span style="color:var(--bad)">🗣️ ${toks.length - missSlotCnt}/${toks.length} 떠올림 · 누락 ${missSlotCnt}개 (빨간펜 ❌)</span>`)
-        : `🗣️ 핵심 <b>${toks.length}개</b> 소리 내어 말하기 (${openCnt}/${toks.length} 확인)`;
-      const revealBlock = cardDone
-        ? `${it.hook ? `<div class="blurt-hook">💡 ${escapeHtml(it.hook)}</div>` : ""}
-           <div class="blurt-ans">${renderTokenizedAnswer(i, it, "hl")}</div>${refHtml}
-           <div class="blurt-grade-row compact">
-             <button class="blurt-gbtn ok${g === true ? " active" : ""}" onclick="gradeBlurtItem(${i}, true)">✅ 떠올림</button>
-             <button class="blurt-gbtn bad${g === false ? " active" : ""}" onclick="gradeBlurtItem(${i}, false)">❌ 놓침(빨간펜)</button>
-           </div>`
-        : hookHtml;
-      bodyHtml = `<div class="bchip-meta"><span>${metaLeft}</span><span>1탭=✓ · 2탭=✕</span></div>
-        <div class="bslot-grid">${slotsHtml}</div>${revealBlock}`;
     }
 
     return `<div class="${cls.join(" ")}" data-idx="${i}">
@@ -3531,14 +3787,12 @@ function renderBlurtBody() {
   }).join("");
 
   // Toggle bottom action sections cleanly
-  const allLv5Open = (lv === 5) && active.every(i => isLv5CardOpen(i, sheet.items[i]));
   document.getElementById("blurtLv1Actions").classList.toggle("hidden", lv !== 1);
-  document.getElementById("blurtStep1Actions").classList.toggle("hidden", !(lv === 5 && !blurtState.revealed && !allLv5Open));
-  const showStep2 = (lv === 2 || lv === 3 || lv === 4 || (lv === 5 && (blurtState.revealed || gradedCnt > 0)));
+  const showStep2 = (lv === 2 || lv === 3 || lv === 4);
   document.getElementById("blurtStep2Actions").classList.toggle("hidden", !showStep2);
 
   const qRetry = document.getElementById("btnBlurtQuickRetry");
-  if (!blurtState.retryOnly && prevMissedSet.size > 0 && !(lv === 5 && blurtState.revealed)) {
+  if (!blurtState.retryOnly && prevMissedSet.size > 0) {
     qRetry.classList.remove("hidden");
     qRetry.textContent = `🔴 지난번 놓친 항목(${prevMissedSet.size}개)만 바로 재시험`;
   } else {
@@ -3564,7 +3818,7 @@ function renderBlurtBody() {
     const nextLabels = {
       2: "🟡 3단계 [초성 셀로판지]로 올라가기 →",
       3: "🟠 4단계 [블라인드 셀로판지]로 올라가기 →",
-      4: "🔴 5단계 [완전 백지] 최종 도전 →"
+      4: "⚡ 5단계 [이 장 실전퀴즈] 바로 풀기 →"
     };
     if (nextLabels[lv]) {
       nextLvBtn.textContent = nextLabels[lv];
@@ -3596,19 +3850,6 @@ function clearBlurtScratch() {
   box.value = "";
   blurtState.scratchDirty = true;
   flushBlurtScratch(true);
-}
-
-function revealBlurt() {
-  stopBlurtTimer();
-  flushBlurtScratch(false);
-  blurtState.revealed = true;
-  const sheet = BLURT_DATA[blurtState.idx];
-  blurtState.activeIndices.forEach(i => {
-    getBlurtTokens(sheet.items[i]).forEach((_, t) => {
-      if (!blurtState.slotStates[`${i}_${t}`]) blurtState.slotStates[`${i}_${t}`] = "ok";
-    });
-  });
-  renderBlurtBody();
 }
 
 function gradeBlurtItem(itemIdx, isOk) {
@@ -3671,14 +3912,24 @@ function saveBlurtResult() {
     });
   }
 
+  const now = Date.now();
+  let nextSrsBox = prev.srsBox || 0;
+  let nextDue = prev.due || 0;
+  if (firstSave || !nextDue) {
+    nextSrsBox = fullPct === 100 ? Math.min(5, (prev.srsBox || 0) + 1) : 1;
+    nextDue = now + SRS_DAYS[nextSrsBox] * 86400000;
+  }
+
   profile.blurt[sheet.id] = {
     missed: newMissed,
     pct: fullPct,
     best: Math.max(prev.best || 0, fullPct),
     runs: (prev.runs || 0) + (firstSave ? 1 : 0),
     bestLv: Math.max(prev.bestLv || 0, fullPct >= 80 ? blurtState.lv : (prev.bestLv || 0)),
+    srsBox: nextSrsBox,
+    due: nextDue,
     scratch: document.getElementById("blurtScratch").value,
-    ts: Date.now()
+    ts: now
   };
   blurtState.scratchDirty = false;
   blurtState.savedThisRound = true;
@@ -3688,18 +3939,19 @@ function saveBlurtResult() {
 
   const fb = document.getElementById("blurtFeedback");
   const retryBtn = document.getElementById("btnBlurtRetryMissed");
+  const nextRevDays = SRS_DAYS[nextSrsBox] || 1;
   if (newMissed.length === 0) {
     fb.className = "feedback show ok";
-    document.getElementById("blurtFbTitle").textContent = `🎉 Lv.${blurtState.lv} 100% 정복! (${totalItems}/${totalItems}${gain ? ` · +${gain} XP` : ""})`;
-    document.getElementById("blurtFbBody").textContent = blurtState.lv < 5
+    document.getElementById("blurtFbTitle").textContent = `🎉 Lv.${blurtState.lv} 100% 정복! (${totalItems}/${totalItems}${gain ? ` · +${gain} XP` : ""} · ${nextRevDays}일 후 복습)`;
+    document.getElementById("blurtFbBody").textContent = blurtState.lv < 4
       ? `완벽해요! 이제 바로 위 [다음 단계로 올라가기] 버튼으로 Lv.${blurtState.lv + 1}에 도전하세요!`
-      : "최종 완전 백지까지 완벽 정복! 다음 장으로 넘어가거나 1·3·7일 뒤 다시 점검하세요.";
+      : `셀로판지 완벽 정복! 이제 [⚡ 5단계 이 장 실전퀴즈]로 실제 O/X·4지선다를 바로 뚫어보세요!`;
     retryBtn.classList.add("hidden");
     playSfx("win");
     burstConfetti();
   } else {
     fb.className = "feedback show bad";
-    document.getElementById("blurtFbTitle").textContent = `🔴 Lv.${blurtState.lv} 기억률 ${fullPct}% (${fullOkCnt}/${totalItems}) · 빨간펜 ${newMissed.length}개${gain ? ` · +${gain} XP` : ""}${repBlurtSaved ? ` · 🔁 상습오답 ${repBlurtSaved}개 저장!` : ""}`;
+    document.getElementById("blurtFbTitle").textContent = `🔴 Lv.${blurtState.lv} 기억률 ${fullPct}% (${fullOkCnt}/${totalItems}) · 빨간펜 ${newMissed.length}개${gain ? ` · +${gain} XP` : ""}${repBlurtSaved ? ` · 🔁 상습오답 ${repBlurtSaved}개 저장!` : ""} · 내일 복습`;
     document.getElementById("blurtFbBody").textContent = "아래 빨간 버튼으로 놓친 항목만 다시 테스트해 100%로 만드세요! (폰·PC 자동 동기화됨)";
     retryBtn.textContent = `🔴 놓친 항목(${newMissed.length}개)만 다시 테스트!`;
     retryBtn.classList.remove("hidden");
@@ -3742,7 +3994,10 @@ function finishSession() {
     surv: "💀 무한 서바이벌", wrong: "🔥 오답 집중 복수전",
     repeat: "🔁 상습오답 집중 격파전",
     star: "⭐ 별표 집중 훈련", cheat: "🔥 치트시트 3세트 4지선다 돌파",
-    busan_killer: "🔥 부교공 복기 킬러 특화팩"
+    busan_killer: "🔥 부교공 복기 킬러 특화팩",
+    blurt_quiz: state.lastBlurtQuiz && BLURT_DATA[state.lastBlurtQuiz.sheetIdx]
+      ? `⚡ 실전퀴즈 · ${BLURT_DATA[state.lastBlurtQuiz.sheetIdx].title}`
+      : "⚡ 이 장 실전퀴즈"
   };
   document.getElementById("resModeLabel").textContent = modeNames[state.mode] || "라운드 완료!";
 
@@ -3763,6 +4018,7 @@ function finishSession() {
   document.getElementById("resMaxCombo").textContent = state.maxCombo;
 
   document.getElementById("btnRevenge").classList.toggle("hidden", Object.keys(profile.wrongs).length === 0);
+  document.getElementById("btnBackToBlurt").classList.toggle("hidden", state.mode !== "blurt_quiz");
 
   const wCard = document.getElementById("resWrongCard");
   if (state.sessionWrongs.length) {
@@ -3786,6 +4042,10 @@ function retrySameMode() {
   else if (state.mode === "wrong") startWrongRevenge();
   else if (state.mode === "repeat") startRepeatDrill();
   else if (state.mode === "star") startStarDrill();
+  else if (state.mode === "blurt_quiz" && state.lastBlurtQuiz) {
+    blurtState.idx = state.lastBlurtQuiz.sheetIdx;
+    startBlurtChapterQuiz(state.lastBlurtQuiz.kind, state.lastBlurtQuiz.limit);
+  }
   else startGame(state.mode);
 }
 
@@ -3849,7 +4109,7 @@ function openRepeatBlurtCard(sheetIdx, cardIdx) {
   });
   document.getElementById("navTabs").classList.add("hidden");
   document.getElementById("viewBlurt").classList.remove("hidden");
-  blurtState.focusMode = true;
+  blurtState.focusMode = 1;
   loadBlurtSheet(sheetIdx, false, false);
   blurtState.lv = 3; // Jump straight into Lv.3 초성 recall!
   resetBlurtLevelState();
