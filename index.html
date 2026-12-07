@@ -583,7 +583,14 @@ body.dark .blurt-hook { background: #3B1E06; border-color: #92400E; color: #FDE6
 body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D97706; }
 .btok-mask.blind {
   border: 1.5px solid #EA580C; background: linear-gradient(135deg, #EA580C, #DC2626);
-  color: rgba(255,255,255,0.92); letter-spacing: 1px; min-width: 38px;
+  color: rgba(255,255,255,0.95); text-align: center;
+}
+.btok-mask.blind.uniform {
+  width: 62px; padding: 1px 0; letter-spacing: 0;
+}
+.btok-mask.blind.exact {
+  min-width: 34px; max-width: 100%; white-space: normal; word-break: break-word;
+  letter-spacing: 0.5px; font-size: 12px;
 }
 .btok-mask.open {
   border: 1.5px solid var(--ok); background: var(--ok-bg); color: var(--ok);
@@ -1154,6 +1161,7 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
         <button class="blurt-sub-btn" id="btnBlurtFocus" onclick="toggleBlurtFocus()">🎯 1개씩 집중</button>
         <button class="blurt-sub-btn on" id="btnBlurtHook" onclick="toggleBlurtHook()">💡 암기훅 ON</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtMaskAll" onclick="toggleAllBlurtMasks()">👁️ 칩 전부열기</button>
+        <button class="blurt-sub-btn hidden" id="btnBlurtLenHint" onclick="toggleBlurtLenHint()" title="4단계 셀로판지 정확한 1:1 글자수 힌트 켜기/끄기">📏 글자수 OFF</button>
         <button class="blurt-sub-btn" id="btnBlurtScratchToggle" onclick="toggleBlurtScratch()">✏️ 메모장</button>
       </div>
 
@@ -2709,8 +2717,16 @@ function toChoseongHint(str) {
 }
 
 function toBlindMask(str) {
-  const n = Math.max(2, Math.min(7, Math.ceil(str.replace(/\s+/g, "").length * 0.7)));
-  return "●".repeat(n);
+  if (!blurtState.showLenHint) return "?";
+  let out = "";
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    const code = ch.charCodeAt(0);
+    if (code >= 48 && code <= 57) out += "□";
+    else if ((code >= 0xAC00 && code <= 0xD7A3) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122)) out += "●";
+    else out += ch;
+  }
+  return out;
 }
 
 function cleanTextForTts(s) {
@@ -2739,6 +2755,7 @@ const blurtState = {
   focusMode: false,   // false: 전체 보기 | true: 1개씩 집중
   focusPos: 0,        // index within activeIndices
   showHooks: true,    // global hook visibility (auto ON for lv1, OFF for lv2~5)
+  showLenHint: false, // lv4 cellophane: false=uniform '?' (no length cue), true=exact 1:1 char slots
   hookPeek: {},       // itemIdx -> true (1-item peek when global OFF)
   scratchOpen: false,
   revealed: false,    // used in lv5 (full blank)
@@ -3112,6 +3129,11 @@ function toggleAllBlurtMasks() {
   renderBlurtBody();
 }
 
+function toggleBlurtLenHint() {
+  blurtState.showLenHint = !blurtState.showLenHint;
+  renderBlurtBody();
+}
+
 function toggleBlurtToken(itemIdx, tokIdx) {
   const key = `${itemIdx}_${tokIdx}`;
   if (blurtState.openToks[key]) delete blurtState.openToks[key];
@@ -3157,7 +3179,9 @@ function renderTokenizedAnswer(itemIdx, it, mode) {
       return `<button class="btok-mask open" onclick="toggleBlurtToken(${itemIdx},${seg.id})" title="다시 가리기">${escapeHtml(seg.s)}</button>`;
     }
     const label = (mode === "cho") ? toChoseongHint(seg.s) : toBlindMask(seg.s);
-    const cls = (mode === "blind") ? "btok-mask blind" : "btok-mask";
+    const cls = (mode === "blind")
+      ? (blurtState.showLenHint ? "btok-mask blind exact" : "btok-mask blind uniform")
+      : "btok-mask";
     return `<button class="${cls}" onclick="toggleBlurtToken(${itemIdx},${seg.id})" title="탭해서 정답 확인">${escapeHtml(label)}</button>`;
   }).join("");
 }
@@ -3189,6 +3213,12 @@ function renderBlurtBody() {
   if (showMaskBtn) {
     mBtn.textContent = areAllBlurtTokensOpen() ? "🔒 칩 전부덮기" : "👁️ 칩 전부열기";
   }
+  const lenBtn = document.getElementById("btnBlurtLenHint");
+  lenBtn.classList.toggle("hidden", lv !== 4);
+  if (lv === 4) {
+    lenBtn.classList.toggle("on", blurtState.showLenHint);
+    lenBtn.textContent = blurtState.showLenHint ? "📏 글자수 ON" : "📏 글자수 OFF";
+  }
   document.getElementById("btnBlurtScratchToggle").classList.toggle("on", blurtState.scratchOpen);
 
   // Focus nav bar
@@ -3217,7 +3247,9 @@ function renderBlurtBody() {
     phaseEl.textContent = `🟡 3단계 초성 셀로판지 — [ㄱㄷ·□□] 초성만 보고 떠올린 뒤, 각 칩을 1개씩 탭해 확인하고 ✅/❌ 체크하세요!`;
   } else if (lv === 4) {
     phaseEl.className = "blurt-phase grade";
-    phaseEl.textContent = `🟠 4단계 블라인드 셀로판지 — 빨간 암기펜처럼 가려진 핵심어를 1개씩 탭해 확인하고 ✅/❌ 체크하세요!`;
+    phaseEl.textContent = blurtState.showLenHint
+      ? `🟠 4단계 블라인드 (1:1 글자수 힌트 ON · ●글자/□숫자) — 각 칩을 1개씩 탭해 확인하고 ✅/❌ 체크하세요!`
+      : `🟠 4단계 블라인드 셀로판지 — 글자수 힌트 없는 동일 폭 [?] 테이프! 막힐 때만 [📏 글자수]를 켜보세요!`;
   } else if (!blurtState.revealed) {
     phaseEl.className = "blurt-phase";
     phaseEl.textContent = `🔴 5단계 완전 백지 (${totalActive}개) — 2~4단계를 통과했으니 이제 소제목만 보고 최종 복원해 보세요!`;
