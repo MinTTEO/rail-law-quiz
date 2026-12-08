@@ -1388,10 +1388,9 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
         <div class="blurt-guide-body">
           <ol class="blurt-guide-steps">
             <li><b>세팅</b>: 상단 <b>[🧩 3개씩 집중]</b> 켜기 (한 번에 카드 3장씩만 끊어 암기 · 작업기억 4±1 최적화)</li>
-            <li><b>1단계 암기</b>: 눈으로 오래 보지 말고 <b>💡 두문자 + 보라색 핵심어</b>만 딱 1~2번 훑기</li>
-            <li><b>2단계 칩 게임</b>: 5개씩 쪼개진 칩을 가볍게 톡톡 골라내며 기출 함정 구분</li>
-            <li><b>3단계 초성</b>: <b>[🌫️ 가림 1/3]</b> + 도서관에선 <b>[⌨️ 타이핑 ON]</b> → <b>[🔄 위치 A→B→C]</b> 3바퀴로 부담 없이 100% 인출 <i>(오답/물음표 시 자동 ❌ 체크!)</i></li>
-            <li><b>틀렸을 때</b>: 멈추지 말고 <b>▶ 다음 묶음(4~6 → 7~9 → 끝)</b>까지 쭉 진행 → 장 끝나면 <b>[💾 결과 저장] → [🔴 놓친 것만 재시험]</b>으로 한 방에 복구!</li>
+            <li><b>묶음 단위 돌파 (추천!)</b>: <b>[1~3번 카드]</b>만 <b>1단계(1~2회 훑기) → 2단계(칩 게임) → 3단계(가림 1/3 · 위치 A→B→C · 도서관 타이핑 ON)</b>까지 바로 통과! <i>(같은 장 안에서 단계를 오르내려도 현재 묶음 위치와 ✅/❌ 채점이 유지됩니다!)</i></li>
+            <li><b>다음 묶음 이동</b>: <b>▶ 다음</b> 눌러 <b>[4~6번]</b>도 똑같이 1→2→3단계, <b>[7~9번] → [10~12번]</b>까지 쭉 진행!</li>
+            <li><b>틀렸을 때</b>: 오답/물음표 시 자동 <b>❌</b> 체크! 멈추지 말고 끝까지 간 뒤 <b>[💾 결과 저장] → [🔴 놓친 것만 재시험]</b>으로 틀린 카드만 한 방에 복구!</li>
             <li><b>마무리 &amp; 내일 복습</b>: 장 끝나면 <b>⚡ 5단계 실전퀴즈</b> 15문제로 확정! <b>4단계(블라인드)</b>는 첫날 패스하고 내일 ⏰ 복습 뜰 때 사용하세요.</li>
           </ol>
           <button class="blurt-guide-preset" onclick="applyLibraryStudyPreset()">🚀 도서관 추천 세팅 원클릭 적용 (3개씩 집중 + 3·4단계 타이핑 ON + 가림 1/3)</button>
@@ -4058,18 +4057,20 @@ function loadBlurtSheet(idx, retryOnly = false, keepLevel = false) {
   renderBlurtBody();
 }
 
-function resetBlurtLevelState() {
+function resetBlurtLevelState(preserveProgress) {
   const sheet = BLURT_DATA[blurtState.idx];
-  blurtState.focusPos = 0;
+  if (!preserveProgress) {
+    blurtState.focusPos = 0;
+    blurtState.grades = {};
+    blurtState.xpAwardedThisRound = false;
+    initChipGamesForSheet(sheet, blurtState.activeIndices);
+  }
   blurtState.showHooks = (blurtState.lv === 1);
   blurtState.hookPeek = {};
   blurtState.openToks = {};
   blurtState.typedDrafts = {};
   blurtState.typedMisses = {};
-  blurtState.grades = {};
   blurtState.savedThisRound = false;
-  blurtState.xpAwardedThisRound = false;
-  initChipGamesForSheet(sheet, blurtState.activeIndices);
   document.getElementById("blurtFeedback").className = "feedback";
   document.getElementById("btnBlurtRetryMissed").classList.add("hidden");
 }
@@ -4085,7 +4086,7 @@ function setBlurtLevel(lv) {
   blurtState.lv = lv;
   if (lv === 3) { blurtState.fadeLevel = 1; blurtState.fadePhase = 0; }
   else if (lv === 4) { blurtState.fadeLevel = 2; blurtState.fadePhase = 0; }
-  resetBlurtLevelState();
+  resetBlurtLevelState(true);
   renderBlurtBody();
 }
 
