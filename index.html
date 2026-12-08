@@ -3974,7 +3974,8 @@ const blurtState = {
   fadeLevel: 1,       // Progressive Cloze (lv3~4): 1=1/3 (~35%), 2=2/3 (~67%), 3=100%
   fadePhase: 0,       // Rotation offset 0(A), 1(B), 2(C) so 3 passes at 1/3 cover 100%
   typeMode: true,     // Library silent typing mode for Lv.3 & Lv.4 (default ON)
-  masteryMode: true,  // Lv.3 auto-retry chunk mastery loop (1/3 -> 2/3 -> 3/3 -> next chunk Lv.1)
+  masteryMode: true,  // Lv.3 auto-retry per-card mastery ladder (1/3 -> 2/3 -> 3/3 -> done/wait)
+  cardFade: {},       // itemIdx -> 1 | 2 | 3 | 4(mastered waiting)
   masteryMsg: "",     // Transient banner feedback on retry / level-up / chunk mastery
   masteryTimer: null, // Pending auto-transition timer
   typedDrafts: {},    // "itemIdx_tokIdx" -> in-progress text
@@ -4313,6 +4314,7 @@ function resetBlurtLevelState(preserveProgress) {
   blurtState.openToks = {};
   blurtState.typedDrafts = {};
   blurtState.typedMisses = {};
+  blurtState.cardFade = {};
   blurtState.lastFocusedCard = -1;
   blurtState.savedThisRound = false;
   document.getElementById("blurtFeedback").className = "feedback";
@@ -4404,26 +4406,39 @@ function toggleBlurtScratch() {
   if (blurtState.scratchOpen) setTimeout(() => document.getElementById("blurtScratch").focus(), 40);
 }
 
-function isBlurtTokenMasked(tokIdx, totalToks) {
-  if (blurtState.fadeLevel >= 3 || totalToks <= 4) return true;
+function getCardFadeLevel(itemIdx) {
+  if (blurtState.lv === 3 && blurtState.typeMode && blurtState.masteryMode && itemIdx !== undefined) {
+    return blurtState.cardFade[itemIdx] || blurtState.fadeLevel;
+  }
+  return blurtState.fadeLevel;
+}
+
+function isBlurtTokenMasked(tokIdx, totalToks, itemIdx) {
+  const fl = (itemIdx !== undefined) ? getCardFadeLevel(itemIdx) : blurtState.fadeLevel;
+  if (fl >= 4) return false;
+  if (fl >= 3 || totalToks <= 4) return true;
   const mod = (tokIdx + blurtState.fadePhase) % 3;
-  if (blurtState.fadeLevel === 1) return mod === 0;
+  if (fl === 1) return mod === 0;
   return mod !== 2;
 }
 
 function cycleBlurtFade() {
+  clearMasteryTimer();
   blurtState.fadeLevel = blurtState.fadeLevel >= 3 ? 1 : blurtState.fadeLevel + 1;
   blurtState.openToks = {};
   blurtState.typedDrafts = {};
   blurtState.typedMisses = {};
+  blurtState.cardFade = {};
   renderBlurtBody();
 }
 
 function rotateBlurtFadePhase() {
+  clearMasteryTimer();
   blurtState.fadePhase = (blurtState.fadePhase + 1) % 3;
   blurtState.openToks = {};
   blurtState.typedDrafts = {};
   blurtState.typedMisses = {};
+  blurtState.cardFade = {};
   renderBlurtBody();
 }
 
@@ -4464,88 +4479,95 @@ function getVisibleBlurtChunkInfo() {
   return { active, totalActive, chunkSize, chunkStart, chunkEnd, visible, rangeLabel };
 }
 
-function checkMasteryChunkProgression() {
+function clearCardTypingState(itemIdx) {
+  const sheet = BLURT_DATA[blurtState.idx];
+  const toks = getBlurtTokens(sheet.items[itemIdx]);
+  toks.forEach((_, tIdx) => {
+    delete blurtState.openToks[`${itemIdx}_${tIdx}`];
+    delete blurtState.typedDrafts[`${itemIdx}_${tIdx}`];
+  });
+  delete blurtState.typedMisses[itemIdx];
+}
+
+function checkMasteryChunkProgression(finishedItemIdx) {
   if (blurtState.lv !== 3 || !blurtState.typeMode || !blurtState.masteryMode) return false;
+  if (finishedItemIdx === undefined) return false;
   const sheet = BLURT_DATA[blurtState.idx];
   const { totalActive, chunkSize, chunkStart, visible, rangeLabel } = getVisibleBlurtChunkInfo();
   if (!visible.length) return false;
 
-  // Wait until every masked blank across all visible cards in this chunk is opened
-  const allOpen = visible.every(i => {
-    const toks = getBlurtTokens(sheet.items[i]);
-    return toks.every((_, tIdx) => !isBlurtTokenMasked(tIdx, toks.length) || !!blurtState.openToks[`${i}_${tIdx}`]);
-  });
-  if (!allOpen) return false;
+  // Check ONLY the card that just had a blank solved/revealed
+  const toks = getBlurtTokens(sheet.items[finishedItemIdx]);
+  const cardAllOpen = toks.every((_, tIdx) => !isBlurtTokenMasked(tIdx, toks.length, finishedItemIdx) || !!blurtState.openToks[`${finishedItemIdx}_${tIdx}`]);
+  if (!cardAllOpen) return false;
 
-  const totalMisses = visible.reduce((sum, i) => sum + (blurtState.typedMisses[i] || 0), 0);
+  const misses = blurtState.typedMisses[finishedItemIdx] || 0;
+  const curFL = getCardFadeLevel(finishedItemIdx);
   const fadeNames = { 1: "1/3 가림", 2: "2/3 가림", 3: "3/3 전체(100%)" };
-  const curFadeName = fadeNames[blurtState.fadeLevel] || "3/3 전체";
+  const curFadeName = fadeNames[curFL] || "3/3 전체";
+  const pb = document.getElementById("blurtPhaseBanner");
 
   clearMasteryTimer();
-  if (totalMisses > 0) {
-    // 1 or more misses -> auto-retry ALL cards in this chunk at the same fade level!
+
+  // Case 1: This card had a miss -> reset ONLY this card at same stage, move cursor to next active card!
+  if (misses > 0) {
     playSfx("bad");
-    blurtState.masteryMsg = `🔁 ${rangeLabel} [${curFadeName}] ${totalMisses}곳 놓침! 외울 때까지 ${visible.length}장 전부 자동 재도전!`;
-    const pb = document.getElementById("blurtPhaseBanner");
+    blurtState.masteryMsg = `🔁 ${finishedItemIdx + 1}번 [${curFadeName}] ${misses}곳 놓침 → 이 번호만 재도전 대기!`;
     if (pb) pb.textContent = blurtState.masteryMsg;
     blurtState.masteryTimer = setTimeout(() => {
       blurtState.masteryTimer = null;
-      visible.forEach(i => {
-        const toks = getBlurtTokens(sheet.items[i]);
-        toks.forEach((_, tIdx) => {
-          delete blurtState.openToks[`${i}_${tIdx}`];
-          delete blurtState.typedDrafts[`${i}_${tIdx}`];
-        });
-        delete blurtState.typedMisses[i];
-      });
+      blurtState.cardFade[finishedItemIdx] = curFL;
+      clearCardTypingState(finishedItemIdx);
       renderBlurtBody();
-      const first = document.querySelector("#blurtList .btok-input");
-      if (first) focusBlurtInputWithCard(first, true);
-    }, 550);
+      focusNextBlurtInput(finishedItemIdx, 9999);
+    }, 450);
     return true;
   }
 
-  // Clean sweep (0 misses across all visible cards in chunk)!
-  if (blurtState.fadeLevel < 3) {
-    const nextLv = blurtState.fadeLevel + 1;
-    const nextFadeName = fadeNames[nextLv];
-    playSfx("ok", 6);
-    blurtState.masteryMsg = `🎉 ${rangeLabel} [${curFadeName}] 노미스 클리어! → [${nextFadeName}] 자동 승급!`;
-    const pb = document.getElementById("blurtPhaseBanner");
+  // Case 2: This card clean-swept 1/3 or 2/3 -> promote ONLY this card to next stage (2/3 or 3/3)!
+  if (curFL < 3) {
+    const nextFL = curFL + 1;
+    const nextFadeName = fadeNames[nextFL];
+    playSfx("ok", 5);
+    blurtState.masteryMsg = `🎉 ${finishedItemIdx + 1}번 [${curFadeName}] 노미스! → 이 번호 [${nextFadeName}] 승급!`;
     if (pb) pb.textContent = blurtState.masteryMsg;
     blurtState.masteryTimer = setTimeout(() => {
       blurtState.masteryTimer = null;
-      blurtState.fadeLevel = nextLv;
-      blurtState.fadePhase = 0;
-      visible.forEach(i => {
-        const toks = getBlurtTokens(sheet.items[i]);
-        toks.forEach((_, tIdx) => {
-          delete blurtState.openToks[`${i}_${tIdx}`];
-          delete blurtState.typedDrafts[`${i}_${tIdx}`];
-        });
-        delete blurtState.typedMisses[i];
-      });
+      blurtState.cardFade[finishedItemIdx] = nextFL;
+      clearCardTypingState(finishedItemIdx);
       renderBlurtBody();
-      const first = document.querySelector("#blurtList .btok-input");
-      if (first) focusBlurtInputWithCard(first, true);
-    }, 500);
+      focusNextBlurtInput(finishedItemIdx, 9999);
+    }, 420);
     return true;
   }
 
-  // fadeLevel === 3 (100% full) clean sweep -> CHUNK MASTERED!
-  visible.forEach(i => {
-    blurtState.grades[i] = true;
-    recordDailyActivity("blurt", `${sheet.id}#${i}`, false);
-  });
-  saveProfile(true);
+  // Case 3: This card clean-swept 3/3 -> mark THIS card as mastered/waiting (stage 4)!
+  blurtState.cardFade[finishedItemIdx] = 4;
+  blurtState.grades[finishedItemIdx] = true;
   blurtState.savedThisRound = false;
-  playSfx("ok", 8);
+  recordDailyActivity("blurt", `${sheet.id}#${finishedItemIdx}`, true);
 
+  const allChunkMastered = visible.every(i => getCardFadeLevel(i) >= 4);
+  if (!allChunkMastered) {
+    playSfx("ok", 6);
+    blurtState.masteryMsg = `🏆 ${finishedItemIdx + 1}번 3/3 완벽 마스터(대기)! 남은 번호만 마저 통과하세요!`;
+    if (pb) pb.textContent = blurtState.masteryMsg;
+    blurtState.masteryTimer = setTimeout(() => {
+      blurtState.masteryTimer = null;
+      renderBlurtBody();
+      focusNextBlurtInput(finishedItemIdx, 9999);
+    }, 420);
+    return true;
+  }
+
+  // ALL cards in this chunk reached stage 4 -> jump to next chunk Lv.1!
+  playSfx("ok", 8);
   if (chunkSize > 0 && (chunkStart + chunkSize) < totalActive) {
     const nextStart = chunkStart + chunkSize;
     const nextEnd = Math.min(totalActive, nextStart + chunkSize);
     const nextLabel = chunkSize === 1 ? `${nextStart + 1}번` : `${nextStart + 1}~${nextEnd}번`;
-    blurtState.masteryMsg = `🏆 ${rangeLabel} 3/3 완벽 마스터! → 다음 묶음(${nextLabel}) 1단계로 자동 이동!`;
+    blurtState.masteryMsg = `🏆 ${rangeLabel} 전원 3/3 완벽 마스터! → 다음 묶음(${nextLabel}) 1단계로 자동 이동!`;
+    if (pb) pb.textContent = blurtState.masteryMsg;
     blurtState.masteryTimer = setTimeout(() => {
       blurtState.masteryTimer = null;
       const msg = blurtState.masteryMsg;
@@ -4557,7 +4579,7 @@ function checkMasteryChunkProgression() {
       if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 650);
   } else {
-    blurtState.masteryMsg = `🏆 ${rangeLabel} 3/3 완벽 마스터!! 아래 [💾 채점 저장] → [⚡ 5단계 실전퀴즈]로 확정하세요!`;
+    blurtState.masteryMsg = `🏆 ${rangeLabel} 전원 3/3 완벽 마스터!! 아래 [💾 채점 저장] → [⚡ 5단계 실전퀴즈]로 확정하세요!`;
     renderBlurtBody();
   }
   return true;
@@ -4589,9 +4611,10 @@ function markBlurtTypedMiss(itemIdx) {
 }
 
 function checkBlurtTypedCardDone(itemIdx) {
+  if (blurtState.lv === 3 && blurtState.typeMode && blurtState.masteryMode) return;
   const sheet = BLURT_DATA[blurtState.idx];
   const toks = getBlurtTokens(sheet.items[itemIdx]);
-  const allDone = toks.every((_, tIdx) => !isBlurtTokenMasked(tIdx, toks.length) || !!blurtState.openToks[`${itemIdx}_${tIdx}`]);
+  const allDone = toks.every((_, tIdx) => !isBlurtTokenMasked(tIdx, toks.length, itemIdx) || !!blurtState.openToks[`${itemIdx}_${tIdx}`]);
   if (allDone && !blurtState.typedMisses[itemIdx] && blurtState.grades[itemIdx] === undefined) {
     blurtState.grades[itemIdx] = true;
     blurtState.savedThisRound = false;
@@ -4704,7 +4727,7 @@ function onBlurtTokenInput(el, itemIdx, tokIdx) {
     playSfx("ok", 2);
     checkBlurtTypedCardDone(itemIdx);
     unlockTypedBlankInPlace(el, itemIdx, tokIdx, target);
-    const triggered = checkMasteryChunkProgression();
+    const triggered = checkMasteryChunkProgression(itemIdx);
     if (!triggered) focusNextBlurtInput(itemIdx, tokIdx);
   }
 }
@@ -4723,7 +4746,7 @@ function onBlurtTokenKeydown(e, el, itemIdx, tokIdx) {
     delete blurtState.typedDrafts[key];
     markBlurtTypedMiss(itemIdx);
     unlockTypedBlankInPlace(el, itemIdx, tokIdx, target);
-    const triggered = checkMasteryChunkProgression();
+    const triggered = checkMasteryChunkProgression(itemIdx);
     if (!triggered) focusNextBlurtInput(itemIdx, tokIdx);
     return;
   }
@@ -4733,7 +4756,7 @@ function onBlurtTokenKeydown(e, el, itemIdx, tokIdx) {
     playSfx("ok", 2);
     checkBlurtTypedCardDone(itemIdx);
     unlockTypedBlankInPlace(el, itemIdx, tokIdx, target);
-    const triggered = checkMasteryChunkProgression();
+    const triggered = checkMasteryChunkProgression(itemIdx);
     if (!triggered) focusNextBlurtInput(itemIdx, tokIdx);
   } else {
     markBlurtTypedMiss(itemIdx);
@@ -4765,7 +4788,7 @@ function revealBlurtTypedToken(itemIdx, tokIdx) {
   delete blurtState.typedDrafts[key];
   markBlurtTypedMiss(itemIdx);
   unlockTypedBlankInPlace(inpEl, itemIdx, tokIdx, target);
-  const triggered = checkMasteryChunkProgression();
+  const triggered = checkMasteryChunkProgression(itemIdx);
   if (!triggered) focusNextBlurtInput(itemIdx, tokIdx);
 }
 
@@ -4775,7 +4798,7 @@ function areAllBlurtTokensOpen() {
   blurtState.activeIndices.forEach(i => {
     const toks = getBlurtTokens(sheet.items[i]);
     toks.forEach((_, tIdx) => {
-      if (!isBlurtTokenMasked(tIdx, toks.length)) return;
+      if (!isBlurtTokenMasked(tIdx, toks.length, i)) return;
       total++;
       if (blurtState.openToks[`${i}_${tIdx}`]) open++;
     });
@@ -4789,7 +4812,7 @@ function toggleAllBlurtMasks() {
   blurtState.activeIndices.forEach(i => {
     const toks = getBlurtTokens(sheet.items[i]);
     toks.forEach((_, tIdx) => {
-      if (!isBlurtTokenMasked(tIdx, toks.length)) return;
+      if (!isBlurtTokenMasked(tIdx, toks.length, i)) return;
       if (openAll) blurtState.openToks[`${i}_${tIdx}`] = true;
       else delete blurtState.openToks[`${i}_${tIdx}`];
     });
@@ -4846,12 +4869,16 @@ function tapBlurtChip(itemIdx, poolIdx) {
 function renderTokenizedAnswer(itemIdx, it, mode) {
   const segs = parseBlurtSegments(it.vt || it.v);
   const totalToks = segs.reduce((acc, s) => acc + (s.t === "tok" ? 1 : 0), 0);
+  const cardFL = getCardFadeLevel(itemIdx);
   return segs.map(seg => {
     if (seg.t === "txt") return escapeHtml(seg.s);
     if (mode === "hl") {
       return `<span class="btok-hl">${escapeHtml(seg.s)}</span>`;
     }
-    if (!isBlurtTokenMasked(seg.id, totalToks)) {
+    if (cardFL >= 4) {
+      return `<span class="btok-mask open" style="cursor:default">${escapeHtml(seg.s)}</span>`;
+    }
+    if (!isBlurtTokenMasked(seg.id, totalToks, itemIdx)) {
       return `<span class="btok-hl soft">${escapeHtml(seg.s)}</span>`;
     }
     const isOpen = !!blurtState.openToks[`${itemIdx}_${seg.id}`];
@@ -5077,8 +5104,17 @@ function renderBlurtBody() {
     const refHtml = it.ref ? `<div class="blurt-ref">📌 ${escapeHtml(it.ref)}</div>` : "";
     const repKey = `${sheet.id}#${i}`;
     const repCnt = isActiveRepeatWrong(repKey) ? (profile.wrongHist[repKey].count || 0) : 0;
+    let cardStagePill = "";
+    if (lv === 3 && blurtState.typeMode && blurtState.masteryMode) {
+      const cfl = getCardFadeLevel(i);
+      if (cfl === 1) cardStagePill = `<span class="blurt-lock" style="background:var(--violet-bg);color:var(--violet)">🌫️ 1/3</span>`;
+      else if (cfl === 2) cardStagePill = `<span class="blurt-lock" style="background:#FEF3C7;color:#B45309">🌗 2/3</span>`;
+      else if (cfl === 3) cardStagePill = `<span class="blurt-lock" style="background:#FFEDD5;color:#C2410C">🌑 3/3</span>`;
+      else cardStagePill = `<span class="blurt-lock" style="background:var(--ok-bg);color:var(--ok)">🏆 완료(대기)</span>`;
+    }
     const headTools = `
       <div class="blurt-item-tools">
+        ${cardStagePill}
         ${repCnt ? `<span class="blurt-lock rep-miss">🔁상습${repCnt}회</span>` : (wasMiss ? `<span class="blurt-lock prev-miss">🔴주의</span>` : "")}
         ${lv >= 2 && !blurtState.showHooks && it.hook ? `<button class="blurt-mini-ico" onclick="peekBlurtHook(${i})" title="두문자 힌트 1개만 보기">💡</button>` : ""}
         <button class="blurt-mini-ico" onclick="speakSingleBlurtItem(${i})" title="이 항목 음성 듣기">🔊</button>
@@ -5117,7 +5153,7 @@ function renderBlurtBody() {
     } else {
       const mMode = lv === 3 ? "cho" : "blind";
       const toksArr = getBlurtTokens(it);
-      const allToksOpen = toksArr.every((_, tIdx) => !isBlurtTokenMasked(tIdx, toksArr.length) || !!blurtState.openToks[`${i}_${tIdx}`]);
+      const allToksOpen = toksArr.every((_, tIdx) => !isBlurtTokenMasked(tIdx, toksArr.length, i) || !!blurtState.openToks[`${i}_${tIdx}`]);
       bodyHtml = `${hookHtml}<div class="blurt-ans">${renderTokenizedAnswer(i, it, mMode)}</div>${(allToksOpen || g !== undefined) ? refHtml : ""}
         <div class="blurt-grade-row compact">
           <button class="blurt-gbtn ok${g === true ? " active" : ""}" onclick="gradeBlurtItem(${i}, true)">✅ 떠올림</button>
