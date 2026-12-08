@@ -695,6 +695,10 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
   border: 1.5px solid var(--ok); background: var(--ok-bg); color: var(--ok);
   letter-spacing: 0;
 }
+.btok-mask.open-bad {
+  border: 1.5px solid var(--bad); background: var(--bad-bg); color: var(--bad);
+  letter-spacing: 0;
+}
 .btok-type-wrap {
   display: inline-flex; align-items: center; gap: 2px; margin: 1px 2px; vertical-align: baseline;
 }
@@ -3980,6 +3984,7 @@ const blurtState = {
   masteryTimer: null, // Pending auto-transition timer
   typedDrafts: {},    // "itemIdx_tokIdx" -> in-progress text
   typedMisses: {},    // itemIdx -> miss/peek count in typing mode
+  missedToks: {},     // "itemIdx_tokIdx" -> true (render missed blank in red!)
   lastFocusedCard: -1,// Track card index so scroll fires ONLY when moving to another card
   hookPeek: {},       // itemIdx -> true (1-item peek when global OFF)
   scratchOpen: false,
@@ -4314,6 +4319,7 @@ function resetBlurtLevelState(preserveProgress) {
   blurtState.openToks = {};
   blurtState.typedDrafts = {};
   blurtState.typedMisses = {};
+  blurtState.missedToks = {};
   blurtState.cardFade = {};
   blurtState.lastFocusedCard = -1;
   blurtState.savedThisRound = false;
@@ -4428,6 +4434,7 @@ function cycleBlurtFade() {
   blurtState.openToks = {};
   blurtState.typedDrafts = {};
   blurtState.typedMisses = {};
+  blurtState.missedToks = {};
   blurtState.cardFade = {};
   renderBlurtBody();
 }
@@ -4438,6 +4445,7 @@ function rotateBlurtFadePhase() {
   blurtState.openToks = {};
   blurtState.typedDrafts = {};
   blurtState.typedMisses = {};
+  blurtState.missedToks = {};
   blurtState.cardFade = {};
   renderBlurtBody();
 }
@@ -4446,6 +4454,7 @@ function toggleBlurtTypeMode() {
   blurtState.typeMode = !blurtState.typeMode;
   blurtState.typedDrafts = {};
   blurtState.typedMisses = {};
+  blurtState.missedToks = {};
   renderBlurtBody();
   if (blurtState.typeMode) {
     setTimeout(() => {
@@ -4485,6 +4494,7 @@ function clearCardTypingState(itemIdx) {
   toks.forEach((_, tIdx) => {
     delete blurtState.openToks[`${itemIdx}_${tIdx}`];
     delete blurtState.typedDrafts[`${itemIdx}_${tIdx}`];
+    delete blurtState.missedToks[`${itemIdx}_${tIdx}`];
   });
   delete blurtState.typedMisses[itemIdx];
 }
@@ -4686,10 +4696,12 @@ function updateBlurtGhostHint(inputEl) {
 }
 
 function unlockTypedBlankInPlace(anchorEl, itemIdx, tokIdx, target) {
+  const key = `${itemIdx}_${tokIdx}`;
+  const isBad = !!blurtState.missedToks[key];
   const wrap = anchorEl && anchorEl.closest(".btok-type-wrap");
   if (wrap) {
     const btn = document.createElement("button");
-    btn.className = "btok-mask open";
+    btn.className = isBad ? "btok-mask open-bad" : "btok-mask open";
     btn.title = "다시 가리기";
     btn.textContent = target;
     btn.setAttribute("onclick", `toggleBlurtToken(${itemIdx},${tokIdx})`);
@@ -4741,8 +4753,9 @@ function onBlurtTokenKeydown(e, el, itemIdx, tokIdx) {
   const toks = getBlurtTokens(sheet.items[itemIdx]);
   const target = toks[tokIdx] || "";
   if (!val) {
-    // Empty Enter -> reveal answer in place, auto-mark ❌, and move to next blank
+    // Empty Enter -> reveal answer in red, auto-mark ❌, and move to next blank
     blurtState.openToks[key] = true;
+    blurtState.missedToks[key] = true;
     delete blurtState.typedDrafts[key];
     markBlurtTypedMiss(itemIdx);
     unlockTypedBlankInPlace(el, itemIdx, tokIdx, target);
@@ -4759,6 +4772,7 @@ function onBlurtTokenKeydown(e, el, itemIdx, tokIdx) {
     const triggered = checkMasteryChunkProgression(itemIdx);
     if (!triggered) focusNextBlurtInput(itemIdx, tokIdx);
   } else {
+    blurtState.missedToks[key] = true;
     markBlurtTypedMiss(itemIdx);
     playSfx("bad");
     // Reflect auto ❌ on the card badge/button without losing current input focus
@@ -4785,6 +4799,7 @@ function revealBlurtTypedToken(itemIdx, tokIdx) {
   const target = toks[tokIdx] || "";
   const inpEl = document.querySelector(`#blurtList .btok-input[data-item="${itemIdx}"][data-tok="${tokIdx}"]`);
   blurtState.openToks[key] = true;
+  blurtState.missedToks[key] = true;
   delete blurtState.typedDrafts[key];
   markBlurtTypedMiss(itemIdx);
   unlockTypedBlankInPlace(inpEl, itemIdx, tokIdx, target);
@@ -4883,7 +4898,8 @@ function renderTokenizedAnswer(itemIdx, it, mode) {
     }
     const isOpen = !!blurtState.openToks[`${itemIdx}_${seg.id}`];
     if (isOpen) {
-      return `<button class="btok-mask open" onclick="toggleBlurtToken(${itemIdx},${seg.id})" title="다시 가리기">${escapeHtml(seg.s)}</button>`;
+      const openCls = blurtState.missedToks[`${itemIdx}_${seg.id}`] ? "btok-mask open-bad" : "btok-mask open";
+      return `<button class="${openCls}" onclick="toggleBlurtToken(${itemIdx},${seg.id})" title="다시 가리기">${escapeHtml(seg.s)}</button>`;
     }
     const label = (mode === "cho") ? toChoseongHint(seg.s) : toBlindMask(seg.s);
     if (blurtState.typeMode && (mode === "cho" || mode === "blind")) {
