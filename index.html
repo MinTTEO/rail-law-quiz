@@ -698,20 +698,31 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
 .btok-type-wrap {
   display: inline-flex; align-items: center; gap: 2px; margin: 1px 2px; vertical-align: baseline;
 }
-.btok-input {
-  display: inline-block; padding: 1px 7px; border-radius: 7px;
-  font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1.4;
-  border: 1.5px solid #D97706; background: #FFFBEB; color: var(--text);
-  outline: none; transition: border-color 0.14s, box-shadow 0.14s;
-  min-width: 68px; max-width: 210px;
+.btok-type-box {
+  position: relative; display: inline-block; border-radius: 7px;
+  border: 1.5px solid #D97706; background: #FFFBEB;
+  transition: border-color 0.14s, box-shadow 0.14s;
 }
-.btok-input:focus { border-color: var(--violet); box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22); }
-.btok-input::placeholder { color: #B45309; opacity: 0.72; font-weight: 800; }
-.btok-input.blind { border-color: #EA580C; background: #FFF7ED; }
-.btok-input.wrong { border-color: var(--bad) !important; background: var(--bad-bg) !important; }
-body.dark .btok-input { background: #2D1B06; color: #FEF3C7; border-color: #D97706; }
-body.dark .btok-input::placeholder { color: #FCD34D; opacity: 0.65; }
-body.dark .btok-input.blind { background: #33160A; border-color: #EA580C; }
+.btok-type-box:focus-within { border-color: var(--violet); box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22); }
+.btok-type-box.blind { border-color: #EA580C; background: #FFF7ED; }
+.btok-type-box.wrong { border-color: var(--bad) !important; background: var(--bad-bg) !important; }
+body.dark .btok-type-box { background: #2D1B06; border-color: #D97706; }
+body.dark .btok-type-box.blind { background: #33160A; border-color: #EA580C; }
+.btok-ghost {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  padding: 1px 7px; font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1.4;
+  white-space: pre; overflow: hidden; display: flex; align-items: center;
+}
+.btok-ghost-pad { visibility: hidden; }
+.btok-ghost-rem { color: #B45309; opacity: 0.62; }
+body.dark .btok-ghost-rem { color: #FCD34D; opacity: 0.58; }
+.btok-input {
+  position: relative; z-index: 2;
+  display: block; padding: 1px 7px; border: none; background: transparent; color: var(--text);
+  font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1.4;
+  outline: none; min-width: 68px; max-width: 210px;
+}
+body.dark .btok-input { color: #FEF3C7; }
 .btok-peek {
   display: inline-flex; align-items: center; justify-content: center;
   width: 20px; height: 22px; padding: 0; border-radius: 6px;
@@ -4390,11 +4401,38 @@ function focusNextBlurtInput(itemIdx, tokIdx) {
   }, 20);
 }
 
+function getRemainingGhostHint(fullHint, typedVal) {
+  if (!fullHint) return "";
+  if (fullHint === "?") return typedVal ? "" : "?";
+  const typedCore = String(typedVal || "").replace(/[\s·ㆍ,.\-()/]/g, "").length;
+  if (typedCore === 0) return fullHint;
+  let skipped = 0;
+  let idx = 0;
+  while (idx < fullHint.length && skipped < typedCore) {
+    if (!/[\s·ㆍ,.\-()/]/.test(fullHint[idx])) skipped++;
+    idx++;
+  }
+  return fullHint.slice(idx);
+}
+
+function updateBlurtGhostHint(inputEl) {
+  const box = inputEl && inputEl.closest(".btok-type-box");
+  if (!box) return;
+  const padEl = box.querySelector(".btok-ghost-pad");
+  const remEl = box.querySelector(".btok-ghost-rem");
+  const fullHint = inputEl.dataset.hint || "";
+  if (padEl) padEl.textContent = inputEl.value || "";
+  if (remEl) remEl.textContent = getRemainingGhostHint(fullHint, inputEl.value || "");
+}
+
 function onBlurtTokenInput(el, itemIdx, tokIdx) {
   const key = `${itemIdx}_${tokIdx}`;
   const val = el.value;
   blurtState.typedDrafts[key] = val;
+  const box = el.closest(".btok-type-box");
+  if (box) box.classList.remove("wrong");
   el.classList.remove("wrong");
+  updateBlurtGhostHint(el);
   const sheet = BLURT_DATA[blurtState.idx];
   const toks = getBlurtTokens(sheet.items[itemIdx]);
   const target = toks[tokIdx];
@@ -4452,6 +4490,8 @@ function onBlurtTokenKeydown(e, el, itemIdx, tokIdx) {
       if (badBtn) badBtn.classList.add("active");
     }
     el.classList.add("wrong");
+    const box = el.closest(".btok-type-box");
+    if (box) box.classList.add("wrong");
     el.select();
   }
 }
@@ -4559,9 +4599,10 @@ function renderTokenizedAnswer(itemIdx, it, mode) {
     if (blurtState.typeMode && (mode === "cho" || mode === "blind")) {
       const draft = blurtState.typedDrafts[`${itemIdx}_${seg.id}`] || "";
       const ph = (mode === "cho") ? label : (blurtState.showLenHint ? label : "?");
-      const wPx = Math.min(205, Math.max(72, Math.round(seg.s.length * 14 + 20)));
-      const inCls = mode === "blind" ? "btok-input blind" : "btok-input";
-      return `<span class="btok-type-wrap"><input type="text" class="${inCls}" style="width:${wPx}px" data-item="${itemIdx}" data-tok="${seg.id}" value="${escapeHtml(draft)}" placeholder="${escapeHtml(ph)}" autocomplete="off" spellcheck="false" onfocus="ensureBlurtCardVisible(this)" oninput="onBlurtTokenInput(this,${itemIdx},${seg.id})" onkeydown="onBlurtTokenKeydown(event,this,${itemIdx},${seg.id})"><button class="btok-peek" tabindex="-1" onclick="revealBlurtTypedToken(${itemIdx},${seg.id})" title="정답 보기">?</button></span>`;
+      const remHint = getRemainingGhostHint(ph, draft);
+      const wPx = Math.min(220, Math.max(72, Math.round(seg.s.length * 14.5 + 22)));
+      const boxCls = mode === "blind" ? "btok-type-box blind" : "btok-type-box";
+      return `<span class="btok-type-wrap"><span class="${boxCls}"><span class="btok-ghost" aria-hidden="true"><span class="btok-ghost-pad">${escapeHtml(draft)}</span><span class="btok-ghost-rem">${escapeHtml(remHint)}</span></span><input type="text" class="btok-input" style="width:${wPx}px" data-item="${itemIdx}" data-tok="${seg.id}" data-hint="${escapeHtml(ph)}" value="${escapeHtml(draft)}" autocomplete="off" spellcheck="false" onfocus="ensureBlurtCardVisible(this)" oninput="onBlurtTokenInput(this,${itemIdx},${seg.id})" onkeydown="onBlurtTokenKeydown(event,this,${itemIdx},${seg.id})"></span><button class="btok-peek" tabindex="-1" onclick="revealBlurtTypedToken(${itemIdx},${seg.id})" title="정답 보기">?</button></span>`;
     }
     const cls = (mode === "blind")
       ? (blurtState.showLenHint ? "btok-mask blind exact" : "btok-mask blind uniform")
