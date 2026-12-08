@@ -3711,6 +3711,7 @@ const blurtState = {
   fadePhase: 0,       // Rotation offset 0(A), 1(B), 2(C) so 3 passes at 1/3 cover 100%
   typeMode: false,    // Library silent typing mode for Lv.3 & Lv.4
   typedDrafts: {},    // "itemIdx_tokIdx" -> in-progress text
+  typedMisses: {},    // itemIdx -> miss/peek count in typing mode
   hookPeek: {},       // itemIdx -> true (1-item peek when global OFF)
   scratchOpen: false,
   retryOnly: false,
@@ -4029,6 +4030,7 @@ function resetBlurtLevelState() {
   blurtState.hookPeek = {};
   blurtState.openToks = {};
   blurtState.typedDrafts = {};
+  blurtState.typedMisses = {};
   blurtState.grades = {};
   blurtState.savedThisRound = false;
   blurtState.xpAwardedThisRound = false;
@@ -4111,6 +4113,8 @@ function isBlurtTokenMasked(tokIdx, totalToks) {
 function cycleBlurtFade() {
   blurtState.fadeLevel = blurtState.fadeLevel >= 3 ? 1 : blurtState.fadeLevel + 1;
   blurtState.openToks = {};
+  blurtState.typedDrafts = {};
+  blurtState.typedMisses = {};
   renderBlurtBody();
 }
 
@@ -4118,18 +4122,37 @@ function rotateBlurtFadePhase() {
   blurtState.fadePhase = (blurtState.fadePhase + 1) % 3;
   blurtState.openToks = {};
   blurtState.typedDrafts = {};
+  blurtState.typedMisses = {};
   renderBlurtBody();
 }
 
 function toggleBlurtTypeMode() {
   blurtState.typeMode = !blurtState.typeMode;
   blurtState.typedDrafts = {};
+  blurtState.typedMisses = {};
   renderBlurtBody();
   if (blurtState.typeMode) {
     setTimeout(() => {
       const first = document.querySelector("#blurtList .btok-input");
       if (first) first.focus();
     }, 30);
+  }
+}
+
+function markBlurtTypedMiss(itemIdx) {
+  blurtState.typedMisses[itemIdx] = (blurtState.typedMisses[itemIdx] || 0) + 1;
+  blurtState.grades[itemIdx] = false;
+  blurtState.savedThisRound = false;
+}
+
+function checkBlurtTypedCardDone(itemIdx) {
+  const sheet = BLURT_DATA[blurtState.idx];
+  const toks = getBlurtTokens(sheet.items[itemIdx]);
+  const allDone = toks.every((_, tIdx) => !isBlurtTokenMasked(tIdx, toks.length) || !!blurtState.openToks[`${itemIdx}_${tIdx}`]);
+  if (allDone && !blurtState.typedMisses[itemIdx] && blurtState.grades[itemIdx] === undefined) {
+    blurtState.grades[itemIdx] = true;
+    blurtState.savedThisRound = false;
+    playSfx("ok", 5);
   }
 }
 
@@ -4161,6 +4184,7 @@ function onBlurtTokenInput(el, itemIdx, tokIdx) {
     blurtState.openToks[key] = true;
     delete blurtState.typedDrafts[key];
     playSfx("ok", 2);
+    checkBlurtTypedCardDone(itemIdx);
     renderBlurtBody();
     focusNextBlurtInput(itemIdx, tokIdx);
   }
@@ -4175,9 +4199,10 @@ function onBlurtTokenKeydown(e, el, itemIdx, tokIdx) {
   const toks = getBlurtTokens(sheet.items[itemIdx]);
   const target = toks[tokIdx] || "";
   if (!val) {
-    // Empty Enter -> reveal answer and move to next blank
+    // Empty Enter -> reveal answer, auto-mark ❌, and move to next blank
     blurtState.openToks[key] = true;
     delete blurtState.typedDrafts[key];
+    markBlurtTypedMiss(itemIdx);
     renderBlurtBody();
     focusNextBlurtInput(itemIdx, tokIdx);
     return;
@@ -4186,11 +4211,23 @@ function onBlurtTokenKeydown(e, el, itemIdx, tokIdx) {
     blurtState.openToks[key] = true;
     delete blurtState.typedDrafts[key];
     playSfx("ok", 2);
+    checkBlurtTypedCardDone(itemIdx);
     renderBlurtBody();
     focusNextBlurtInput(itemIdx, tokIdx);
   } else {
-    el.classList.add("wrong");
+    markBlurtTypedMiss(itemIdx);
     playSfx("bad");
+    // Reflect auto ❌ on the card badge/button without losing current input focus
+    const cardEl = el.closest(".blurt-item");
+    if (cardEl) {
+      cardEl.classList.remove("is-ok");
+      cardEl.classList.add("is-bad");
+      const okBtn = cardEl.querySelector(".blurt-gbtn.ok");
+      const badBtn = cardEl.querySelector(".blurt-gbtn.bad");
+      if (okBtn) okBtn.classList.remove("active");
+      if (badBtn) badBtn.classList.add("active");
+    }
+    el.classList.add("wrong");
     el.select();
   }
 }
@@ -4199,6 +4236,7 @@ function revealBlurtTypedToken(itemIdx, tokIdx) {
   const key = `${itemIdx}_${tokIdx}`;
   blurtState.openToks[key] = true;
   delete blurtState.typedDrafts[key];
+  markBlurtTypedMiss(itemIdx);
   renderBlurtBody();
   focusNextBlurtInput(itemIdx, tokIdx);
 }
