@@ -1450,6 +1450,7 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
 
       <!-- Lv.2/3/4 & Lv.5(revealed) Grading Actions -->
       <div id="blurtStep2Actions" class="hidden">
+        <button class="primary-btn hidden" id="btnBlurtNextChunkLv1" style="background:linear-gradient(135deg,#059669,#10B981);margin-bottom:8px" onclick="nextBlurtChunkLv1()">🟢 다음 묶음 1단계로 바로가기 →</button>
         <div class="blurt-tally-bar">
           <span id="blurtScoreLive">채점: 0 / 0</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -4121,6 +4122,19 @@ function moveBlurtFocus(delta) {
   renderBlurtBody();
 }
 
+function nextBlurtChunkLv1() {
+  const n = blurtState.activeIndices.length;
+  if (!n || blurtState.focusMode <= 0) return;
+  const step = blurtState.focusMode === 3 ? 3 : 1;
+  const curStart = step === 3 ? Math.floor(blurtState.focusPos / 3) * 3 : blurtState.focusPos;
+  const nextStart = curStart + step;
+  if (nextStart >= n) return;
+  blurtState.focusPos = nextStart;
+  setBlurtLevel(1);
+  const el = document.getElementById("viewBlurt");
+  if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function toggleBlurtHook() {
   blurtState.showHooks = !blurtState.showHooks;
   blurtState.hookPeek = {};
@@ -4652,6 +4666,17 @@ function renderBlurtBody() {
   document.getElementById("blurtLv1Actions").classList.toggle("hidden", lv !== 1);
   const showStep2 = (lv === 2 || lv === 3 || lv === 4);
   document.getElementById("blurtStep2Actions").classList.toggle("hidden", !showStep2);
+  const nextChunkBtn = document.getElementById("btnBlurtNextChunkLv1");
+  if (showStep2 && chunkSize > 0 && (chunkStart + chunkSize) < totalActive) {
+    const nStart = chunkStart + chunkSize;
+    const nEnd = Math.min(totalActive, nStart + chunkSize);
+    nextChunkBtn.classList.remove("hidden");
+    nextChunkBtn.textContent = chunkSize === 3
+      ? `🟢 다음 묶음 (${nStart + 1}~${nEnd}번) 1단계로 바로가기 →`
+      : `🟢 다음 항목 (${nStart + 1}번) 1단계로 바로가기 →`;
+  } else {
+    nextChunkBtn.classList.add("hidden");
+  }
 
   const qRetry = document.getElementById("btnBlurtQuickRetry");
   if (!blurtState.retryOnly && prevMissedSet.size > 0) {
