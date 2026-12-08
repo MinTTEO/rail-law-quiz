@@ -1388,8 +1388,8 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
         <div class="blurt-guide-body">
           <ol class="blurt-guide-steps">
             <li><b>세팅</b>: 상단 <b>[🧩 3개씩 집중]</b> 켜기 (한 번에 카드 3장씩만 끊어 암기 · 작업기억 4±1 최적화)</li>
-            <li><b>묶음 단위 돌파 (추천!)</b>: <b>[1~3번 카드]</b>만 <b>1단계(1~2회 훑기) → 2단계(칩 게임) → 3단계(가림 1/3 · 위치 A→B→C · 도서관 타이핑 ON)</b>까지 바로 통과! <i>(같은 장 안에서 단계를 오르내려도 현재 묶음 위치와 ✅/❌ 채점이 유지됩니다!)</i></li>
-            <li><b>다음 묶음 이동</b>: <b>▶ 다음</b> 눌러 <b>[4~6번]</b>도 똑같이 1→2→3단계, <b>[7~9번] → [10~12번]</b>까지 쭉 진행!</li>
+            <li><b>묶음 단위 무한반복 (추천!)</b>: <b>[1~3번 카드]</b>만 <b>1단계(1~2회 훑기) → 2단계(칩 게임) → 3단계(🔥 무한반복: 1/3 → 2/3 → 3/3)</b>! 1곳이라도 틀리면 3장 전부 자동 재도전, <b>3/3 노미스 완주</b>하면 자동으로 다음 묶음(<b>[4~6번] 1단계</b>)으로 넘어갑니다!</li>
+            <li><b>긴급 넘어가기</b>: 정말 막힐 땐 아래 <b>[🟢 다음 묶음 1단계로]</b> 버튼으로 수동 이동 가능 <i>(같은 장 안에서 ✅/❌ 채점은 자동 유지!)</i></li>
             <li><b>틀렸을 때</b>: 오답/물음표 시 자동 <b>❌</b> 체크! 멈추지 말고 끝까지 간 뒤 <b>[💾 결과 저장] → [🔴 놓친 것만 재시험]</b>으로 틀린 카드만 한 방에 복구!</li>
             <li><b>마무리 &amp; 내일 복습</b>: 장 끝나면 <b>⚡ 5단계 실전퀴즈</b> 15문제로 확정! <b>4단계(블라인드)</b>는 첫날 패스하고 내일 ⏰ 복습 뜰 때 사용하세요.</li>
           </ol>
@@ -1412,7 +1412,8 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
         <button class="blurt-sub-btn on" id="btnBlurtHook" onclick="toggleBlurtHook()">💡 암기훅 ON</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtFade" onclick="cycleBlurtFade()" title="점진적 가리기: 1/3 → 2/3 → 전체 100% (작업기억 과부하 방지)">🌫️ 가림 1/3</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtFadeRotate" onclick="rotateBlurtFadePhase()" title="가리는 빈칸 위치를 A→B→C로 회전해 3번 만에 100% 커버">🔄 위치 A</button>
-        <button class="blurt-sub-btn hidden" id="btnBlurtTypeMode" onclick="toggleBlurtTypeMode()" title="도서관 무음 모드: 초성/블라인드 빈칸을 키보드로 직접 입력해 자동 채점">⌨️ 타이핑 OFF</button>
+        <button class="blurt-sub-btn hidden" id="btnBlurtTypeMode" onclick="toggleBlurtTypeMode()" title="도서관 무음 모드: 초성/블라인드 빈칸을 키보드로 직접 입력해 자동 채점">⌨️ 타이핑 ON</button>
+        <button class="blurt-sub-btn hidden" id="btnBlurtMastery" onclick="toggleBlurtMastery()" title="3단계 무한반복: 3장 전부 노미스 통과 시 1/3→2/3→3/3→다음 묶음 자동 승급 (틀리면 3장 전부 재도전)">🔥 무한반복 ON</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtMaskAll" onclick="toggleAllBlurtMasks()">👁️ 칩 전부열기</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtLenHint" onclick="toggleBlurtLenHint()" title="4단계 셀로판지 정확한 1:1 글자수 힌트 켜기/끄기">📏 글자수 OFF</button>
         <button class="blurt-sub-btn" id="btnBlurtScratchToggle" onclick="toggleBlurtScratch()">✏️ 메모장</button>
@@ -3744,7 +3745,10 @@ const blurtState = {
   showLenHint: false, // lv4 cellophane: false=uniform '?' (no length cue), true=exact 1:1 char slots
   fadeLevel: 1,       // Progressive Cloze (lv3~4): 1=1/3 (~35%), 2=2/3 (~67%), 3=100%
   fadePhase: 0,       // Rotation offset 0(A), 1(B), 2(C) so 3 passes at 1/3 cover 100%
-  typeMode: false,    // Library silent typing mode for Lv.3 & Lv.4
+  typeMode: true,     // Library silent typing mode for Lv.3 & Lv.4 (default ON)
+  masteryMode: true,  // Lv.3 auto-retry chunk mastery loop (1/3 -> 2/3 -> 3/3 -> next chunk Lv.1)
+  masteryMsg: "",     // Transient banner feedback on retry / level-up / chunk mastery
+  masteryTimer: null, // Pending auto-transition timer
   typedDrafts: {},    // "itemIdx_tokIdx" -> in-progress text
   typedMisses: {},    // itemIdx -> miss/peek count in typing mode
   hookPeek: {},       // itemIdx -> true (1-item peek when global OFF)
@@ -4058,12 +4062,21 @@ function loadBlurtSheet(idx, retryOnly = false, keepLevel = false) {
   renderBlurtBody();
 }
 
+function clearMasteryTimer() {
+  if (blurtState.masteryTimer) {
+    clearTimeout(blurtState.masteryTimer);
+    blurtState.masteryTimer = null;
+  }
+}
+
 function resetBlurtLevelState(preserveProgress) {
+  clearMasteryTimer();
   const sheet = BLURT_DATA[blurtState.idx];
   if (!preserveProgress) {
     blurtState.focusPos = 0;
     blurtState.grades = {};
     blurtState.xpAwardedThisRound = false;
+    blurtState.masteryMsg = "";
     initChipGamesForSheet(sheet, blurtState.activeIndices);
   }
   blurtState.showHooks = (blurtState.lv === 1);
@@ -4078,6 +4091,7 @@ function resetBlurtLevelState(preserveProgress) {
 
 function setBlurtLevel(lv) {
   stopBlurtTts();
+  clearMasteryTimer();
   const sheet = BLURT_DATA[blurtState.idx];
   const rec = profile.blurt && profile.blurt[sheet.id];
   if (blurtState.retryOnly && (!rec || !rec.missed || rec.missed.length === 0)) {
@@ -4085,10 +4099,17 @@ function setBlurtLevel(lv) {
     blurtState.activeIndices = sheet.items.map((_, i) => i);
   }
   blurtState.lv = lv;
+  blurtState.masteryMsg = "";
   if (lv === 3) { blurtState.fadeLevel = 1; blurtState.fadePhase = 0; }
   else if (lv === 4) { blurtState.fadeLevel = 2; blurtState.fadePhase = 0; }
   resetBlurtLevelState(true);
   renderBlurtBody();
+  if ((lv === 3 || lv === 4) && blurtState.typeMode) {
+    setTimeout(() => {
+      const first = document.querySelector("#blurtList .btok-input");
+      if (first) first.focus();
+    }, 30);
+  }
 }
 
 function goNextBlurtLevel() {
@@ -4189,12 +4210,130 @@ function toggleBlurtTypeMode() {
   }
 }
 
+function toggleBlurtMastery() {
+  clearMasteryTimer();
+  blurtState.masteryMode = !blurtState.masteryMode;
+  blurtState.masteryMsg = "";
+  renderBlurtBody();
+}
+
+function getVisibleBlurtChunkInfo() {
+  const active = blurtState.activeIndices;
+  const totalActive = active.length;
+  const chunkSize = blurtState.focusMode;
+  let chunkStart = 0;
+  if (chunkSize > 0 && totalActive > chunkSize) {
+    blurtState.focusPos = Math.max(0, Math.min(blurtState.focusPos, totalActive - 1));
+    chunkStart = chunkSize === 3 ? Math.floor(blurtState.focusPos / 3) * 3 : blurtState.focusPos;
+  }
+  const visible = chunkSize > 0 ? active.slice(chunkStart, chunkStart + chunkSize) : active;
+  const chunkEnd = chunkSize > 0 ? Math.min(totalActive, chunkStart + chunkSize) : totalActive;
+  const rangeLabel = chunkSize === 1
+    ? `${chunkStart + 1}번`
+    : `${chunkStart + 1}~${chunkEnd}번`;
+  return { active, totalActive, chunkSize, chunkStart, chunkEnd, visible, rangeLabel };
+}
+
+function checkMasteryChunkProgression() {
+  if (blurtState.lv !== 3 || !blurtState.typeMode || !blurtState.masteryMode) return false;
+  const sheet = BLURT_DATA[blurtState.idx];
+  const { totalActive, chunkSize, chunkStart, visible, rangeLabel } = getVisibleBlurtChunkInfo();
+  if (!visible.length) return false;
+
+  // Wait until every masked blank across all visible cards in this chunk is opened
+  const allOpen = visible.every(i => {
+    const toks = getBlurtTokens(sheet.items[i]);
+    return toks.every((_, tIdx) => !isBlurtTokenMasked(tIdx, toks.length) || !!blurtState.openToks[`${i}_${tIdx}`]);
+  });
+  if (!allOpen) return false;
+
+  const totalMisses = visible.reduce((sum, i) => sum + (blurtState.typedMisses[i] || 0), 0);
+  const fadeNames = { 1: "1/3 가림", 2: "2/3 가림", 3: "3/3 전체(100%)" };
+  const curFadeName = fadeNames[blurtState.fadeLevel] || "3/3 전체";
+
+  clearMasteryTimer();
+  if (totalMisses > 0) {
+    // 1 or more misses -> auto-retry ALL cards in this chunk at the same fade level!
+    playSfx("bad");
+    blurtState.masteryMsg = `🔁 ${rangeLabel} [${curFadeName}] ${totalMisses}곳 놓침! 외울 때까지 ${visible.length}장 전부 자동 재도전!`;
+    blurtState.masteryTimer = setTimeout(() => {
+      blurtState.masteryTimer = null;
+      visible.forEach(i => {
+        const toks = getBlurtTokens(sheet.items[i]);
+        toks.forEach((_, tIdx) => {
+          delete blurtState.openToks[`${i}_${tIdx}`];
+          delete blurtState.typedDrafts[`${i}_${tIdx}`];
+        });
+        delete blurtState.typedMisses[i];
+      });
+      renderBlurtBody();
+      const first = document.querySelector("#blurtList .btok-input");
+      if (first) first.focus();
+    }, 550);
+    return true;
+  }
+
+  // Clean sweep (0 misses across all visible cards in chunk)!
+  if (blurtState.fadeLevel < 3) {
+    const nextLv = blurtState.fadeLevel + 1;
+    const nextFadeName = fadeNames[nextLv];
+    playSfx("ok", 6);
+    blurtState.masteryMsg = `🎉 ${rangeLabel} [${curFadeName}] 노미스 클리어! → [${nextFadeName}] 자동 승급!`;
+    blurtState.masteryTimer = setTimeout(() => {
+      blurtState.masteryTimer = null;
+      blurtState.fadeLevel = nextLv;
+      blurtState.fadePhase = 0;
+      visible.forEach(i => {
+        const toks = getBlurtTokens(sheet.items[i]);
+        toks.forEach((_, tIdx) => {
+          delete blurtState.openToks[`${i}_${tIdx}`];
+          delete blurtState.typedDrafts[`${i}_${tIdx}`];
+        });
+        delete blurtState.typedMisses[i];
+      });
+      renderBlurtBody();
+      const first = document.querySelector("#blurtList .btok-input");
+      if (first) first.focus();
+    }, 500);
+    return true;
+  }
+
+  // fadeLevel === 3 (100% full) clean sweep -> CHUNK MASTERED!
+  visible.forEach(i => { blurtState.grades[i] = true; });
+  blurtState.savedThisRound = false;
+  playSfx("ok", 8);
+
+  if (chunkSize > 0 && (chunkStart + chunkSize) < totalActive) {
+    const nextStart = chunkStart + chunkSize;
+    const nextEnd = Math.min(totalActive, nextStart + chunkSize);
+    const nextLabel = chunkSize === 1 ? `${nextStart + 1}번` : `${nextStart + 1}~${nextEnd}번`;
+    blurtState.masteryMsg = `🏆 ${rangeLabel} 3/3 완벽 마스터! → 다음 묶음(${nextLabel}) 1단계로 자동 이동!`;
+    blurtState.masteryTimer = setTimeout(() => {
+      blurtState.masteryTimer = null;
+      const msg = blurtState.masteryMsg;
+      blurtState.focusPos = nextStart;
+      setBlurtLevel(1);
+      blurtState.masteryMsg = msg;
+      renderBlurtBody();
+      const el = document.getElementById("viewBlurt");
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 650);
+  } else {
+    blurtState.masteryMsg = `🏆 ${rangeLabel} 3/3 완벽 마스터!! 아래 [💾 채점 저장] → [⚡ 5단계 실전퀴즈]로 확정하세요!`;
+    renderBlurtBody();
+  }
+  return true;
+}
+
 function applyLibraryStudyPreset() {
+  clearMasteryTimer();
   blurtState.focusMode = 3;
   blurtState.focusPos = 0;
   blurtState.typeMode = true;
+  blurtState.masteryMode = true;
   blurtState.fadeLevel = 1;
   blurtState.fadePhase = 0;
+  blurtState.masteryMsg = "";
   blurtState.typedDrafts = {};
   blurtState.typedMisses = {};
   if (blurtState.lv === 5) blurtState.lv = 1;
@@ -4250,8 +4389,9 @@ function onBlurtTokenInput(el, itemIdx, tokIdx) {
     delete blurtState.typedDrafts[key];
     playSfx("ok", 2);
     checkBlurtTypedCardDone(itemIdx);
+    const triggered = checkMasteryChunkProgression();
     renderBlurtBody();
-    focusNextBlurtInput(itemIdx, tokIdx);
+    if (!triggered) focusNextBlurtInput(itemIdx, tokIdx);
   }
 }
 
@@ -4268,8 +4408,9 @@ function onBlurtTokenKeydown(e, el, itemIdx, tokIdx) {
     blurtState.openToks[key] = true;
     delete blurtState.typedDrafts[key];
     markBlurtTypedMiss(itemIdx);
+    const triggered = checkMasteryChunkProgression();
     renderBlurtBody();
-    focusNextBlurtInput(itemIdx, tokIdx);
+    if (!triggered) focusNextBlurtInput(itemIdx, tokIdx);
     return;
   }
   if (normalizeAns(val) === normalizeAns(target)) {
@@ -4277,8 +4418,9 @@ function onBlurtTokenKeydown(e, el, itemIdx, tokIdx) {
     delete blurtState.typedDrafts[key];
     playSfx("ok", 2);
     checkBlurtTypedCardDone(itemIdx);
+    const triggered = checkMasteryChunkProgression();
     renderBlurtBody();
-    focusNextBlurtInput(itemIdx, tokIdx);
+    if (!triggered) focusNextBlurtInput(itemIdx, tokIdx);
   } else {
     markBlurtTypedMiss(itemIdx);
     playSfx("bad");
@@ -4302,8 +4444,9 @@ function revealBlurtTypedToken(itemIdx, tokIdx) {
   blurtState.openToks[key] = true;
   delete blurtState.typedDrafts[key];
   markBlurtTypedMiss(itemIdx);
+  const triggered = checkMasteryChunkProgression();
   renderBlurtBody();
-  focusNextBlurtInput(itemIdx, tokIdx);
+  if (!triggered) focusNextBlurtInput(itemIdx, tokIdx);
 }
 
 function areAllBlurtTokensOpen() {
@@ -4444,17 +4587,23 @@ function renderBlurtBody() {
   const fadeBtn = document.getElementById("btnBlurtFade");
   const rotBtn = document.getElementById("btnBlurtFadeRotate");
   const typeBtn = document.getElementById("btnBlurtTypeMode");
+  const mastBtn = document.getElementById("btnBlurtMastery");
   fadeBtn.classList.toggle("hidden", !showMaskBtn);
   rotBtn.classList.toggle("hidden", !showMaskBtn || blurtState.fadeLevel >= 3);
   typeBtn.classList.toggle("hidden", !showMaskBtn);
+  mastBtn.classList.toggle("hidden", !(lv === 3 && blurtState.typeMode));
   if (showMaskBtn) {
-    const fLabels = { 1: "🌫️ 가림 1/3", 2: "🌗 가림 2/3", 3: "🌑 전체 100%" };
-    fadeBtn.textContent = fLabels[blurtState.fadeLevel] || "🌑 전체 100%";
+    const fLabels = { 1: "🌫️ 가림 1/3", 2: "🌗 가림 2/3", 3: "🌑 전체 3/3" };
+    fadeBtn.textContent = fLabels[blurtState.fadeLevel] || "🌑 전체 3/3";
     fadeBtn.classList.toggle("on", blurtState.fadeLevel < 3);
     const pNames = ["A", "B", "C"];
     rotBtn.textContent = `🔄 위치 ${pNames[blurtState.fadePhase]}→${pNames[(blurtState.fadePhase + 1) % 3]}`;
     typeBtn.textContent = blurtState.typeMode ? "⌨️ 타이핑 ON" : "⌨️ 타이핑 OFF";
     typeBtn.classList.toggle("on", blurtState.typeMode);
+    if (lv === 3 && blurtState.typeMode) {
+      mastBtn.textContent = blurtState.masteryMode ? "🔥 무한반복 ON" : "🔥 무한반복 OFF";
+      mastBtn.classList.toggle("on", blurtState.masteryMode);
+    }
   }
   const lenBtn = document.getElementById("btnBlurtLenHint");
   lenBtn.classList.toggle("hidden", lv !== 4);
@@ -4490,16 +4639,18 @@ function renderBlurtBody() {
     phaseEl.textContent = `🔴 빨간펜 재시험 (놓친 ${totalActive}개만 집중!) — 현재 Lv.${lv} 단계에서 복원 중!`;
   } else if (lv === 1) {
     phaseEl.className = "blurt-phase lv1";
-    phaseEl.textContent = `🟢 1단계 암기 (${totalActive}개) — 💡 두문자 훅과 보라색 핵심어를 소리 내어 1번 읽거나 [🧩 3개씩]으로 쪼개 익히세요!`;
+    phaseEl.textContent = blurtState.masteryMsg || `🟢 1단계 암기 (${totalActive}개) — 💡 두문자 훅과 보라색 핵심어를 가볍게 1번 훑고 2단계로 넘어가세요!`;
   } else if (lv === 2) {
     phaseEl.className = "blurt-phase lv2";
     phaseEl.textContent = `🧩 2단계 5개씩 함정 칩 게임 — 빈칸이 많아도 5개+함정 2개(=최대 7칩) 라운드로 쪼개 가볍게 돌파하세요!`;
   } else if (lv === 3) {
     phaseEl.className = "blurt-phase grade";
-    const fTag = blurtState.fadeLevel === 1 ? "1/3 가림(문맥 65% 표시!)" : (blurtState.fadeLevel === 2 ? "2/3 가림" : "전체 100% 가림");
-    phaseEl.textContent = blurtState.typeMode
-      ? `⌨️ 3단계 초성 타이핑 [${fTag}] — 띄어쓰기·가운뎃점 무시! 정답을 치면 엔터 없이 자동 통과 → 다음 칸 점프 (모르면 빈칸 Enter / ?)`
-      : `🟡 3단계 초성 셀로판지 [${fTag}] — [🔄 위치 A→B→C] 3바퀴로 부담 없이 암기! (도서관에선 [⌨️ 타이핑] 켜보세요)`;
+    const fTag = blurtState.fadeLevel === 1 ? "1/3 가림" : (blurtState.fadeLevel === 2 ? "2/3 가림" : "3/3 전체(100%)");
+    phaseEl.textContent = blurtState.masteryMsg || (blurtState.typeMode
+      ? (blurtState.masteryMode
+        ? `🔥 3단계 무한반복 [${fTag}] — 3장 노미스 통과 시 1/3→2/3→3/3→다음 묶음 자동 승급! 1곳이라도 틀리면 3장 전부 자동 재도전!`
+        : `⌨️ 3단계 초성 타이핑 [${fTag}] — 띄어쓰기·가운뎃점 무시! 정답을 치면 자동 통과 → 다음 칸 점프 (모르면 빈칸 Enter / ?)`)
+      : `🟡 3단계 초성 셀로판지 [${fTag}] — [🔄 위치 A→B→C] 3바퀴로 부담 없이 암기! (도서관에선 [⌨️ 타이핑] 켜보세요)`);
   } else {
     phaseEl.className = "blurt-phase grade";
     const fTag = blurtState.fadeLevel === 1 ? "1/3 가림" : (blurtState.fadeLevel === 2 ? "2/3 가림" : "전체 100%");
