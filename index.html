@@ -2307,8 +2307,12 @@ function escapeHtml(s) {
 function normalizeAns(s) {
   return String(s || "")
     .toLowerCase()
-    .replace(/[\s·ㆍ,./()\-~↑↓:]+/g, "")
-    .replace(/(미터|km\/h|km|m|℃|%|퍼센트)$/g, "");
+    .replace(/①/g, "1").replace(/②/g, "2").replace(/③/g, "3").replace(/④/g, "4").replace(/⑤/g, "5")
+    .replace(/㎡|제곱미터/g, "m2")
+    .replace(/℃|도씨/g, "도")
+    .replace(/[\u4E00-\u9FFF]/g, "")
+    .replace(/[\s·ㆍ,./()\-~↑↓→←↔><+=×§"'‘’“”「」『』:]+/g, "")
+    .replace(/(미터|km\/h|km|m2|m|도|%|퍼센트)$/g, "");
 }
 function isFlexibleMatch(userVal, acceptList) {
   const uRaw = String(userVal || "").trim().toLowerCase().replace(/[\s·ㆍ,]+/g, "");
@@ -4674,12 +4678,13 @@ function focusNextBlurtInput(itemIdx, tokIdx) {
 function getRemainingGhostHint(fullHint, typedVal) {
   if (!fullHint) return "";
   if (fullHint === "?") return typedVal ? "" : "?";
-  const typedCore = String(typedVal || "").replace(/[\s·ㆍ,.\-()/]/g, "").length;
+  const sepRe = /[\s·ㆍ,.\-()/→←↔><+=×§"'‘’“”「」『』:]/g;
+  const typedCore = String(typedVal || "").replace(sepRe, "").length;
   if (typedCore === 0) return fullHint;
   let skipped = 0;
   let idx = 0;
   while (idx < fullHint.length && skipped < typedCore) {
-    if (!/[\s·ㆍ,.\-()/]/.test(fullHint[idx])) skipped++;
+    if (!/[\s·ㆍ,.\-()/→←↔><+=×§"'‘’“”「」『』:]/.test(fullHint[idx])) skipped++;
     idx++;
   }
   return fullHint.slice(idx);
