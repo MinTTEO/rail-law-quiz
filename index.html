@@ -4107,7 +4107,7 @@ function setBlurtLevel(lv) {
   if ((lv === 3 || lv === 4) && blurtState.typeMode) {
     setTimeout(() => {
       const first = document.querySelector("#blurtList .btok-input");
-      if (first) first.focus();
+      if (first) focusBlurtInputWithCard(first);
     }, 30);
   }
 }
@@ -4268,7 +4268,7 @@ function checkMasteryChunkProgression() {
       });
       renderBlurtBody();
       const first = document.querySelector("#blurtList .btok-input");
-      if (first) first.focus();
+      if (first) focusBlurtInputWithCard(first);
     }, 550);
     return true;
   }
@@ -4293,7 +4293,7 @@ function checkMasteryChunkProgression() {
       });
       renderBlurtBody();
       const first = document.querySelector("#blurtList .btok-input");
-      if (first) first.focus();
+      if (first) focusBlurtInputWithCard(first);
     }, 500);
     return true;
   }
@@ -4360,6 +4360,23 @@ function checkBlurtTypedCardDone(itemIdx) {
   }
 }
 
+function ensureBlurtCardVisible(inputEl) {
+  if (!inputEl) return;
+  const card = inputEl.closest(".blurt-item");
+  if (!card || !card.scrollIntoView) return;
+  const r = card.getBoundingClientRect();
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  if (r.top < 12 || r.bottom > vh - 12) {
+    card.scrollIntoView({ behavior: "smooth", block: r.height > vh - 24 ? "start" : "center" });
+  }
+}
+
+function focusBlurtInputWithCard(el) {
+  if (!el) return;
+  try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+  ensureBlurtCardVisible(el);
+}
+
 function focusNextBlurtInput(itemIdx, tokIdx) {
   setTimeout(() => {
     const inputs = Array.from(document.querySelectorAll("#blurtList .btok-input"));
@@ -4369,7 +4386,7 @@ function focusNextBlurtInput(itemIdx, tokIdx) {
       const ci = Number(el.dataset.item), ti = Number(el.dataset.tok);
       return ci > itemIdx || (ci === itemIdx && ti > tokIdx);
     }) || inputs[0];
-    if (next) next.focus();
+    if (next) focusBlurtInputWithCard(next);
   }, 20);
 }
 
@@ -4544,7 +4561,7 @@ function renderTokenizedAnswer(itemIdx, it, mode) {
       const ph = (mode === "cho") ? label : (blurtState.showLenHint ? label : "?");
       const wPx = Math.min(205, Math.max(72, Math.round(seg.s.length * 14 + 20)));
       const inCls = mode === "blind" ? "btok-input blind" : "btok-input";
-      return `<span class="btok-type-wrap"><input type="text" class="${inCls}" style="width:${wPx}px" data-item="${itemIdx}" data-tok="${seg.id}" value="${escapeHtml(draft)}" placeholder="${escapeHtml(ph)}" autocomplete="off" spellcheck="false" oninput="onBlurtTokenInput(this,${itemIdx},${seg.id})" onkeydown="onBlurtTokenKeydown(event,this,${itemIdx},${seg.id})"><button class="btok-peek" tabindex="-1" onclick="revealBlurtTypedToken(${itemIdx},${seg.id})" title="정답 보기">?</button></span>`;
+      return `<span class="btok-type-wrap"><input type="text" class="${inCls}" style="width:${wPx}px" data-item="${itemIdx}" data-tok="${seg.id}" value="${escapeHtml(draft)}" placeholder="${escapeHtml(ph)}" autocomplete="off" spellcheck="false" onfocus="ensureBlurtCardVisible(this)" oninput="onBlurtTokenInput(this,${itemIdx},${seg.id})" onkeydown="onBlurtTokenKeydown(event,this,${itemIdx},${seg.id})"><button class="btok-peek" tabindex="-1" onclick="revealBlurtTypedToken(${itemIdx},${seg.id})" title="정답 보기">?</button></span>`;
     }
     const cls = (mode === "blind")
       ? (blurtState.showLenHint ? "btok-mask blind exact" : "btok-mask blind uniform")
