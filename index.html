@@ -695,6 +695,30 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
   border: 1.5px solid var(--ok); background: var(--ok-bg); color: var(--ok);
   letter-spacing: 0;
 }
+.btok-type-wrap {
+  display: inline-flex; align-items: center; gap: 2px; margin: 1px 2px; vertical-align: baseline;
+}
+.btok-input {
+  display: inline-block; padding: 1px 7px; border-radius: 7px;
+  font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1.4;
+  border: 1.5px solid #D97706; background: #FFFBEB; color: var(--text);
+  outline: none; transition: border-color 0.14s, box-shadow 0.14s;
+  min-width: 68px; max-width: 210px;
+}
+.btok-input:focus { border-color: var(--violet); box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22); }
+.btok-input::placeholder { color: #B45309; opacity: 0.72; font-weight: 800; }
+.btok-input.blind { border-color: #EA580C; background: #FFF7ED; }
+.btok-input.wrong { border-color: var(--bad) !important; background: var(--bad-bg) !important; }
+body.dark .btok-input { background: #2D1B06; color: #FEF3C7; border-color: #D97706; }
+body.dark .btok-input::placeholder { color: #FCD34D; opacity: 0.65; }
+body.dark .btok-input.blind { background: #33160A; border-color: #EA580C; }
+.btok-peek {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 22px; padding: 0; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--card); color: var(--muted);
+  font-size: 11px; font-weight: 900; cursor: pointer; line-height: 1;
+}
+.btok-peek:hover { color: var(--violet); border-color: var(--violet); }
 /* Duolingo-style Chip Picking Game */
 .bchip-meta {
   display: flex; justify-content: space-between; align-items: center; gap: 6px;
@@ -1354,6 +1378,7 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
         <button class="blurt-sub-btn on" id="btnBlurtHook" onclick="toggleBlurtHook()">💡 암기훅 ON</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtFade" onclick="cycleBlurtFade()" title="점진적 가리기: 1/3 → 2/3 → 전체 100% (작업기억 과부하 방지)">🌫️ 가림 1/3</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtFadeRotate" onclick="rotateBlurtFadePhase()" title="가리는 빈칸 위치를 A→B→C로 회전해 3번 만에 100% 커버">🔄 위치 A</button>
+        <button class="blurt-sub-btn hidden" id="btnBlurtTypeMode" onclick="toggleBlurtTypeMode()" title="도서관 무음 모드: 초성/블라인드 빈칸을 키보드로 직접 입력해 자동 채점">⌨️ 타이핑 OFF</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtMaskAll" onclick="toggleAllBlurtMasks()">👁️ 칩 전부열기</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtLenHint" onclick="toggleBlurtLenHint()" title="4단계 셀로판지 정확한 1:1 글자수 힌트 켜기/끄기">📏 글자수 OFF</button>
         <button class="blurt-sub-btn" id="btnBlurtScratchToggle" onclick="toggleBlurtScratch()">✏️ 메모장</button>
@@ -3684,6 +3709,8 @@ const blurtState = {
   showLenHint: false, // lv4 cellophane: false=uniform '?' (no length cue), true=exact 1:1 char slots
   fadeLevel: 1,       // Progressive Cloze (lv3~4): 1=1/3 (~35%), 2=2/3 (~67%), 3=100%
   fadePhase: 0,       // Rotation offset 0(A), 1(B), 2(C) so 3 passes at 1/3 cover 100%
+  typeMode: false,    // Library silent typing mode for Lv.3 & Lv.4
+  typedDrafts: {},    // "itemIdx_tokIdx" -> in-progress text
   hookPeek: {},       // itemIdx -> true (1-item peek when global OFF)
   scratchOpen: false,
   retryOnly: false,
@@ -4001,6 +4028,7 @@ function resetBlurtLevelState() {
   blurtState.showHooks = (blurtState.lv === 1);
   blurtState.hookPeek = {};
   blurtState.openToks = {};
+  blurtState.typedDrafts = {};
   blurtState.grades = {};
   blurtState.savedThisRound = false;
   blurtState.xpAwardedThisRound = false;
@@ -4089,7 +4117,90 @@ function cycleBlurtFade() {
 function rotateBlurtFadePhase() {
   blurtState.fadePhase = (blurtState.fadePhase + 1) % 3;
   blurtState.openToks = {};
+  blurtState.typedDrafts = {};
   renderBlurtBody();
+}
+
+function toggleBlurtTypeMode() {
+  blurtState.typeMode = !blurtState.typeMode;
+  blurtState.typedDrafts = {};
+  renderBlurtBody();
+  if (blurtState.typeMode) {
+    setTimeout(() => {
+      const first = document.querySelector("#blurtList .btok-input");
+      if (first) first.focus();
+    }, 30);
+  }
+}
+
+function focusNextBlurtInput(itemIdx, tokIdx) {
+  setTimeout(() => {
+    const inputs = Array.from(document.querySelectorAll("#blurtList .btok-input"));
+    if (!inputs.length) return;
+    // Prefer next input in the same card, otherwise next visible input overall
+    const next = inputs.find(el => {
+      const ci = Number(el.dataset.item), ti = Number(el.dataset.tok);
+      return ci > itemIdx || (ci === itemIdx && ti > tokIdx);
+    }) || inputs[0];
+    if (next) next.focus();
+  }, 20);
+}
+
+function onBlurtTokenInput(el, itemIdx, tokIdx) {
+  const key = `${itemIdx}_${tokIdx}`;
+  const val = el.value;
+  blurtState.typedDrafts[key] = val;
+  el.classList.remove("wrong");
+  const sheet = BLURT_DATA[blurtState.idx];
+  const toks = getBlurtTokens(sheet.items[itemIdx]);
+  const target = toks[tokIdx];
+  if (!target) return;
+  const uNorm = normalizeAns(val);
+  const tNorm = normalizeAns(target);
+  if (uNorm && tNorm && uNorm === tNorm) {
+    blurtState.openToks[key] = true;
+    delete blurtState.typedDrafts[key];
+    playSfx("ok", 2);
+    renderBlurtBody();
+    focusNextBlurtInput(itemIdx, tokIdx);
+  }
+}
+
+function onBlurtTokenKeydown(e, el, itemIdx, tokIdx) {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  const key = `${itemIdx}_${tokIdx}`;
+  const val = (el.value || "").trim();
+  const sheet = BLURT_DATA[blurtState.idx];
+  const toks = getBlurtTokens(sheet.items[itemIdx]);
+  const target = toks[tokIdx] || "";
+  if (!val) {
+    // Empty Enter -> reveal answer and move to next blank
+    blurtState.openToks[key] = true;
+    delete blurtState.typedDrafts[key];
+    renderBlurtBody();
+    focusNextBlurtInput(itemIdx, tokIdx);
+    return;
+  }
+  if (normalizeAns(val) === normalizeAns(target)) {
+    blurtState.openToks[key] = true;
+    delete blurtState.typedDrafts[key];
+    playSfx("ok", 2);
+    renderBlurtBody();
+    focusNextBlurtInput(itemIdx, tokIdx);
+  } else {
+    el.classList.add("wrong");
+    playSfx("bad");
+    el.select();
+  }
+}
+
+function revealBlurtTypedToken(itemIdx, tokIdx) {
+  const key = `${itemIdx}_${tokIdx}`;
+  blurtState.openToks[key] = true;
+  delete blurtState.typedDrafts[key];
+  renderBlurtBody();
+  focusNextBlurtInput(itemIdx, tokIdx);
 }
 
 function areAllBlurtTokensOpen() {
@@ -4182,6 +4293,13 @@ function renderTokenizedAnswer(itemIdx, it, mode) {
       return `<button class="btok-mask open" onclick="toggleBlurtToken(${itemIdx},${seg.id})" title="다시 가리기">${escapeHtml(seg.s)}</button>`;
     }
     const label = (mode === "cho") ? toChoseongHint(seg.s) : toBlindMask(seg.s);
+    if (blurtState.typeMode && (mode === "cho" || mode === "blind")) {
+      const draft = blurtState.typedDrafts[`${itemIdx}_${seg.id}`] || "";
+      const ph = (mode === "cho") ? label : (blurtState.showLenHint ? label : "?");
+      const wPx = Math.min(205, Math.max(72, Math.round(seg.s.length * 14 + 20)));
+      const inCls = mode === "blind" ? "btok-input blind" : "btok-input";
+      return `<span class="btok-type-wrap"><input type="text" class="${inCls}" style="width:${wPx}px" data-item="${itemIdx}" data-tok="${seg.id}" value="${escapeHtml(draft)}" placeholder="${escapeHtml(ph)}" autocomplete="off" spellcheck="false" oninput="onBlurtTokenInput(this,${itemIdx},${seg.id})" onkeydown="onBlurtTokenKeydown(event,this,${itemIdx},${seg.id})"><button class="btok-peek" tabindex="-1" onclick="revealBlurtTypedToken(${itemIdx},${seg.id})" title="정답 보기">?</button></span>`;
+    }
     const cls = (mode === "blind")
       ? (blurtState.showLenHint ? "btok-mask blind exact" : "btok-mask blind uniform")
       : "btok-mask";
@@ -4222,14 +4340,18 @@ function renderBlurtBody() {
   }
   const fadeBtn = document.getElementById("btnBlurtFade");
   const rotBtn = document.getElementById("btnBlurtFadeRotate");
+  const typeBtn = document.getElementById("btnBlurtTypeMode");
   fadeBtn.classList.toggle("hidden", !showMaskBtn);
   rotBtn.classList.toggle("hidden", !showMaskBtn || blurtState.fadeLevel >= 3);
+  typeBtn.classList.toggle("hidden", !showMaskBtn);
   if (showMaskBtn) {
     const fLabels = { 1: "🌫️ 가림 1/3", 2: "🌗 가림 2/3", 3: "🌑 전체 100%" };
     fadeBtn.textContent = fLabels[blurtState.fadeLevel] || "🌑 전체 100%";
     fadeBtn.classList.toggle("on", blurtState.fadeLevel < 3);
     const pNames = ["A", "B", "C"];
     rotBtn.textContent = `🔄 위치 ${pNames[blurtState.fadePhase]}→${pNames[(blurtState.fadePhase + 1) % 3]}`;
+    typeBtn.textContent = blurtState.typeMode ? "⌨️ 타이핑 ON" : "⌨️ 타이핑 OFF";
+    typeBtn.classList.toggle("on", blurtState.typeMode);
   }
   const lenBtn = document.getElementById("btnBlurtLenHint");
   lenBtn.classList.toggle("hidden", lv !== 4);
@@ -4272,13 +4394,17 @@ function renderBlurtBody() {
   } else if (lv === 3) {
     phaseEl.className = "blurt-phase grade";
     const fTag = blurtState.fadeLevel === 1 ? "1/3 가림(문맥 65% 표시!)" : (blurtState.fadeLevel === 2 ? "2/3 가림" : "전체 100% 가림");
-    phaseEl.textContent = `🟡 3단계 초성 셀로판지 [${fTag}] — 가림 1/3에서 [🔄 위치 A→B→C]로 3바퀴 돌면 부담 없이 자연스럽게 암기됩니다!`;
+    phaseEl.textContent = blurtState.typeMode
+      ? `⌨️ 3단계 초성 타이핑 [${fTag}] — 띄어쓰기·가운뎃점 무시! 정답을 치면 엔터 없이 자동 통과 → 다음 칸 점프 (모르면 빈칸 Enter / ?)`
+      : `🟡 3단계 초성 셀로판지 [${fTag}] — [🔄 위치 A→B→C] 3바퀴로 부담 없이 암기! (도서관에선 [⌨️ 타이핑] 켜보세요)`;
   } else {
     phaseEl.className = "blurt-phase grade";
     const fTag = blurtState.fadeLevel === 1 ? "1/3 가림" : (blurtState.fadeLevel === 2 ? "2/3 가림" : "전체 100%");
-    phaseEl.textContent = blurtState.showLenHint
-      ? `🟠 4단계 블라인드 [${fTag} · 글자수 ON] — 1/3 → 2/3 → 전체 100% 순으로 난이도를 높여보세요!`
-      : `🟠 4단계 블라인드 [${fTag}] — 막힐 땐 [🌫️ 가림] 비율을 낮추거나 [📏 글자수]를 켜보세요!`;
+    phaseEl.textContent = blurtState.typeMode
+      ? `⌨️ 4단계 블라인드 타이핑 [${fTag}] — 정답을 치면 자동 통과 → 다음 칸 점프! 막히면 빈칸 Enter 또는 ? 클릭`
+      : (blurtState.showLenHint
+        ? `🟠 4단계 블라인드 [${fTag} · 글자수 ON] — 1/3 → 2/3 → 전체 100% 순으로 난이도를 높여보세요!`
+        : `🟠 4단계 블라인드 [${fTag}] — 막힐 땐 [🌫️ 가림] 비율을 낮추거나 [⌨️ 타이핑]·[📏 글자수]를 켜보세요!`);
   }
 
   // Lv.5 Inline Chapter Quiz Launcher
