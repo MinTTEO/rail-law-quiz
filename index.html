@@ -699,6 +699,14 @@ body.dark .btok-mask { background: #451A03; color: #FDE68A; border-color: #D9770
   border: 1.5px solid var(--bad); background: var(--bad-bg); color: var(--bad);
   letter-spacing: 0;
 }
+.blurt-enter-next {
+  margin-top: 9px; width: 100%; padding: 9px 12px; border-radius: 10px;
+  border: 1.5px solid var(--violet); background: linear-gradient(135deg, #6D28D9, #4F46E5);
+  color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 900;
+  cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 6px;
+}
+.blurt-enter-next.retry { background: linear-gradient(135deg, #DC2626, #EA580C); border-color: #DC2626; }
+.blurt-enter-next.win { background: linear-gradient(135deg, #059669, #10B981); border-color: #059669; }
 .btok-type-wrap {
   display: inline-flex; align-items: center; gap: 2px; margin: 1px 2px; vertical-align: baseline;
 }
@@ -3986,6 +3994,7 @@ const blurtState = {
   cardFade: {},       // itemIdx -> 1 | 2 | 3 | 4(mastered waiting)
   masteryMsg: "",     // Transient banner feedback on retry / level-up / chunk mastery
   masteryTimer: null, // Pending auto-transition timer
+  pendingAdvance: null, // { itemIdx, run } waiting for user Enter / click after finishing a card
   typedDrafts: {},    // "itemIdx_tokIdx" -> in-progress text
   typedMisses: {},    // itemIdx -> miss/peek count in typing mode
   missedToks: {},     // "itemIdx_tokIdx" -> true (render missed blank in red!)
@@ -4306,6 +4315,8 @@ function clearMasteryTimer() {
     clearTimeout(blurtState.masteryTimer);
     blurtState.masteryTimer = null;
   }
+  blurtState.pendingAdvance = null;
+  document.querySelectorAll("#blurtList .blurt-enter-next").forEach(el => el.remove());
 }
 
 function resetBlurtLevelState(preserveProgress) {
@@ -4503,6 +4514,25 @@ function clearCardTypingState(itemIdx) {
   delete blurtState.typedMisses[itemIdx];
 }
 
+function showCardEnterAdvanceBtn(itemIdx, text, variant) {
+  document.querySelectorAll("#blurtList .blurt-enter-next").forEach(el => el.remove());
+  const cardEl = document.querySelector(`#blurtList .blurt-item[data-idx="${itemIdx}"]`);
+  if (!cardEl) return;
+  const btn = document.createElement("button");
+  btn.className = "blurt-enter-next" + (variant ? " " + variant : "");
+  btn.textContent = text;
+  btn.setAttribute("onclick", "commitPendingMasteryAdvance()");
+  cardEl.appendChild(btn);
+}
+
+function commitPendingMasteryAdvance() {
+  const pa = blurtState.pendingAdvance;
+  if (!pa || typeof pa.run !== "function") return;
+  blurtState.pendingAdvance = null;
+  document.querySelectorAll("#blurtList .blurt-enter-next").forEach(el => el.remove());
+  pa.run();
+}
+
 function checkMasteryChunkProgression(finishedItemIdx) {
   if (blurtState.lv !== 3 || !blurtState.typeMode || !blurtState.masteryMode) return false;
   if (finishedItemIdx === undefined) return false;
@@ -4522,36 +4552,43 @@ function checkMasteryChunkProgression(finishedItemIdx) {
   const pb = document.getElementById("blurtPhaseBanner");
 
   clearMasteryTimer();
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 
-  // Case 1: This card had a miss -> reset ONLY this card at same stage, move cursor to next active card!
+  // Case 1: This card had a miss -> keep red chips visible until user presses Enter!
   if (misses > 0) {
     playSfx("bad");
-    blurtState.masteryMsg = `🔁 ${finishedItemIdx + 1}번 [${curFadeName}] ${misses}곳 놓침 → 이 번호만 재도전 대기!`;
+    blurtState.masteryMsg = `🔁 ${finishedItemIdx + 1}번 [${curFadeName}] ${misses}곳 놓침 (빨간 칩 확인!) → Enter로 다음 이동`;
     if (pb) pb.textContent = blurtState.masteryMsg;
-    blurtState.masteryTimer = setTimeout(() => {
-      blurtState.masteryTimer = null;
-      blurtState.cardFade[finishedItemIdx] = curFL;
-      clearCardTypingState(finishedItemIdx);
-      renderBlurtBody();
-      focusNextBlurtInput(finishedItemIdx, 9999);
-    }, 450);
+    blurtState.pendingAdvance = {
+      itemIdx: finishedItemIdx,
+      run: () => {
+        blurtState.cardFade[finishedItemIdx] = curFL;
+        clearCardTypingState(finishedItemIdx);
+        renderBlurtBody();
+        focusNextBlurtInput(finishedItemIdx, 9999);
+      }
+    };
+    showCardEnterAdvanceBtn(finishedItemIdx, `🔁 ${finishedItemIdx + 1}번 재도전 예약 · Enter 눌러 다음으로 ↵`, "retry");
     return true;
   }
 
-  // Case 2: This card clean-swept 1/3 or 2/3 -> promote ONLY this card to next stage (2/3 or 3/3)!
+  // Case 2: This card clean-swept 1/3 or 2/3 -> wait for Enter, then promote ONLY this card & jump to next!
   if (curFL < 3) {
     const nextFL = curFL + 1;
     const nextFadeName = fadeNames[nextFL];
     playSfx("ok", 5);
-    blurtState.masteryMsg = `🎉 ${finishedItemIdx + 1}번 [${curFadeName}] 노미스! → 이 번호 [${nextFadeName}] 승급!`;
+    blurtState.masteryMsg = `🎉 ${finishedItemIdx + 1}번 [${curFadeName}] 노미스! → [${nextFadeName}] 승급 (Enter로 다음 이동)`;
     if (pb) pb.textContent = blurtState.masteryMsg;
-    blurtState.masteryTimer = setTimeout(() => {
-      blurtState.masteryTimer = null;
-      blurtState.cardFade[finishedItemIdx] = nextFL;
-      clearCardTypingState(finishedItemIdx);
-      renderBlurtBody();
-      focusNextBlurtInput(finishedItemIdx, 9999);
-    }, 420);
+    blurtState.pendingAdvance = {
+      itemIdx: finishedItemIdx,
+      run: () => {
+        blurtState.cardFade[finishedItemIdx] = nextFL;
+        clearCardTypingState(finishedItemIdx);
+        renderBlurtBody();
+        focusNextBlurtInput(finishedItemIdx, 9999);
+      }
+    };
+    showCardEnterAdvanceBtn(finishedItemIdx, `🎉 ${finishedItemIdx + 1}번 [${nextFadeName}] 승급! · Enter 눌러 다음으로 ↵`, "win");
     return true;
   }
 
@@ -4564,34 +4601,40 @@ function checkMasteryChunkProgression(finishedItemIdx) {
   const allChunkMastered = visible.every(i => getCardFadeLevel(i) >= 4);
   if (!allChunkMastered) {
     playSfx("ok", 6);
-    blurtState.masteryMsg = `🏆 ${finishedItemIdx + 1}번 3/3 완벽 마스터(대기)! 남은 번호만 마저 통과하세요!`;
+    blurtState.masteryMsg = `🏆 ${finishedItemIdx + 1}번 3/3 완벽 마스터(대기)! → Enter 눌러 남은 번호로 이동`;
     if (pb) pb.textContent = blurtState.masteryMsg;
-    blurtState.masteryTimer = setTimeout(() => {
-      blurtState.masteryTimer = null;
-      renderBlurtBody();
-      focusNextBlurtInput(finishedItemIdx, 9999);
-    }, 420);
+    blurtState.pendingAdvance = {
+      itemIdx: finishedItemIdx,
+      run: () => {
+        renderBlurtBody();
+        focusNextBlurtInput(finishedItemIdx, 9999);
+      }
+    };
+    showCardEnterAdvanceBtn(finishedItemIdx, `🏆 ${finishedItemIdx + 1}번 3/3 완료(대기)! · Enter 눌러 다음으로 ↵`, "win");
     return true;
   }
 
-  // ALL cards in this chunk reached stage 4 -> jump to next chunk Lv.1!
+  // ALL cards in this chunk reached stage 4 -> Enter jumps to next chunk Lv.1!
   playSfx("ok", 8);
   if (chunkSize > 0 && (chunkStart + chunkSize) < totalActive) {
     const nextStart = chunkStart + chunkSize;
     const nextEnd = Math.min(totalActive, nextStart + chunkSize);
     const nextLabel = chunkSize === 1 ? `${nextStart + 1}번` : `${nextStart + 1}~${nextEnd}번`;
-    blurtState.masteryMsg = `🏆 ${rangeLabel} 전원 3/3 완벽 마스터! → 다음 묶음(${nextLabel}) 1단계로 자동 이동!`;
+    blurtState.masteryMsg = `🏆 ${rangeLabel} 전원 3/3 완벽 마스터! → Enter 눌러 다음 묶음(${nextLabel}) 1단계로!`;
     if (pb) pb.textContent = blurtState.masteryMsg;
-    blurtState.masteryTimer = setTimeout(() => {
-      blurtState.masteryTimer = null;
-      const msg = blurtState.masteryMsg;
-      blurtState.focusPos = nextStart;
-      setBlurtLevel(1);
-      blurtState.masteryMsg = msg;
-      renderBlurtBody();
-      const el = document.getElementById("viewBlurt");
-      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 650);
+    blurtState.pendingAdvance = {
+      itemIdx: finishedItemIdx,
+      run: () => {
+        const msg = `🏆 ${rangeLabel} 마스터 완료! → ${nextLabel} 1단계 시작`;
+        blurtState.focusPos = nextStart;
+        setBlurtLevel(1);
+        blurtState.masteryMsg = msg;
+        renderBlurtBody();
+        const el = document.getElementById("viewBlurt");
+        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    showCardEnterAdvanceBtn(finishedItemIdx, `🏆 ${rangeLabel} 마스터! · Enter 눌러 다음 묶음(${nextLabel}) 1단계로 ↵`, "win");
   } else {
     blurtState.masteryMsg = `🏆 ${rangeLabel} 전원 3/3 완벽 마스터!! 아래 [💾 채점 저장] → [⚡ 5단계 실전퀴즈]로 확정하세요!`;
     renderBlurtBody();
@@ -4752,6 +4795,7 @@ function onBlurtTokenInput(el, itemIdx, tokIdx) {
 function onBlurtTokenKeydown(e, el, itemIdx, tokIdx) {
   if (e.key !== "Enter") return;
   e.preventDefault();
+  e.stopPropagation();
   const key = `${itemIdx}_${tokIdx}`;
   const val = (el.value || "").trim();
   const sheet = BLURT_DATA[blurtState.idx];
@@ -5701,6 +5745,16 @@ document.addEventListener("keydown", e => {
     else if (e.key === "ArrowRight" || e.key === "Enter") { e.preventDefault(); moveMock(1); }
     else if (mk === "f") { e.preventDefault(); toggleMockFlag(); }
     return;
+  }
+  if (!document.getElementById("viewBlurt").classList.contains("hidden")) {
+    if (e.key === "Enter" && blurtState.pendingAdvance) {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag !== "TEXTAREA" && tag !== "INPUT") {
+        e.preventDefault();
+        commitPendingMasteryAdvance();
+      }
+      return;
+    }
   }
   if (document.getElementById("viewPlay").classList.contains("hidden")) return;
   const activeTag = document.activeElement && document.activeElement.tagName;
