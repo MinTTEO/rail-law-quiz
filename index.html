@@ -749,6 +749,45 @@ body.dark .btok-input { color: #FEF3C7; }
   font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
 }
 .blurt-guide-preset:hover { filter: brightness(0.96); }
+/* Daily Activity Log Review Card (오늘꺼 복습 · 어제꺼 복습) */
+.daily-card {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 13px 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.daily-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px;
+}
+.daily-head h3 { margin: 0; font-size: 14.5px; font-weight: 900; }
+.daily-date-lbl { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.daily-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.daily-btn {
+  text-align: left; padding: 10px 12px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  cursor: pointer; font-family: inherit; transition: all 0.14s;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.daily-btn:hover { border-color: var(--violet); transform: translateY(-1px); }
+.daily-btn.active { border-color: var(--violet); background: var(--violet-bg); }
+.daily-btn.has-log { border-color: rgba(124, 58, 237, 0.45); }
+.daily-btn b { font-size: 13.5px; font-weight: 900; }
+.daily-btn span { font-size: 11.3px; font-weight: 700; color: var(--muted); line-height: 1.35; }
+.daily-panel {
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+  display: flex; flex-direction: column; gap: 7px;
+}
+.daily-panel-title { font-size: 12.2px; font-weight: 900; color: var(--violet); }
+.daily-sub-btn {
+  width: 100%; text-align: left; padding: 9px 11px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+  font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.daily-sub-btn:hover { border-color: var(--violet); background: var(--violet-bg); }
+.daily-sub-btn.primary {
+  border-color: var(--violet); background: linear-gradient(135deg, #6D28D9, #4F46E5); color: #fff;
+}
+.daily-sub-btn.primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #6D28D9, #4F46E5); }
+.daily-empty { font-size: 12px; font-weight: 700; color: var(--muted); padding: 4px 2px; }
 /* Duolingo-style Chip Picking Game */
 .bchip-meta {
   display: flex; justify-content: space-between; align-items: center; gap: 6px;
@@ -1025,6 +1064,25 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
           <span id="routineStep3Sub">60% 배점 · 미풀이 우선</span>
         </button>
       </div>
+    </div>
+
+    <!-- Daily Activity Log Review Card (오늘꺼 복습 · 어제꺼 복습) -->
+    <div class="daily-card">
+      <div class="daily-head">
+        <h3>📅 기록 복습</h3>
+        <span class="daily-date-lbl" id="dailyDateLbl">오늘 자동 기록</span>
+      </div>
+      <div class="daily-grid">
+        <button class="daily-btn" id="btnDailyToday" onclick="openDailyReviewPanel(0)">
+          <b>☀️ 오늘꺼 복습</b>
+          <span id="dailyTodaySub">아직 기록 없음</span>
+        </button>
+        <button class="daily-btn" id="btnDailyYest" onclick="openDailyReviewPanel(-1)">
+          <b>🌙 어제꺼 복습</b>
+          <span id="dailyYestSub">어제 기록 없음</span>
+        </button>
+      </div>
+      <div class="daily-panel hidden" id="dailyReviewPanel"></div>
     </div>
 
     <!-- Busan Metro BTC 50-Min Real Mock Exam + Killer 90 Banner -->
@@ -1670,6 +1728,7 @@ function defaultProfile() {
     notes: {},          // id -> {text: str, ts: ms}
     blurt: {},          // sheetId -> {missed: [idx...], pct: int, best: int, runs: int, srsBox, due, scratch: str, ts: ms}
     cmp: {},            // cmpId -> {pct: int, best: int, runs: int, srsBox: 1..5, due: ms, ts: ms}
+    dailyLog: {},       // "YYYY-MM-DD" -> { q: [ox/mc/cl ids], blurt: ["bl_1#0"], cmp: ["cmp_0"] }
     sound: true, dark: false,
     updatedAt: 0
   };
@@ -1684,6 +1743,7 @@ function loadProfile() {
     if (!p.notes) p.notes = {};
     if (!p.blurt) p.blurt = {};
     if (!p.cmp) p.cmp = {};
+    if (!p.dailyLog) p.dailyLog = {};
     if (!p.wrongHist) p.wrongHist = {};
     if (!p.repeatCleared) p.repeatCleared = {};
     if (!p.repeatStreak) p.repeatStreak = {};
@@ -1747,6 +1807,33 @@ const state = {
 };
 
 // === SRS Leitner Logic ===
+function getLocalDateKey(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function recordDailyActivity(kind, id, doSave = false) {
+  if (!id) return;
+  if (!profile.dailyLog) profile.dailyLog = {};
+  const today = getLocalDateKey(0);
+  if (!profile.dailyLog[today]) profile.dailyLog[today] = { q: [], blurt: [], cmp: [] };
+  const bucket = profile.dailyLog[today];
+  if (!Array.isArray(bucket[kind])) bucket[kind] = [];
+  if (!bucket[kind].includes(id)) {
+    bucket[kind].push(id);
+    // Keep only recent 14 days so localStorage & Gist stay compact
+    const keys = Object.keys(profile.dailyLog).sort();
+    while (keys.length > 14) {
+      delete profile.dailyLog[keys.shift()];
+    }
+    if (doSave) saveProfile(true);
+  }
+}
+
 function recordSRS(id, isOk) {
   const now = Date.now();
   const prev = profile.srs[id] || { box: 0, due: 0, ts: 0 };
@@ -1760,6 +1847,7 @@ function recordSRS(id, isOk) {
     nextDue = now; // Due immediately for next SRS review!
   }
   profile.srs[id] = { box: nextBox, due: nextDue, ts: now };
+  recordDailyActivity("q", id, false);
 }
 
 function getDueSrsIds() {
@@ -1917,6 +2005,18 @@ function mergeProfiles(local, remote) {
         ts: Math.max(a.ts || 0, b.ts || 0)
       };
     }
+  });
+
+  // Merge dailyLog (union per date, keep recent 14 days)
+  const allDays = Array.from(new Set([...Object.keys(local.dailyLog || {}), ...Object.keys(remote.dailyLog || {})])).sort().slice(-14);
+  allDays.forEach(day => {
+    const a = (local.dailyLog && local.dailyLog[day]) || {};
+    const b = (remote.dailyLog && remote.dailyLog[day]) || {};
+    m.dailyLog[day] = {
+      q: Array.from(new Set([...(a.q || []), ...(b.q || [])])),
+      blurt: Array.from(new Set([...(a.blurt || []), ...(b.blurt || [])])),
+      cmp: Array.from(new Set([...(a.cmp || []), ...(b.cmp || [])]))
+    };
   });
 
   return m;
@@ -2407,6 +2507,122 @@ function updateTodayRoutineUI(dueSrs, dueBlurt, dueCmp) {
     document.getElementById("routineStep3Title").textContent = "🎯 안전법 4지선다 20Q";
     document.getElementById("routineStep3Sub").textContent = "60% 핵심 배점 · 미풀이 우선";
   }
+  renderDailyReviewCard();
+}
+
+let dailyOpenOffset = null;
+
+function getDailySummary(offsetDays) {
+  const key = getLocalDateKey(offsetDays);
+  const log = (profile.dailyLog && profile.dailyLog[key]) || { q: [], blurt: [], cmp: [] };
+  const qIds = (log.q || []).filter(id => OX_MAP[id] || MC_MAP[id] || CLOZE_MAP[id]);
+  const blurtCards = (log.blurt || []).filter(k => typeof k === "string" && k.includes("#"));
+  const cmpIds = (log.cmp || []).filter(id => COMPARE_DATA.some(t => t.id === id));
+  const total = qIds.length + blurtCards.length + cmpIds.length;
+  const parts = [];
+  if (qIds.length) parts.push(`문제 ${qIds.length}`);
+  if (blurtCards.length) parts.push(`백지 ${blurtCards.length}카드`);
+  if (cmpIds.length) parts.push(`비교표 ${cmpIds.length}`);
+  return { key, qIds, blurtCards, cmpIds, total, sub: parts.length ? parts.join(" · ") : (offsetDays === 0 ? "오늘 기록 없음" : "어제 기록 없음") };
+}
+
+function renderDailyReviewCard() {
+  const today = getDailySummary(0);
+  const yest = getDailySummary(-1);
+  const lbl = document.getElementById("dailyDateLbl");
+  if (lbl) lbl.textContent = `오늘 ${today.key.slice(5)} · 어제 ${yest.key.slice(5)}`;
+  const tSub = document.getElementById("dailyTodaySub");
+  const ySub = document.getElementById("dailyYestSub");
+  if (tSub) tSub.textContent = today.sub;
+  if (ySub) ySub.textContent = yest.sub;
+  const tBtn = document.getElementById("btnDailyToday");
+  const yBtn = document.getElementById("btnDailyYest");
+  if (tBtn) { tBtn.classList.toggle("has-log", today.total > 0); tBtn.classList.toggle("active", dailyOpenOffset === 0); }
+  if (yBtn) { yBtn.classList.toggle("has-log", yest.total > 0); yBtn.classList.toggle("active", dailyOpenOffset === -1); }
+  if (dailyOpenOffset !== null) renderDailyReviewPanel(dailyOpenOffset);
+}
+
+function openDailyReviewPanel(offsetDays) {
+  const panel = document.getElementById("dailyReviewPanel");
+  if (dailyOpenOffset === offsetDays && !panel.classList.contains("hidden")) {
+    dailyOpenOffset = null;
+    panel.classList.add("hidden");
+    renderDailyReviewCard();
+    return;
+  }
+  dailyOpenOffset = offsetDays;
+  renderDailyReviewCard();
+}
+
+function renderDailyReviewPanel(offsetDays) {
+  const panel = document.getElementById("dailyReviewPanel");
+  const sum = getDailySummary(offsetDays);
+  const dayLabel = offsetDays === 0 ? `☀️ 오늘(${sum.key.slice(5)}) 공부 기록` : `🌙 어제(${sum.key.slice(5)}) 공부 기록`;
+  panel.classList.remove("hidden");
+  if (sum.total === 0) {
+    panel.innerHTML = `<div class="daily-panel-title">${dayLabel}</div><div class="daily-empty">아직 기록이 없습니다. 문제를 풀거나 백지복원·비교표를 진행하면 날짜별로 자동 저장됩니다!</div>`;
+    return;
+  }
+  const rows = [`<div class="daily-panel-title">${dayLabel} — 총 ${sum.sub}</div>`];
+  if (sum.qIds.length > 0) {
+    rows.push(`<button class="daily-sub-btn primary" onclick="startDailyQuizReview('${sum.key}')"><span>⚡ 문제 전체 다시 풀기 (O/X·4지선다·빈칸)</span><b>${sum.qIds.length}문항 →</b></button>`);
+  }
+  if (sum.blurtCards.length > 0) {
+    const bySheet = {};
+    sum.blurtCards.forEach(k => {
+      const [sid, idxStr] = k.split("#");
+      const idx = parseInt(idxStr, 10);
+      if (!isNaN(idx)) (bySheet[sid] = bySheet[sid] || []).push(idx);
+    });
+    const lvTag = offsetDays === 0 ? "3단계 초성" : "4단계 블라인드";
+    Object.entries(bySheet).forEach(([sid, idxs]) => {
+      const sh = BLURT_DATA.find(s => s.id === sid);
+      if (!sh) return;
+      const uniq = Array.from(new Set(idxs)).sort((a, b) => a - b);
+      rows.push(`<button class="daily-sub-btn" onclick="startDailyBlurtReview('${sum.key}','${sid}',${offsetDays})"><span>📝 ${escapeHtml(sh.title)}</span><b>${uniq.length}카드 (${lvTag}) →</b></button>`);
+    });
+  }
+  if (sum.cmpIds.length > 0) {
+    sum.cmpIds.forEach(cid => {
+      const tbl = COMPARE_DATA.find(t => t.id === cid);
+      if (!tbl) return;
+      rows.push(`<button class="daily-sub-btn" onclick="startDailyCompareReview('${cid}')"><span>⚖️ ${escapeHtml(tbl.title)}</span><b>비교표 →</b></button>`);
+    });
+  }
+  panel.innerHTML = rows.join("");
+}
+
+function startDailyQuizReview(dateKey) {
+  const log = (profile.dailyLog && profile.dailyLog[dateKey]) || { q: [] };
+  const qList = shuffle((log.q || []).slice()).map(buildQueueItemById).filter(Boolean);
+  if (!qList.length) { alert("복습할 문제 기록이 없습니다."); return; }
+  launchSession("daily_rev", qList);
+}
+
+function startDailyBlurtReview(dateKey, sheetId, offsetDays) {
+  const shIdx = BLURT_DATA.findIndex(s => s.id === sheetId);
+  if (shIdx < 0) return;
+  const log = (profile.dailyLog && profile.dailyLog[dateKey]) || { blurt: [] };
+  const cardIdxs = Array.from(new Set(
+    (log.blurt || [])
+      .filter(k => typeof k === "string" && k.startsWith(sheetId + "#"))
+      .map(k => parseInt(k.split("#")[1], 10))
+      .filter(n => !isNaN(n) && n >= 0 && n < BLURT_DATA[shIdx].items.length)
+  )).sort((a, b) => a - b);
+  blurtState.idx = shIdx;
+  startBlurtMode();
+  if (cardIdxs.length > 0) {
+    blurtState.activeIndices = cardIdxs;
+    blurtState.focusPos = 0;
+  }
+  setBlurtLevel(offsetDays === 0 ? 3 : 4);
+}
+
+function startDailyCompareReview(cmpId) {
+  const cIdx = COMPARE_DATA.findIndex(t => t.id === cmpId);
+  if (cIdx < 0) return;
+  state.cmpIdx = cIdx;
+  startCompareMode();
 }
 
 function runRoutineStep1() {
@@ -3517,6 +3733,7 @@ function recordCompareSrs(tbl, pct, firstSave = true) {
     due: nextDue,
     ts: now
   };
+  recordDailyActivity("cmp", tbl.id, false);
   return SRS_DAYS[nextBox];
 }
 
@@ -4316,7 +4533,11 @@ function checkMasteryChunkProgression() {
   }
 
   // fadeLevel === 3 (100% full) clean sweep -> CHUNK MASTERED!
-  visible.forEach(i => { blurtState.grades[i] = true; });
+  visible.forEach(i => {
+    blurtState.grades[i] = true;
+    recordDailyActivity("blurt", `${sheet.id}#${i}`, false);
+  });
+  saveProfile(true);
   blurtState.savedThisRound = false;
   playSfx("ok", 8);
 
@@ -4364,6 +4585,7 @@ function markBlurtTypedMiss(itemIdx) {
   blurtState.typedMisses[itemIdx] = (blurtState.typedMisses[itemIdx] || 0) + 1;
   blurtState.grades[itemIdx] = false;
   blurtState.savedThisRound = false;
+  recordDailyActivity("blurt", `${BLURT_DATA[blurtState.idx].id}#${itemIdx}`, true);
 }
 
 function checkBlurtTypedCardDone(itemIdx) {
@@ -4373,6 +4595,7 @@ function checkBlurtTypedCardDone(itemIdx) {
   if (allDone && !blurtState.typedMisses[itemIdx] && blurtState.grades[itemIdx] === undefined) {
     blurtState.grades[itemIdx] = true;
     blurtState.savedThisRound = false;
+    recordDailyActivity("blurt", `${sheet.id}#${itemIdx}`, true);
     playSfx("ok", 5);
   }
 }
@@ -4990,6 +5213,7 @@ function clearBlurtScratch() {
 
 function gradeBlurtItem(itemIdx, isOk) {
   blurtState.grades[itemIdx] = isOk;
+  recordDailyActivity("blurt", `${BLURT_DATA[blurtState.idx].id}#${itemIdx}`, true);
   blurtState.savedThisRound = false;
   playSfx(isOk ? "ok" : "bad", isOk ? 2 : 1);
   renderBlurtBody();
@@ -5029,6 +5253,7 @@ function saveBlurtResult() {
     newMissed = active.filter(i => blurtState.grades[i] === false).sort((a, b) => a - b);
   }
 
+  active.forEach(i => recordDailyActivity("blurt", `${sheet.id}#${i}`, false));
   const totalItems = sheet.items.length;
   const fullOkCnt = totalItems - newMissed.length;
   const fullPct = totalItems ? Math.round((fullOkCnt / totalItems) * 100) : 0;
@@ -5131,6 +5356,7 @@ function finishSession() {
     repeat: "🔁 상습오답 집중 격파전",
     star: "⭐ 별표 집중 훈련", cheat: "🔥 치트시트 3세트 4지선다 돌파",
     busan_killer: "🔥 부교공 복기 킬러 특화팩",
+    daily_rev: "📅 기록 복습 (오늘·어제 공부 모음)",
     blurt_quiz: state.lastBlurtQuiz && BLURT_DATA[state.lastBlurtQuiz.sheetIdx]
       ? `⚡ 실전퀴즈 · ${BLURT_DATA[state.lastBlurtQuiz.sheetIdx].title}`
       : "⚡ 이 장 실전퀴즈",
