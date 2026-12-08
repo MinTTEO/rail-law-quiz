@@ -3762,6 +3762,7 @@ const blurtState = {
   masteryTimer: null, // Pending auto-transition timer
   typedDrafts: {},    // "itemIdx_tokIdx" -> in-progress text
   typedMisses: {},    // itemIdx -> miss/peek count in typing mode
+  lastFocusedCard: -1,// Track card index so scroll fires ONLY when moving to another card
   hookPeek: {},       // itemIdx -> true (1-item peek when global OFF)
   scratchOpen: false,
   retryOnly: false,
@@ -4095,6 +4096,7 @@ function resetBlurtLevelState(preserveProgress) {
   blurtState.openToks = {};
   blurtState.typedDrafts = {};
   blurtState.typedMisses = {};
+  blurtState.lastFocusedCard = -1;
   blurtState.savedThisRound = false;
   document.getElementById("blurtFeedback").className = "feedback";
   document.getElementById("btnBlurtRetryMissed").classList.add("hidden");
@@ -4118,7 +4120,7 @@ function setBlurtLevel(lv) {
   if ((lv === 3 || lv === 4) && blurtState.typeMode) {
     setTimeout(() => {
       const first = document.querySelector("#blurtList .btok-input");
-      if (first) focusBlurtInputWithCard(first);
+      if (first) focusBlurtInputWithCard(first, true);
     }, 30);
   }
 }
@@ -4279,7 +4281,7 @@ function checkMasteryChunkProgression() {
       });
       renderBlurtBody();
       const first = document.querySelector("#blurtList .btok-input");
-      if (first) focusBlurtInputWithCard(first);
+      if (first) focusBlurtInputWithCard(first, true);
     }, 550);
     return true;
   }
@@ -4304,7 +4306,7 @@ function checkMasteryChunkProgression() {
       });
       renderBlurtBody();
       const first = document.querySelector("#blurtList .btok-input");
-      if (first) focusBlurtInputWithCard(first);
+      if (first) focusBlurtInputWithCard(first, true);
     }, 500);
     return true;
   }
@@ -4371,8 +4373,11 @@ function checkBlurtTypedCardDone(itemIdx) {
   }
 }
 
-function ensureBlurtCardVisible(inputEl) {
+function ensureBlurtCardVisible(inputEl, force) {
   if (!inputEl) return;
+  const curCard = Number(inputEl.dataset.item);
+  if (!force && !isNaN(curCard) && blurtState.lastFocusedCard === curCard) return;
+  if (!isNaN(curCard)) blurtState.lastFocusedCard = curCard;
   const card = inputEl.closest(".blurt-item");
   if (!card || !card.scrollIntoView) return;
   const r = card.getBoundingClientRect();
@@ -4382,10 +4387,12 @@ function ensureBlurtCardVisible(inputEl) {
   }
 }
 
-function focusBlurtInputWithCard(el) {
+function focusBlurtInputWithCard(el, allowScroll) {
   if (!el) return;
+  const curCard = Number(el.dataset.item);
+  if (!allowScroll && !isNaN(curCard)) blurtState.lastFocusedCard = curCard;
   try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
-  ensureBlurtCardVisible(el);
+  if (allowScroll) ensureBlurtCardVisible(el, true);
 }
 
 function focusNextBlurtInput(itemIdx, tokIdx) {
@@ -4397,7 +4404,10 @@ function focusNextBlurtInput(itemIdx, tokIdx) {
       const ci = Number(el.dataset.item), ti = Number(el.dataset.tok);
       return ci > itemIdx || (ci === itemIdx && ti > tokIdx);
     }) || inputs[0];
-    if (next) focusBlurtInputWithCard(next);
+    if (next) {
+      const nextCard = Number(next.dataset.item);
+      focusBlurtInputWithCard(next, nextCard !== itemIdx);
+    }
   }, 20);
 }
 
