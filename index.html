@@ -4930,6 +4930,13 @@ function tapBlurtChip(itemIdx, poolIdx) {
   renderBlurtBody();
 }
 
+function isNoHintBlank(s) {
+  const txt = String(s || "");
+  if (/[0-9]/.test(txt)) return true;
+  if (/(대통령|국토교통부|국토부령|경고|만원|천만|억원|백만)/.test(txt)) return true;
+  return false;
+}
+
 function renderTokenizedAnswer(itemIdx, it, mode) {
   const segs = parseBlurtSegments(it.vt || it.v);
   const totalToks = segs.reduce((acc, s) => acc + (s.t === "tok" ? 1 : 0), 0);
@@ -4950,18 +4957,19 @@ function renderTokenizedAnswer(itemIdx, it, mode) {
       const openCls = blurtState.missedToks[`${itemIdx}_${seg.id}`] ? "btok-mask open-bad" : "btok-mask open";
       return `<button class="${openCls}" onclick="toggleBlurtToken(${itemIdx},${seg.id})" title="다시 가리기">${escapeHtml(seg.s)}</button>`;
     }
-    const label = (mode === "cho") ? toChoseongHint(seg.s) : toBlindMask(seg.s);
+    const hideCue = (mode === "cho" && isNoHintBlank(seg.s)) || (mode === "blind" && !blurtState.showLenHint);
+    const label = hideCue ? "?" : ((mode === "cho") ? toChoseongHint(seg.s) : toBlindMask(seg.s));
     if (blurtState.typeMode && (mode === "cho" || mode === "blind")) {
       const draft = blurtState.typedDrafts[`${itemIdx}_${seg.id}`] || "";
-      const ph = (mode === "cho") ? label : (blurtState.showLenHint ? label : "?");
+      const ph = hideCue ? "?" : label;
       const remHint = getRemainingGhostHint(ph, draft);
-      const wPx = Math.min(220, Math.max(72, Math.round(seg.s.length * 14.5 + 22)));
-      const boxCls = mode === "blind" ? "btok-type-box blind" : "btok-type-box";
+      const wPx = hideCue ? 112 : Math.min(220, Math.max(72, Math.round(seg.s.length * 14.5 + 22)));
+      const boxCls = (mode === "blind" || hideCue) ? "btok-type-box blind" : "btok-type-box";
       return `<span class="btok-type-wrap"><span class="${boxCls}"><span class="btok-ghost" aria-hidden="true"><span class="btok-ghost-pad">${escapeHtml(draft)}</span><span class="btok-ghost-rem">${escapeHtml(remHint)}</span></span><input type="text" class="btok-input" style="width:${wPx}px" data-item="${itemIdx}" data-tok="${seg.id}" data-hint="${escapeHtml(ph)}" value="${escapeHtml(draft)}" autocomplete="off" spellcheck="false" onfocus="ensureBlurtCardVisible(this)" oninput="onBlurtTokenInput(this,${itemIdx},${seg.id})" onkeydown="onBlurtTokenKeydown(event,this,${itemIdx},${seg.id})"></span><button class="btok-peek" tabindex="-1" onclick="revealBlurtTypedToken(${itemIdx},${seg.id})" title="정답 보기">?</button></span>`;
     }
-    const cls = (mode === "blind")
-      ? (blurtState.showLenHint ? "btok-mask blind exact" : "btok-mask blind uniform")
-      : "btok-mask";
+    const cls = hideCue
+      ? "btok-mask blind uniform"
+      : ((mode === "blind") ? "btok-mask blind exact" : "btok-mask");
     return `<button class="${cls}" onclick="toggleBlurtToken(${itemIdx},${seg.id})" title="탭해서 정답 확인">${escapeHtml(label)}</button>`;
   }).join("");
 }
