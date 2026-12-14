@@ -800,6 +800,26 @@ body.dark .btok-input { color: #FEF3C7; }
 }
 .daily-sub-btn.primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #6D28D9, #4F46E5); }
 .daily-empty { font-size: 12px; font-weight: 700; color: var(--muted); padding: 4px 2px; }
+/* Clean 3-Tab Home Navigation */
+.home-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 5px; margin-bottom: 13px; box-shadow: var(--shadow);
+}
+.home-tab-btn {
+  padding: 9px 6px; border-radius: 10px; border: none; background: transparent;
+  color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 900;
+  cursor: pointer; transition: all 0.14s; white-space: nowrap;
+}
+.home-tab-btn:hover { color: var(--text); background: var(--bg); }
+.home-tab-btn.active {
+  background: linear-gradient(135deg, #6D28D9, #4F46E5); color: #fff;
+  box-shadow: 0 3px 10px rgba(109, 40, 217, 0.28);
+}
+.blurt-more-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 9px; margin: -2px 0 9px;
+  border-radius: 10px; border: 1px dashed var(--border); background: var(--bg);
+}
 /* Duolingo-style Chip Picking Game */
 .bchip-meta {
   display: flex; justify-content: space-between; align-items: center; gap: 6px;
@@ -1053,200 +1073,216 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
       </div>
     </div>
 
-    <!-- Today's 3-Step Pass Routine Card (P1-5 Choice Overload Relief) -->
-    <div class="routine-card">
-      <div class="routine-head">
-        <h3>📌 오늘의 합격 3단계 루틴</h3>
-        <span class="routine-dday" id="routineDday">D-54 · 2027.01.30</span>
+    <!-- Clean 3-Tab Home Navigation -->
+    <div class="home-tabs" id="homeTabs">
+      <button class="home-tab-btn active" id="btnHomeTabToday" onclick="setHomeTab('today')">📌 오늘 공부</button>
+      <button class="home-tab-btn" id="btnHomeTabStudy" onclick="setHomeTab('study')">📚 암기·문제</button>
+      <button class="home-tab-btn" id="btnHomeTabExam" onclick="setHomeTab('exam')">🏆 실전·함정</button>
+    </div>
+
+    <!-- TAB 1: TODAY'S FOCUS (3 clean cards only) -->
+    <div id="homeTab_today">
+      <!-- Today's 3-Step Pass Routine Card (P1-5 Choice Overload Relief) -->
+      <div class="routine-card">
+        <div class="routine-head">
+          <h3>📌 오늘의 합격 3단계 루틴</h3>
+          <span class="routine-dday" id="routineDday">D-54 · 2027.01.30</span>
+        </div>
+        <div class="routine-grid">
+          <button class="routine-btn" id="routineStep1" onclick="runRoutineStep1()">
+            <div class="routine-step-lbl">STEP 1 · 망각 차단</div>
+            <b id="routineStep1Title">📅 오늘 복습</b>
+            <span id="routineStep1Sub">신규 60:20:20 추천 15Q</span>
+          </button>
+          <button class="routine-btn" id="routineStep2" onclick="runRoutineStep2()">
+            <div class="routine-step-lbl">STEP 2 · 오늘 진도</div>
+            <b id="routineStep2Title">🧠 1장 백지→실전</b>
+            <span id="routineStep2Sub">미완료 다음 장 자동 연결</span>
+          </button>
+          <button class="routine-btn" id="routineStep3" onclick="runRoutineStep3()">
+            <div class="routine-step-lbl">STEP 3 · 약점 격파</div>
+            <b id="routineStep3Title">🎯 안전법 4지선다 20Q</b>
+            <span id="routineStep3Sub">60% 배점 · 미풀이 우선</span>
+          </button>
+        </div>
       </div>
-      <div class="routine-grid">
-        <button class="routine-btn" id="routineStep1" onclick="runRoutineStep1()">
-          <div class="routine-step-lbl">STEP 1 · 망각 차단</div>
-          <b id="routineStep1Title">📅 오늘 복습</b>
-          <span id="routineStep1Sub">신규 60:20:20 추천 15Q</span>
-        </button>
-        <button class="routine-btn" id="routineStep2" onclick="runRoutineStep2()">
-          <div class="routine-step-lbl">STEP 2 · 오늘 진도</div>
-          <b id="routineStep2Title">🧠 1장 백지→실전</b>
-          <span id="routineStep2Sub">미완료 다음 장 자동 연결</span>
-        </button>
-        <button class="routine-btn" id="routineStep3" onclick="runRoutineStep3()">
-          <div class="routine-step-lbl">STEP 3 · 약점 격파</div>
-          <b id="routineStep3Title">🎯 안전법 4지선다 20Q</b>
-          <span id="routineStep3Sub">60% 배점 · 미풀이 우선</span>
-        </button>
+
+      <!-- Daily Activity Log Review Card (오늘꺼 복습 · 어제꺼 복습) -->
+      <div class="daily-card">
+        <div class="daily-head">
+          <h3>📅 기록 복습</h3>
+          <span class="daily-date-lbl" id="dailyDateLbl">오늘 자동 기록</span>
+        </div>
+        <div class="daily-grid">
+          <button class="daily-btn" id="btnDailyToday" onclick="openDailyReviewPanel(0)">
+            <b>☀️ 오늘꺼 복습</b>
+            <span id="dailyTodaySub">아직 기록 없음</span>
+          </button>
+          <button class="daily-btn" id="btnDailyYest" onclick="openDailyReviewPanel(-1)">
+            <b>🌙 어제꺼 복습</b>
+            <span id="dailyYestSub">어제 기록 없음</span>
+          </button>
+        </div>
+        <div class="daily-panel hidden" id="dailyReviewPanel"></div>
+      </div>
+
+      <!-- SRS Today's Review + Mastery Dashboard -->
+      <div class="srs-card">
+        <div class="srs-top">
+          <div>
+            <h3>📅 오늘의 간격반복 복습 (<span id="srsDueCnt">0</span>문항 대기)</h3>
+            <p id="srsDesc">망각 직전 문제만 자동 출제! 맞히면 1→3→7→14→30일 상자로 진급합니다.</p>
+          </div>
+          <button class="srs-btn" id="btnStartSrs" onclick="startSrsReview()">오늘 복습 시작 →</button>
+        </div>
+        <div class="mastery-grid">
+          <div class="m-box">
+            <div class="m-head"><span>🚄 철도차량</span><span id="mRailPct">0%</span></div>
+            <div class="m-track"><div class="m-fill" id="mRailBar" style="width:0%"></div></div>
+          </div>
+          <div class="m-box">
+            <div class="m-head"><span>🚇 도시철도</span><span id="mUrbanPct">0%</span></div>
+            <div class="m-track"><div class="m-fill" id="mUrbanBar" style="width:0%"></div></div>
+          </div>
+          <div class="m-box">
+            <div class="m-head"><span>🛡️ 철도안전법</span><span id="mSafetyPct">0%</span></div>
+            <div class="m-track"><div class="m-fill" id="mSafetyBar" style="width:0%"></div></div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Daily Activity Log Review Card (오늘꺼 복습 · 어제꺼 복습) -->
-    <div class="daily-card">
-      <div class="daily-head">
-        <h3>📅 기록 복습</h3>
-        <span class="daily-date-lbl" id="dailyDateLbl">오늘 자동 기록</span>
+    <!-- TAB 2: STUDY & QUIZ MODES -->
+    <div id="homeTab_study" class="hidden">
+      <!-- Scope Filters -->
+      <div class="card">
+        <div class="section-label">1. 학습할 법령 범위 선택</div>
+        <div class="law-chips" id="lawChips">
+          <button class="chip active" data-law="all" onclick="setLaw('all')">🌐 전 범위 (3대 법령)</button>
+          <button class="chip rail" data-law="rail" onclick="setLaw('rail')">🚄 철도차량운전규칙</button>
+          <button class="chip urban" data-law="urban" onclick="setLaw('urban')">🚇 도시철도운전규칙</button>
+          <button class="chip safety" data-law="safety" onclick="setLaw('safety')">🛡️ 철도안전법</button>
+        </div>
+        <div class="select-row">
+          <select id="setSelect" onchange="state.selectedSet=this.value;updateDashboard()">
+            <option value="all">📚 선택한 법령 전체 세트 (33세트 · 861문항)</option>
+          </select>
+          <select id="cntSelect" style="flex:0 0 135px;min-width:130px" onchange="state.roundSize=parseInt(this.value,10)">
+            <option value="10">⚡ 10문제 (3분)</option>
+            <option value="20" selected>🎯 20문제 (실전)</option>
+            <option value="30">💪 30문제 (집중)</option>
+            <option value="999">♾️ 선택범위 전체</option>
+          </select>
+        </div>
       </div>
-      <div class="daily-grid">
-        <button class="daily-btn" id="btnDailyToday" onclick="openDailyReviewPanel(0)">
-          <b>☀️ 오늘꺼 복습</b>
-          <span id="dailyTodaySub">아직 기록 없음</span>
-        </button>
-        <button class="daily-btn" id="btnDailyYest" onclick="openDailyReviewPanel(-1)">
-          <b>🌙 어제꺼 복습</b>
-          <span id="dailyYestSub">어제 기록 없음</span>
-        </button>
+
+      <!-- Scientific Active-Recall Modes -->
+      <div class="section-label" style="padding-left:4px">2. 핵심 암기 모드 (백지복원 · 비교표 · 빈칸)</div>
+      <div class="mode-grid">
+        <div class="mode-card sci" onclick="startBlurtMode()">
+          <span class="mode-tag" id="blurtCountTag">18장 · 211카드</span>
+          <span class="mode-ico">🧠</span>
+          <div class="mode-title">5단계 백지 복원 체크리스트</div>
+          <div class="mode-desc">조문 완전체 211카드! 훅 → 함정 칩 → 초성 → 셀로판지 → 실전퀴즈 + 🔊음성</div>
+        </div>
+        <div class="mode-card sci" onclick="startCompareMode()">
+          <span class="mode-tag" id="cmpCountTag">15개 표</span>
+          <span class="mode-ico">⚖️</span>
+          <div class="mode-title">비교표 채우기</div>
+          <div class="mode-desc">철도 vs 도시철도 · 면허 vs 관제 나란히 비교 (타이핑/셀로판지 + SRS)!</div>
+        </div>
+        <div class="mode-card sci" onclick="startGame('cloze')">
+          <span class="mode-tag" id="clozeCountTag">120문항</span>
+          <span class="mode-ico">✍️</span>
+          <div class="mode-title">빈칸 채우기</div>
+          <div class="mode-desc">보기 없이 핵심어·숫자 직접 입력! 초성 힌트 지원</div>
+        </div>
+        <div class="mode-card sci" onclick="startGame('cloze_num')">
+          <span class="mode-tag" id="clozeNumTag">55문항</span>
+          <span class="mode-ico">🔢</span>
+          <div class="mode-title">숫자만 집중 빈칸</div>
+          <div class="mode-desc">기간·금액·속도·비율·거리 숫자만 골라 집중 암기!</div>
+        </div>
       </div>
-      <div class="daily-panel hidden" id="dailyReviewPanel"></div>
+
+      <!-- 4 Core Quiz Modes -->
+      <div class="section-label" style="padding-left:4px">3. 객관식 퀴즈 모드 (O/X · 4지선다)</div>
+      <div class="mode-grid">
+        <div class="mode-card" onclick="startGame('mc')">
+          <span class="mode-tag" id="mcCountTag">861문항</span>
+          <span class="mode-ico">🎯</span>
+          <div class="mode-title">실전 4지선다 챌린지</div>
+          <div class="mode-desc">전 범위 861문항(부교공 복기 킬러 90 포함)! 4개 선지 모두 진짜 함정!</div>
+        </div>
+        <div class="mode-card" onclick="startGame('ox')">
+          <span class="mode-tag" id="oxCountTag">300문항</span>
+          <span class="mode-ico">⚡</span>
+          <div class="mode-title">1초 컷 함정 O/X</div>
+          <div class="mode-desc">30세트 전 범위! 숫자·단어·최신개정 O/X 함정 (50:50)!</div>
+        </div>
+        <div class="mode-card" onclick="startGame('time')">
+          <span class="mode-tag">60초</span>
+          <span class="mode-ico">⏱️</span>
+          <div class="mode-title">60초 타임어택</div>
+          <div class="mode-desc">맞히면 +2초, 틀리면 -3초! O/X 스피드 최고기록 도전!</div>
+        </div>
+        <div class="mode-card" onclick="startGame('surv')">
+          <span class="mode-tag">❤️❤️❤️</span>
+          <span class="mode-ico">💀</span>
+          <div class="mode-title">무한 서바이벌</div>
+          <div class="mode-desc">O/X 300 + 실전 4지선다 861 혼합! 목숨 3개 생존 도전!</div>
+        </div>
+      </div>
     </div>
 
-    <!-- Busan Metro BTC 50-Min Real Mock Exam + Killer 90 Banner -->
-    <div class="mock-banner">
-      <h3>🏆 부산교통공사(BTC) 실전 50분 모의고사 & 복기 킬러팩</h3>
-      <p>실제 출제 비율 <b>50문항 (1~30 안전법 · 31~40 도시철도 · 41~50 철도차량) · 50분</b> · OMR 번호 점프판 · 과목별 성적 리포트! (최고기록: <b id="mockBestLbl">미응시</b>)</p>
-      <div class="mock-actions">
-        <button class="mock-btn" onclick="startBusanMock(30)">🚀 31번 역순 추천 시작 (도규→철규→안전)</button>
-        <button class="mock-btn ghost" onclick="startBusanMock(0)">📝 1번 정순 시작</button>
-        <button class="mock-btn ghost" onclick="startBusanKillerPack()">🔥 부교공 킬러 90문항만 풀기</button>
+    <!-- TAB 3: REAL EXAM & HIGH-CONFUSION TRAPS -->
+    <div id="homeTab_exam" class="hidden">
+      <!-- Busan Metro BTC 50-Min Real Mock Exam + Killer 90 Banner -->
+      <div class="mock-banner">
+        <h3>🏆 부산교통공사(BTC) 실전 50분 모의고사 & 복기 킬러팩</h3>
+        <p>실제 출제 비율 <b>50문항 (1~30 안전법 · 31~40 도시철도 · 41~50 철도차량) · 50분</b> · OMR 번호 점프판 · 과목별 성적 리포트! (최고기록: <b id="mockBestLbl">미응시</b>)</p>
+        <div class="mock-actions">
+          <button class="mock-btn" onclick="startBusanMock(30)">🚀 31번 역순 추천 시작 (도규→철규→안전)</button>
+          <button class="mock-btn ghost" onclick="startBusanMock(0)">📝 1번 정순 시작</button>
+          <button class="mock-btn ghost" onclick="startBusanKillerPack()">🔥 부교공 킬러 90문항만 풀기</button>
+        </div>
       </div>
-    </div>
 
-    <!-- SRS Today's Review + Mastery Dashboard -->
-    <div class="srs-card">
-      <div class="srs-top">
+      <!-- 5-Pair Interleaving High-Confusion Drill (Brunmair & Richter 2019) -->
+      <div class="il-card">
+        <div class="section-label" style="margin-bottom:2px">🔀 5대 헷갈림 교차 함정 드릴 (유사 범주 집중 변별)</div>
+        <div style="font-size:11.8px;color:var(--muted);font-weight:700">표면이 비슷해 시험장에서 가장 많이 섞이는 쌍만 1:1 교대 출제!</div>
+        <div class="il-grid">
+          <button class="il-btn" onclick="startInterleaveDrill('rules_vs')">
+            <div class="il-head"><b>🚇 도규 vs 🚄 철규</b><span class="il-tag" id="ilCnt_rules_vs">0문항</span></div>
+            <small>상설/상치 · 한계 · 접근/오너라 · 지도통신/지도식</small>
+          </button>
+          <button class="il-btn" onclick="startInterleaveDrill('lic_vs_ctrl')">
+            <div class="il-head"><b>🚆 운전면허 vs 📡 관제자격</b><span class="il-tag" id="ilCnt_lic_vs_ctrl">0문항</span></div>
+            <small>시간·교수·과락 · 2월 vs 15일 · 20h vs 40h</small>
+          </button>
+          <button class="il-btn" onclick="startInterleaveDrill('penalty')">
+            <div class="il-head"><b>⚖️ 과태료 · 벌칙 · 정지 · 과징금</b><span class="il-tag" id="ilCnt_penalty">0문항</span></div>
+            <small>징역·벌금·과태료·과징금·업무정지·별표6 차수</small>
+          </button>
+          <button class="il-btn" onclick="startInterleaveDrill('accident')">
+            <div class="il-head"><b>🚨 사고 · 준사고 · 장애 · 보고</b><span class="il-tag" id="ilCnt_accident">0문항</span></div>
+            <small>정의 기준 · 즉시/초기/의무/자율보고 · 조사위</small>
+          </button>
+          <button class="il-btn wide" onclick="startInterleaveDrill('med_alc')">
+            <div class="il-head"><b>🧪 신체 · 적성 · 음주(0.02/0.03%) · 위해물품 kPa</b><span class="il-tag" id="ilCnt_med_alc">0문항</span></div>
+            <small>신체·적성검사 · 음주/약물 직무 기준 · 위험물·보안검색·kPa</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cheat-Sheet 1-Click Starter Banner -->
+      <div class="cheat-banner" onclick="startCheatDrill()">
         <div>
-          <h3>📅 오늘의 간격반복 복습 (<span id="srsDueCnt">0</span>문항 대기)</h3>
-          <p id="srsDesc">망각 직전 문제만 자동 출제! 맞히면 1→3→7→14→30일 상자로 진급합니다.</p>
+          <h3>🔥 「치트시트 3세트 (68문항)」 5분 컷 돌파!</h3>
+          <p>3대 법령 핵심 숫자·비교·최신개정·벌칙 68문항만 실전 4지선다로 압축!</p>
         </div>
-        <button class="srs-btn" id="btnStartSrs" onclick="startSrsReview()">오늘 복습 시작 →</button>
-      </div>
-      <div class="mastery-grid">
-        <div class="m-box">
-          <div class="m-head"><span>🚄 철도차량</span><span id="mRailPct">0%</span></div>
-          <div class="m-track"><div class="m-fill" id="mRailBar" style="width:0%"></div></div>
-        </div>
-        <div class="m-box">
-          <div class="m-head"><span>🚇 도시철도</span><span id="mUrbanPct">0%</span></div>
-          <div class="m-track"><div class="m-fill" id="mUrbanBar" style="width:0%"></div></div>
-        </div>
-        <div class="m-box">
-          <div class="m-head"><span>🛡️ 철도안전법</span><span id="mSafetyPct">0%</span></div>
-          <div class="m-track"><div class="m-fill" id="mSafetyBar" style="width:0%"></div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Cheat-Sheet 1-Click Starter Banner -->
-    <div class="cheat-banner" onclick="startCheatDrill()">
-      <div>
-        <h3>🔥 「치트시트 3세트 (68문항)」 5분 컷 돌파!</h3>
-        <p>3대 법령 핵심 숫자·비교·최신개정·벌칙 68문항만 실전 4지선다로 압축!</p>
-      </div>
-      <button class="cheat-btn">바로 시작 →</button>
-    </div>
-
-    <!-- Scope Filters -->
-    <div class="card">
-      <div class="section-label">1. 학습할 법령 범위 선택</div>
-      <div class="law-chips" id="lawChips">
-        <button class="chip active" data-law="all" onclick="setLaw('all')">🌐 전 범위 (3대 법령)</button>
-        <button class="chip rail" data-law="rail" onclick="setLaw('rail')">🚄 철도차량운전규칙</button>
-        <button class="chip urban" data-law="urban" onclick="setLaw('urban')">🚇 도시철도운전규칙</button>
-        <button class="chip safety" data-law="safety" onclick="setLaw('safety')">🛡️ 철도안전법</button>
-      </div>
-      <div class="select-row">
-        <select id="setSelect" onchange="state.selectedSet=this.value;updateDashboard()">
-          <option value="all">📚 선택한 법령 전체 세트 (33세트 · 861문항)</option>
-        </select>
-        <select id="cntSelect" style="flex:0 0 135px;min-width:130px" onchange="state.roundSize=parseInt(this.value,10)">
-          <option value="10">⚡ 10문제 (3분)</option>
-          <option value="20" selected>🎯 20문제 (실전)</option>
-          <option value="30">💪 30문제 (집중)</option>
-          <option value="999">♾️ 선택범위 전체</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- 4 Core Quiz Modes -->
-    <div class="section-label" style="padding-left:4px">2. 실전 퀴즈 모드 (O/X · 4지선다)</div>
-    <div class="mode-grid">
-      <div class="mode-card" onclick="startGame('ox')">
-        <span class="mode-tag" id="oxCountTag">300문항</span>
-        <span class="mode-ico">⚡</span>
-        <div class="mode-title">1초 컷 함정 O/X</div>
-        <div class="mode-desc">30세트 전 범위! 숫자·단어·최신개정 O/X 함정 (50:50)!</div>
-      </div>
-      <div class="mode-card" onclick="startGame('mc')">
-        <span class="mode-tag" id="mcCountTag">861문항</span>
-        <span class="mode-ico">🎯</span>
-        <div class="mode-title">실전 4지선다 챌린지</div>
-        <div class="mode-desc">전 범위 861문항(부교공 복기 킬러 90 포함)! 4개 선지 모두 진짜 함정!</div>
-      </div>
-      <div class="mode-card" onclick="startGame('time')">
-        <span class="mode-tag">60초</span>
-        <span class="mode-ico">⏱️</span>
-        <div class="mode-title">60초 타임어택</div>
-        <div class="mode-desc">맞히면 +2초, 틀리면 -3초! O/X 스피드 최고기록 도전!</div>
-      </div>
-      <div class="mode-card" onclick="startGame('surv')">
-        <span class="mode-tag">❤️❤️❤️</span>
-        <span class="mode-ico">💀</span>
-        <div class="mode-title">무한 서바이벌</div>
-        <div class="mode-desc">O/X 300 + 실전 4지선다 861 혼합! 목숨 3개 생존 도전!</div>
-      </div>
-    </div>
-
-    <!-- Scientific Active-Recall Modes -->
-    <div class="section-label" style="padding-left:4px">3. 과학적 암기 강화 모드 (직접 떠올리기 · 교차비교 · 백지복원)</div>
-    <div class="mode-grid">
-      <div class="mode-card sci" onclick="startGame('cloze')">
-        <span class="mode-tag" id="clozeCountTag">120문항</span>
-        <span class="mode-ico">✍️</span>
-        <div class="mode-title">빈칸 채우기</div>
-        <div class="mode-desc">보기 없이 핵심어·숫자 직접 입력! 초성 힌트 지원</div>
-      </div>
-      <div class="mode-card sci" onclick="startGame('cloze_num')">
-        <span class="mode-tag" id="clozeNumTag">55문항</span>
-        <span class="mode-ico">🔢</span>
-        <div class="mode-title">숫자만 집중 빈칸</div>
-        <div class="mode-desc">기간·금액·속도·비율·거리 숫자만 골라 집중 암기!</div>
-      </div>
-      <div class="mode-card sci" onclick="startCompareMode()">
-        <span class="mode-tag" id="cmpCountTag">15개 표</span>
-        <span class="mode-ico">⚖️</span>
-        <div class="mode-title">비교표 채우기</div>
-        <div class="mode-desc">철도 vs 도시철도 · 면허 vs 관제 나란히 비교 (타이핑/셀로판지 + SRS)!</div>
-      </div>
-      <div class="mode-card sci" onclick="startBlurtMode()">
-        <span class="mode-tag" id="blurtCountTag">18장 · 211카드</span>
-        <span class="mode-ico">🧠</span>
-        <div class="mode-title">5단계 백지 복원 체크리스트</div>
-        <div class="mode-desc">조문 완전체 211카드! 훅 → 함정 칩 → 초성 → 셀로판지 → 실전퀴즈 + 🔊음성</div>
-      </div>
-    </div>
-
-    <!-- 5-Pair Interleaving High-Confusion Drill (Brunmair & Richter 2019) -->
-    <div class="il-card">
-      <div class="section-label" style="margin-bottom:2px">4. 🔀 5대 헷갈림 교차 함정 드릴 (유사 범주 집중 변별)</div>
-      <div style="font-size:11.8px;color:var(--muted);font-weight:700">표면이 비슷해 시험장에서 가장 많이 섞이는 쌍만 1:1 교대 출제! (위 문항 수 설정 반영)</div>
-      <div class="il-grid">
-        <button class="il-btn" onclick="startInterleaveDrill('rules_vs')">
-          <div class="il-head"><b>🚇 도규 vs 🚄 철규</b><span class="il-tag" id="ilCnt_rules_vs">0문항</span></div>
-          <small>상설/상치 · 한계 · 접근/오너라 · 지도통신/지도식</small>
-        </button>
-        <button class="il-btn" onclick="startInterleaveDrill('lic_vs_ctrl')">
-          <div class="il-head"><b>🚆 운전면허 vs 📡 관제자격</b><span class="il-tag" id="ilCnt_lic_vs_ctrl">0문항</span></div>
-          <small>시간·교수·과락 · 2월 vs 15일 · 20h vs 40h</small>
-        </button>
-        <button class="il-btn" onclick="startInterleaveDrill('penalty')">
-          <div class="il-head"><b>⚖️ 과태료 · 벌칙 · 정지 · 과징금</b><span class="il-tag" id="ilCnt_penalty">0문항</span></div>
-          <small>징역·벌금·과태료·과징금·업무정지·별표6 차수</small>
-        </button>
-        <button class="il-btn" onclick="startInterleaveDrill('accident')">
-          <div class="il-head"><b>🚨 사고 · 준사고 · 장애 · 보고</b><span class="il-tag" id="ilCnt_accident">0문항</span></div>
-          <small>정의 기준 · 즉시/초기/의무/자율보고 · 조사위</small>
-        </button>
-        <button class="il-btn wide" onclick="startInterleaveDrill('med_alc')">
-          <div class="il-head"><b>🧪 신체 · 적성 · 음주(0.02/0.03%) · 위해물품 kPa</b><span class="il-tag" id="ilCnt_med_alc">0문항</span></div>
-          <small>신체·적성검사 · 음주/약물 직무 기준 · 위험물·보안검색·kPa</small>
-        </button>
+        <button class="cheat-btn">바로 시작 →</button>
       </div>
     </div>
   </div>
@@ -1487,14 +1523,17 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
         <button class="blurt-lv-btn lv5" id="btnBlurtLv5" onclick="setBlurtLevel(5)">⚡ 5.실전퀴즈<br><span style="font-size:9.5px;font-weight:700;opacity:0.9">이 장 바로풀기</span></button>
       </div>
 
-      <!-- Quick Toolbar -->
+      <!-- Quick Toolbar (Core 4 + Collapsible Options Drawer) -->
       <div class="blurt-sub-bar">
         <button class="blurt-sub-btn" id="btnBlurtFocus" onclick="toggleBlurtFocus()" title="전체 → 3개씩 묶기 → 1개씩 집중 전환">📋 전체 보기</button>
-        <button class="blurt-sub-btn on" id="btnBlurtHook" onclick="toggleBlurtHook()">💡 암기훅 ON</button>
-        <button class="blurt-sub-btn hidden" id="btnBlurtFade" onclick="cycleBlurtFade()" title="점진적 가리기: 1/3 → 2/3 → 전체 100% (작업기억 과부하 방지)">🌫️ 가림 1/3</button>
-        <button class="blurt-sub-btn hidden" id="btnBlurtFadeRotate" onclick="rotateBlurtFadePhase()" title="가리는 빈칸 위치를 A→B→C로 회전해 3번 만에 100% 커버">🔄 위치 A</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtTypeMode" onclick="toggleBlurtTypeMode()" title="도서관 무음 모드: 초성/블라인드 빈칸을 키보드로 직접 입력해 자동 채점">⌨️ 타이핑 ON</button>
-        <button class="blurt-sub-btn hidden" id="btnBlurtMastery" onclick="toggleBlurtMastery()" title="3단계 무한반복: 3장 전부 노미스 통과 시 1/3→2/3→3/3→다음 묶음 자동 승급 (틀리면 3장 전부 재도전)">🔥 무한반복 ON</button>
+        <button class="blurt-sub-btn hidden" id="btnBlurtFade" onclick="cycleBlurtFade()" title="점진적 가리기: 1/3 → 2/3 → 전체 3/3">🌫️ 가림 1/3</button>
+        <button class="blurt-sub-btn hidden" id="btnBlurtMastery" onclick="toggleBlurtMastery()" title="3단계 무한반복: 번호별 1/3→2/3→3/3 자동 승급">🔥 무한반복 ON</button>
+        <button class="blurt-sub-btn" id="btnBlurtMoreOpts" onclick="toggleBlurtMoreOpts()" title="암기훅 · 위치회전 · 전부열기 · 글자수 · 메모장">⚙️ 옵션 ▾</button>
+      </div>
+      <div class="blurt-more-bar hidden" id="blurtMoreBar">
+        <button class="blurt-sub-btn on" id="btnBlurtHook" onclick="toggleBlurtHook()">💡 암기훅 ON</button>
+        <button class="blurt-sub-btn hidden" id="btnBlurtFadeRotate" onclick="rotateBlurtFadePhase()" title="가리는 빈칸 위치를 A→B→C로 회전해 3번 만에 100% 커버">🔄 위치 A</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtMaskAll" onclick="toggleAllBlurtMasks()">👁️ 칩 전부열기</button>
         <button class="blurt-sub-btn hidden" id="btnBlurtLenHint" onclick="toggleBlurtLenHint()" title="4단계 셀로판지 정확한 1:1 글자수 힌트 켜기/끄기">📏 글자수 OFF</button>
         <button class="blurt-sub-btn" id="btnBlurtScratchToggle" onclick="toggleBlurtScratch()">✏️ 메모장</button>
@@ -2556,6 +2595,28 @@ function renderDailyReviewCard() {
   if (tBtn) { tBtn.classList.toggle("has-log", today.total > 0); tBtn.classList.toggle("active", dailyOpenOffset === 0); }
   if (yBtn) { yBtn.classList.toggle("has-log", yest.total > 0); yBtn.classList.toggle("active", dailyOpenOffset === -1); }
   if (dailyOpenOffset !== null) renderDailyReviewPanel(dailyOpenOffset);
+}
+
+function setHomeTab(tab) {
+  const tabs = ["today", "study", "exam"];
+  if (!tabs.includes(tab)) tab = "today";
+  tabs.forEach(t => {
+    const panel = document.getElementById("homeTab_" + t);
+    if (panel) panel.classList.toggle("hidden", t !== tab);
+    const cap = t.charAt(0).toUpperCase() + t.slice(1);
+    const btn = document.getElementById("btnHomeTab" + cap);
+    if (btn) btn.classList.toggle("active", t === tab);
+  });
+}
+
+function toggleBlurtMoreOpts() {
+  const bar = document.getElementById("blurtMoreBar");
+  const btn = document.getElementById("btnBlurtMoreOpts");
+  if (!bar || !btn) return;
+  const opening = bar.classList.contains("hidden");
+  bar.classList.toggle("hidden", !opening);
+  btn.classList.toggle("on", opening);
+  btn.textContent = opening ? "⚙️ 옵션 ▴" : "⚙️ 옵션 ▾";
 }
 
 function openDailyReviewPanel(offsetDays) {
