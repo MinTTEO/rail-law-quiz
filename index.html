@@ -630,6 +630,7 @@ body.dark .blurt-phase.grade { background: #451A03; color: #FCD34D; }
   border-radius: 7px; padding: 3px 6px; font-size: 11px; font-weight: 800; cursor: pointer;
 }
 .blurt-mini-ico:hover { border-color: var(--accent); }
+.blurt-mini-ico.edited { border-color: var(--violet); background: var(--violet-bg); color: var(--violet); }
 .blurt-num {
   width: 23px; height: 23px; border-radius: 7px; background: var(--violet-bg); color: var(--violet);
   font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
@@ -1101,6 +1102,95 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
 .sync-msg.ok { background: var(--ok-bg); color: var(--ok); }
 .sync-msg.bad { background: var(--bad-bg); color: var(--bad); }
 .sync-msg.info { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+
+/* Blurt Card Inline Editor Modal */
+.modal-card.wide { max-width: 580px; }
+.bedit-meta {
+  font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.bedit-badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 99px;
+  background: var(--violet-bg); color: var(--violet); font-size: 11.5px; font-weight: 900;
+}
+.bedit-label {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 12.2px; font-weight: 900; color: var(--text); margin: 10px 0 6px;
+}
+.bedit-label span.sub { font-size: 11px; font-weight: 700; color: var(--muted); }
+.bedit-toolbar {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 7px;
+}
+.bedit-tool-btn {
+  border: 1.5px solid #D97706; background: #FEF3C7; color: #92400E;
+  border-radius: 9px; padding: 6px 10px; font-family: inherit; font-size: 12px; font-weight: 900;
+  cursor: pointer; transition: transform 0.08s, filter 0.12s;
+}
+.bedit-tool-btn:hover { filter: brightness(0.96); }
+.bedit-tool-btn:active { transform: scale(0.98); }
+.bedit-tool-btn.ghost {
+  border-color: var(--border); background: var(--surface2); color: var(--text); font-weight: 800;
+}
+body.dark .bedit-tool-btn { background: #451A03; color: #FDE68A; border-color: #D97706; }
+body.dark .bedit-tool-btn.ghost { background: var(--surface2); color: var(--text); border-color: var(--border); }
+.bedit-textarea {
+  width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: var(--surface2); color: var(--text); font-family: inherit;
+  font-size: 13.5px; font-weight: 700; line-height: 1.65; resize: vertical; outline: none;
+  min-height: 124px;
+}
+.bedit-textarea:focus { border-color: var(--violet); }
+.bedit-chips {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px;
+}
+.bedit-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1.5px solid #D97706; background: #FEF3C7; color: #92400E;
+  border-radius: 8px; padding: 2px 4px 2px 8px; font-size: 12px; font-weight: 900;
+}
+body.dark .bedit-chip { background: #451A03; color: #FDE68A; border-color: #D97706; }
+.bedit-chip-txt {
+  border: none; background: transparent; color: inherit; font: inherit;
+  cursor: pointer; padding: 1px 2px;
+}
+.bedit-chip-txt:hover { text-decoration: underline; }
+.bedit-chip-del {
+  border: none; background: rgba(146, 64, 14, 0.14); color: inherit;
+  width: 19px; height: 19px; border-radius: 6px; font-size: 11px; font-weight: 900;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.bedit-chip-del:hover { background: var(--bad); color: #fff; }
+.bedit-preview {
+  padding: 11px 13px; border-radius: 11px; background: var(--surface2);
+  border: 1.5px dashed var(--border); font-size: 13.3px; font-weight: 700;
+  line-height: 1.85; color: var(--text); word-break: keep-all; white-space: pre-line;
+  max-height: 190px; overflow-y: auto;
+}
+.bedit-pbox {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 0 7px; margin: 1px 2px; border-radius: 7px;
+  border: 1.5px dashed #D97706; background: #FEF3C7; color: #92400E;
+  font-family: inherit; font-size: 12.6px; font-weight: 900; line-height: 1.45;
+  cursor: pointer; vertical-align: baseline;
+}
+.bedit-pbox:hover { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+body.dark .bedit-pbox { background: #451A03; color: #FDE68A; border-color: #D97706; }
+body.dark .bedit-pbox:hover { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.bedit-more {
+  margin-top: 10px; border: 1px solid var(--border); border-radius: 11px;
+  padding: 8px 11px; background: var(--surface2);
+}
+.bedit-more summary {
+  font-size: 12px; font-weight: 900; color: var(--muted); cursor: pointer; user-select: none;
+}
+.bedit-more[open] summary { margin-bottom: 8px; color: var(--text); }
+.bedit-actions {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 13px;
+  position: sticky; bottom: -20px; background: var(--surface);
+  padding: 10px 0 4px; border-top: 1px solid var(--border);
+}
+.bedit-actions .primary-btn { flex: 1 1 160px; margin-bottom: 0; }
+.bedit-actions .secondary-btn { flex: 0 1 auto; }
 
 .kbd-hint {
   text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 10px; font-weight: 600;
@@ -1842,6 +1932,64 @@ body.dark .lucky-btn { color: #FDE68A; border-color: #D97706; background: #451A0
       <textarea class="sync-input" id="backupCodeInput" rows="3" placeholder="다른 기기에서 복사한 백업 코드를 여기에 붙여넣고 아래 버튼을 누르세요"></textarea>
       <button class="secondary-btn" onclick="restoreBackupCode()">📥 백업 코드로 기록 합치기(복원)</button>
       <div id="backupStatusMsg" class="sync-msg info hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BLURT CARD EDIT MODAL -->
+<div class="modal-backdrop hidden" id="blurtEditModal" onclick="onBlurtEditBackdropClick(event)">
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <h2 id="blurtEditTitle">✏️ 지문 · 네모박스 수정</h2>
+      <button class="icon-btn" onclick="closeBlurtEditModal()">✕ 닫기</button>
+    </div>
+    <div class="bedit-meta">
+      <span id="blurtEditSheetLabel"></span>
+      <span class="bedit-badge" id="blurtEditTokBadge">가리는 네모박스 0개</span>
+    </div>
+
+    <div class="bedit-label">
+      <span>카드 제목</span>
+      <span class="sub">선택 수정</span>
+    </div>
+    <input type="text" class="sync-input" id="blurtEditK" style="margin-bottom:4px" placeholder="카드 제목">
+
+    <div class="bedit-label">
+      <span>지문 및 가리는 네모박스 (<code>{{가릴 글자}}</code>)</span>
+      <span class="sub">드래그 후 버튼 · Ctrl+B</span>
+    </div>
+    <div class="bedit-toolbar">
+      <button type="button" class="bedit-tool-btn" onclick="blurtEditWrapSelection()">🟨 선택한 글자 네모박스 가리기</button>
+      <button type="button" class="bedit-tool-btn ghost" onclick="blurtEditUnwrapSelection()">🔓 선택한 네모박스 해제</button>
+    </div>
+    <textarea class="bedit-textarea" id="blurtEditVt" rows="6" oninput="updateBlurtEditPreview()" onkeydown="onBlurtEditTextareaKeydown(event)" placeholder="지문을 자유롭게 수정하고, 가리고 싶은 단어는 드래그 후 위 버튼을 누르거나 {{단어}}로 감싸세요."></textarea>
+
+    <div class="bedit-label">
+      <span>현재 가리는 네모박스 목록</span>
+      <span class="sub">단어 클릭=위치 이동 · ✕=가리기 해제</span>
+    </div>
+    <div class="bedit-chips" id="blurtEditChips"></div>
+
+    <div class="bedit-label">
+      <span>실시간 미리보기</span>
+      <span class="sub">노란 네모박스 클릭 시 바로 해제</span>
+    </div>
+    <div class="bedit-preview" id="blurtEditPreview"></div>
+
+    <details class="bedit-more" id="blurtEditMore">
+      <summary>💡 암기 팁 · 🚨 기출 함정 함께 수정 (선택)</summary>
+      <div class="bedit-label" style="margin-top:4px"><span>💡 암기 팁</span></div>
+      <input type="text" class="sync-input" id="blurtEditHook" style="margin-bottom:6px" placeholder="암기 팁 (선택)">
+      <div class="bedit-label" style="margin-top:4px"><span>🚨 기출 함정</span></div>
+      <textarea class="bedit-textarea" id="blurtEditTrap" rows="2" style="min-height:60px" placeholder="기출 함정 해설 (선택)"></textarea>
+    </details>
+
+    <div id="blurtEditMsg" class="sync-msg info hidden"></div>
+
+    <div class="bedit-actions">
+      <button type="button" class="primary-btn" id="btnBlurtEditSave" onclick="saveBlurtEditModal()">💾 수정 저장</button>
+      <button type="button" class="secondary-btn hidden" id="btnBlurtEditReset" style="color:var(--bad)" onclick="resetBlurtEditItem()">↩️ 기본 원문 복원</button>
+      <button type="button" class="secondary-btn" onclick="closeBlurtEditModal()">취소</button>
     </div>
   </div>
 </div>
@@ -3149,8 +3297,54 @@ const MC_MAP = {}; MC_DATA.forEach(x => MC_MAP[x.id] = x);
 const CLOZE_MAP = {}; CLOZE_DATA.forEach(x => CLOZE_MAP[x.id] = x);
 const SET_MAP = {}; SETS_DATA.forEach(s => SET_MAP[s.id] = s);
 
+// Snapshot original built-in blurt cards so custom user edits can always be applied or reset cleanly
+const BLURT_ORIGINALS = {};
+function snapshotBlurtOriginals() {
+  [BLURT_DATA, KING_BLURT_DATA].forEach(deck => {
+    deck.forEach(sheet => {
+      (sheet.items || []).forEach((it, idx) => {
+        BLURT_ORIGINALS[`${sheet.id}#${idx}`] = {
+          k: it.k || "",
+          v: it.v || "",
+          vt: it.vt || it.v || "",
+          hook: it.hook || "",
+          trap: it.trap || ""
+        };
+      });
+    });
+  });
+}
+function applyBlurtEditsToDecks() {
+  const edits = (profile && profile.blurtEdits) || {};
+  [BLURT_DATA, KING_BLURT_DATA].forEach(deck => {
+    deck.forEach(sheet => {
+      (sheet.items || []).forEach((it, idx) => {
+        const key = `${sheet.id}#${idx}`;
+        const orig = BLURT_ORIGINALS[key];
+        if (!orig) return;
+        const ed = edits[key];
+        if (ed && !ed.deleted && typeof ed.vt === "string") {
+          it.k = (typeof ed.k === "string" && ed.k.trim()) ? ed.k : orig.k;
+          it.vt = ed.vt;
+          it.v = ed.vt.replace(/\{\{|\}\}/g, "");
+          it.hook = typeof ed.hook === "string" ? ed.hook : orig.hook;
+          it.trap = typeof ed.trap === "string" ? ed.trap : orig.trap;
+        } else {
+          it.k = orig.k;
+          it.v = orig.v;
+          it.vt = orig.vt;
+          it.hook = orig.hook;
+          it.trap = orig.trap;
+        }
+      });
+    });
+  });
+}
+snapshotBlurtOriginals();
+
 // Persistent user profile (backward compatible with v3 + SRS & Notes)
 let profile = loadProfile();
+applyBlurtEditsToDecks();
 function defaultProfile() {
   return {
     xp: 0, solved: 0, correct: 0, bestCombo: 0, timeBest: 0, survBest: 0, mockBest: 0,
@@ -3165,6 +3359,7 @@ function defaultProfile() {
     srs: {},            // id -> {box: 1..5, due: ms, ts: ms}
     notes: {},          // id -> {text: str, ts: ms}
     blurt: {},          // sheetId -> {missed: [idx...], pct: int, best: int, runs: int, srsBox, due, scratch: str, ts: ms}
+    blurtEdits: {},     // "sheetId#idx" -> {k, vt, hook, trap, ts} or {deleted: true, ts}
     cmp: {},            // cmpId -> {pct: int, best: int, runs: int, srsBox: 1..5, due: ms, ts: ms}
     dailyLog: {},       // "YYYY-MM-DD" -> { q: [ox/mc/cl ids], blurt: ["bl_1#0"], cmp: ["cmp_0"] }
     sound: true, dark: false,
@@ -3180,6 +3375,7 @@ function loadProfile() {
     if (!p.srs) p.srs = {};
     if (!p.notes) p.notes = {};
     if (!p.blurt) p.blurt = {};
+    if (!p.blurtEdits) p.blurtEdits = {};
     if (!p.cmp) p.cmp = {};
     if (!p.dailyLog) p.dailyLog = {};
     if (!p.wrongHist) p.wrongHist = {};
@@ -3425,6 +3621,16 @@ function mergeProfiles(local, remote) {
     }
   });
 
+  // Merge custom user card edits for blurting / King decks (newer timestamp wins, including reset tombstones)
+  const allBlurtEdits = new Set([...Object.keys(local.blurtEdits || {}), ...Object.keys(remote.blurtEdits || {})]);
+  allBlurtEdits.forEach(id => {
+    const a = local.blurtEdits && local.blurtEdits[id];
+    const b = remote.blurtEdits && remote.blurtEdits[id];
+    if (a && !b) m.blurtEdits[id] = a;
+    else if (b && !a) m.blurtEdits[id] = b;
+    else if (a && b) m.blurtEdits[id] = (a.ts || 0) >= (b.ts || 0) ? a : b;
+  });
+
   // Merge comparison tables SRS records
   const allCmp = new Set([...Object.keys(local.cmp || {}), ...Object.keys(remote.cmp || {})]);
   allCmp.forEach(id => {
@@ -3594,6 +3800,7 @@ async function syncNow(showMessage = false) {
       body: JSON.stringify({ files: { [GIST_FILE]: { content: JSON.stringify(profile) } } })
     });
     saveProfile(false);
+    applyBlurtEditsToDecks();
     syncCfg.lastSync = Date.now();
     saveSyncCfg();
     updateSyncButtonUI("synced");
@@ -3601,7 +3808,7 @@ async function syncNow(showMessage = false) {
     if (!document.getElementById("viewWrong").classList.contains("hidden")) renderReviewList("wrong");
     if (!document.getElementById("viewRepeat").classList.contains("hidden")) renderReviewList("repeat");
     if (!document.getElementById("viewStar").classList.contains("hidden")) renderReviewList("star");
-    if (!document.getElementById("viewBlurt").classList.contains("hidden")) refreshBlurtHeaderMeta();
+    if (!document.getElementById("viewBlurt").classList.contains("hidden")) { refreshBlurtHeaderMeta(); renderBlurtBody(); }
     renderSyncModalState();
     if (showMessage) {
       setSyncMsg(`✅ 동기화 완료! (누적 ${profile.solved}문제 · ${profile.xp} XP · 오답 ${Object.keys(profile.wrongs).length}개)`, "ok");
@@ -3667,8 +3874,10 @@ function restoreBackupCode() {
     const bin = atob(raw.slice(7));
     const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
     profile = mergeProfiles(profile, JSON.parse(new TextDecoder().decode(bytes)));
+    applyBlurtEditsToDecks();
     saveProfile(true);
     updateDashboard();
+    if (!document.getElementById("viewBlurt").classList.contains("hidden")) { refreshBlurtHeaderMeta(); renderBlurtBody(); }
     document.getElementById("backupCodeInput").value = "";
     el.textContent = `✅ 복원 및 병합 완료! (누적 ${profile.solved}문제 · ${profile.xp} XP)`;
     el.className = "sync-msg ok";
@@ -5604,37 +5813,40 @@ const blurtState = {
   ttsActiveItem: -1
 };
 
+function buildSingleChipGame(it) {
+  const CHUNK = 5; // Cowan (2001) working-memory sweet spot: 5 targets + 2 traps = max 7 chips
+  const okToks = getBlurtTokens(it);
+  const traps = Array.isArray(it.traps) ? it.traps : [];
+  const rounds = [];
+  if (okToks.length <= 6) {
+    const pool = shuffle(
+      okToks.map(text => ({ text, ok: true })).concat(traps.map(text => ({ text, ok: false })))
+    );
+    rounds.push({ pool, totalOk: okToks.length, pickedOk: {}, pickedBad: {} });
+  } else {
+    for (let start = 0; start < okToks.length; start += CHUNK) {
+      const slice = okToks.slice(start, start + CHUNK);
+      const rTraps = shuffle(traps.slice()).slice(0, Math.min(2, traps.length));
+      const pool = shuffle(
+        slice.map(text => ({ text, ok: true })).concat(rTraps.map(text => ({ text, ok: false })))
+      );
+      rounds.push({ pool, totalOk: slice.length, pickedOk: {}, pickedBad: {} });
+    }
+  }
+  return {
+    rounds,
+    curRound: 0,
+    totalOk: okToks.length,
+    totalPickedOk: 0,
+    totalPickedBad: 0,
+    done: okToks.length === 0
+  };
+}
+
 function initChipGamesForSheet(sheet, indices) {
   blurtState.chipGames = {};
-  const CHUNK = 5; // Cowan (2001) working-memory sweet spot: 5 targets + 2 traps = max 7 chips
   indices.forEach(i => {
-    const it = sheet.items[i];
-    const okToks = getBlurtTokens(it);
-    const traps = Array.isArray(it.traps) ? it.traps : [];
-    const rounds = [];
-    if (okToks.length <= 6) {
-      const pool = shuffle(
-        okToks.map(text => ({ text, ok: true })).concat(traps.map(text => ({ text, ok: false })))
-      );
-      rounds.push({ pool, totalOk: okToks.length, pickedOk: {}, pickedBad: {} });
-    } else {
-      for (let start = 0; start < okToks.length; start += CHUNK) {
-        const slice = okToks.slice(start, start + CHUNK);
-        const rTraps = shuffle(traps.slice()).slice(0, Math.min(2, traps.length));
-        const pool = shuffle(
-          slice.map(text => ({ text, ok: true })).concat(rTraps.map(text => ({ text, ok: false })))
-        );
-        rounds.push({ pool, totalOk: slice.length, pickedOk: {}, pickedBad: {} });
-      }
-    }
-    blurtState.chipGames[i] = {
-      rounds,
-      curRound: 0,
-      totalOk: okToks.length,
-      totalPickedOk: 0,
-      totalPickedBad: 0,
-      done: false
-    };
+    blurtState.chipGames[i] = buildSingleChipGame(sheet.items[i]);
   });
 }
 
@@ -5770,6 +5982,332 @@ function speakSingleBlurtItem(itemIdx) {
   const it = getActiveBlurtDeck()[blurtState.idx].items[itemIdx];
   const txt = `${itemIdx + 1}번. ${it.k}. ${it.v}. ${it.hook || ""}`;
   speakUtterance(txt);
+}
+
+// === Inline Blurt Card Passage & Blank-Box Editor ===
+const blurtEditCtx = { sheetId: null, itemIdx: -1 };
+
+function isBlurtItemEdited(sheetId, itemIdx) {
+  const rec = profile && profile.blurtEdits && profile.blurtEdits[`${sheetId}#${itemIdx}`];
+  return !!(rec && !rec.deleted && typeof rec.vt === "string");
+}
+
+function setBlurtEditMsg(msg, kind = "info") {
+  const el = document.getElementById("blurtEditMsg");
+  if (!el) return;
+  if (!msg) {
+    el.classList.add("hidden");
+    el.textContent = "";
+    return;
+  }
+  el.textContent = msg;
+  el.className = `sync-msg ${kind}`;
+  el.classList.remove("hidden");
+}
+
+function openBlurtEditModal(itemIdx) {
+  const sheet = getActiveBlurtDeck()[blurtState.idx];
+  if (!sheet || !sheet.items[itemIdx]) return;
+  stopBlurtTts();
+  const it = sheet.items[itemIdx];
+  blurtEditCtx.sheetId = sheet.id;
+  blurtEditCtx.itemIdx = itemIdx;
+
+  document.getElementById("blurtEditTitle").textContent = `✏️ ${itemIdx + 1}번 지문 · 네모박스 수정`;
+  document.getElementById("blurtEditSheetLabel").textContent = sheet.title;
+  document.getElementById("blurtEditK").value = it.k || "";
+  document.getElementById("blurtEditVt").value = it.vt || it.v || "";
+  document.getElementById("blurtEditHook").value = it.hook || "";
+  document.getElementById("blurtEditTrap").value = it.trap || "";
+  document.getElementById("blurtEditMore").open = false;
+
+  const isEd = isBlurtItemEdited(sheet.id, itemIdx);
+  document.getElementById("btnBlurtEditReset").classList.toggle("hidden", !isEd);
+  setBlurtEditMsg("");
+  updateBlurtEditPreview();
+
+  document.getElementById("blurtEditModal").classList.remove("hidden");
+  setTimeout(() => {
+    const ta = document.getElementById("blurtEditVt");
+    if (ta) {
+      ta.focus();
+      ta.setSelectionRange(0, 0);
+      ta.scrollTop = 0;
+    }
+  }, 40);
+}
+
+function closeBlurtEditModal() {
+  document.getElementById("blurtEditModal").classList.add("hidden");
+  blurtEditCtx.sheetId = null;
+  blurtEditCtx.itemIdx = -1;
+}
+
+function onBlurtEditBackdropClick(e) {
+  if (e.target === document.getElementById("blurtEditModal")) closeBlurtEditModal();
+}
+
+function hasUnbalancedBlurtBraces(vt) {
+  const opens = (vt.match(/\{\{/g) || []).length;
+  const closes = (vt.match(/\}\}/g) || []).length;
+  if (opens !== closes) return true;
+  let depth = 0;
+  for (let i = 0; i < vt.length - 1; i++) {
+    if (vt[i] === "{" && vt[i + 1] === "{") { depth++; i++; if (depth > 1) return true; }
+    else if (vt[i] === "}" && vt[i + 1] === "}") { depth--; i++; if (depth < 0) return true; }
+  }
+  return depth !== 0;
+}
+
+function updateBlurtEditPreview() {
+  const ta = document.getElementById("blurtEditVt");
+  const vt = ta ? ta.value : "";
+  const segs = parseBlurtSegments(vt);
+  const toks = segs.filter(s => s.t === "tok");
+  document.getElementById("blurtEditTokBadge").textContent = `가리는 네모박스 ${toks.length}개`;
+
+  const chipsEl = document.getElementById("blurtEditChips");
+  if (toks.length === 0) {
+    chipsEl.innerHTML = `<span style="font-size:11.8px;color:var(--muted);font-weight:700">가리는 네모박스가 없습니다. 위 지문에서 가릴 글자를 드래그한 뒤 [🟨 선택한 글자 네모박스 가리기]를 누르거나 <code>{{단어}}</code>로 감싸세요.</span>`;
+  } else {
+    chipsEl.innerHTML = toks.map(s => `<span class="bedit-chip"><button type="button" class="bedit-chip-txt" onclick="blurtEditSelectToken(${s.id})" title="지문에서 이 빈칸 위치로 이동">${escapeHtml(s.s)}</button><button type="button" class="bedit-chip-del" onclick="blurtEditRemoveToken(${s.id})" title="이 네모박스 가리기 해제">✕</button></span>`).join("");
+  }
+
+  const prevEl = document.getElementById("blurtEditPreview");
+  prevEl.innerHTML = segs.map(seg => {
+    if (seg.t === "txt") return escapeHtml(seg.s);
+    return `<button type="button" class="bedit-pbox" onclick="blurtEditRemoveToken(${seg.id})" title="클릭하면 네모박스 가리기 해제">${escapeHtml(seg.s)} <span style="font-size:10px;opacity:0.75">✕</span></button>`;
+  }).join("");
+
+  if (hasUnbalancedBlurtBraces(vt)) {
+    setBlurtEditMsg("⚠️ {{ 와 }} 괄호 짝이 맞지 않거나 중첩되어 있습니다. 괄호를 확인해 주세요!", "bad");
+  } else {
+    setBlurtEditMsg("");
+  }
+}
+
+function blurtEditWrapSelection() {
+  const ta = document.getElementById("blurtEditVt");
+  if (!ta) return;
+  const val = ta.value;
+  let start = ta.selectionStart;
+  let end = ta.selectionEnd;
+  if (start === end) {
+    setBlurtEditMsg("💡 지문에서 네모박스로 가릴 글자를 먼저 드래그(선택)한 뒤 눌러주세요!", "info");
+    ta.focus();
+    return;
+  }
+  const sel = val.slice(start, end);
+  // Toggle off if exact selection is already wrapped in {{...}}
+  if (sel.startsWith("{{") && sel.endsWith("}}") && sel.length >= 4 && !sel.slice(2, -2).includes("{{") && !sel.slice(2, -2).includes("}}")) {
+    const inner = sel.slice(2, -2);
+    ta.value = val.slice(0, start) + inner + val.slice(end);
+    ta.focus();
+    ta.setSelectionRange(start, start + inner.length);
+    updateBlurtEditPreview();
+    return;
+  }
+  if (start >= 2 && val.slice(start - 2, start) === "{{" && val.slice(end, end + 2) === "}}") {
+    ta.value = val.slice(0, start - 2) + sel + val.slice(end + 2);
+    ta.focus();
+    ta.setSelectionRange(start - 2, start - 2 + sel.length);
+    updateBlurtEditPreview();
+    return;
+  }
+  // Keep leading/trailing whitespace outside the blank box
+  const lead = (sel.match(/^[\s\n]+/) || [""])[0];
+  const trail = (sel.match(/[\s\n]+$/) || [""])[0];
+  const core = sel.slice(lead.length, sel.length - trail.length).replace(/\{\{|\}\}/g, "");
+  if (!core) {
+    setBlurtEditMsg("💡 공백이 아닌 글자를 선택해 주세요.", "info");
+    ta.focus();
+    return;
+  }
+  const before = val.slice(0, start + lead.length);
+  const after = val.slice(end - trail.length);
+  // Guard if selection starts or ends strictly inside an existing {{...}}
+  const lastOpen = before.lastIndexOf("{{");
+  const lastClose = before.lastIndexOf("}}");
+  const nextOpen = after.indexOf("{{");
+  const nextClose = after.indexOf("}}");
+  const startsInside = lastOpen > lastClose;
+  const endsInside = nextClose !== -1 && (nextOpen === -1 || nextClose < nextOpen);
+  if (startsInside || endsInside) {
+    setBlurtEditMsg("💡 선택한 범위가 기존 네모박스({{...}})와 겹쳐 있습니다. 먼저 [🔓 선택한 네모박스 해제]로 풀어주세요!", "info");
+    ta.focus();
+    return;
+  }
+  const wrapped = `{{${core}}}`;
+  ta.value = before + wrapped + after;
+  const newStart = before.length + 2;
+  const newEnd = newStart + core.length;
+  ta.focus();
+  ta.setSelectionRange(newStart, newEnd);
+  updateBlurtEditPreview();
+}
+
+function blurtEditUnwrapSelection() {
+  const ta = document.getElementById("blurtEditVt");
+  if (!ta) return;
+  const val = ta.value;
+  let start = ta.selectionStart;
+  let end = ta.selectionEnd;
+
+  // If cursor (or selection) sits inside a single {{...}} block, expand to cover the whole block
+  const beforeStart = val.slice(0, start);
+  const openBefore = beforeStart.lastIndexOf("{{");
+  const closeBefore = beforeStart.lastIndexOf("}}");
+  if (openBefore > closeBefore) {
+    const closeAfter = val.indexOf("}}", end);
+    if (closeAfter !== -1) {
+      start = openBefore;
+      end = closeAfter + 2;
+    }
+  } else if (start === end) {
+    setBlurtEditMsg("💡 해제할 네모박스({{...}}) 안에 커서를 두거나 영역을 드래그한 뒤 눌러주세요. (아래 노란 칩의 ✕를 눌러도 바로 해제됩니다!)", "info");
+    ta.focus();
+    return;
+  } else {
+    // Include adjacent {{ or }} if user selected exact inner text
+    if (start >= 2 && val.slice(start - 2, start) === "{{" && val.slice(end, end + 2) === "}}") {
+      start -= 2;
+      end += 2;
+    }
+  }
+
+  const target = val.slice(start, end);
+  if (!target.includes("{{") && !target.includes("}}")) {
+    setBlurtEditMsg("💡 선택한 영역에 가리는 네모박스({{...}})가 없습니다.", "info");
+    ta.focus();
+    return;
+  }
+  const cleaned = target.replace(/\{\{|\}\}/g, "");
+  ta.value = val.slice(0, start) + cleaned + val.slice(end);
+  ta.focus();
+  ta.setSelectionRange(start, start + cleaned.length);
+  updateBlurtEditPreview();
+}
+
+function blurtEditRemoveToken(tokIdx) {
+  const ta = document.getElementById("blurtEditVt");
+  if (!ta) return;
+  const segs = parseBlurtSegments(ta.value);
+  const rebuilt = segs.map(seg => {
+    if (seg.t === "txt") return seg.s;
+    return seg.id === tokIdx ? seg.s : `{{${seg.s}}}`;
+  }).join("");
+  ta.value = rebuilt;
+  updateBlurtEditPreview();
+  ta.focus();
+}
+
+function blurtEditSelectToken(tokIdx) {
+  const ta = document.getElementById("blurtEditVt");
+  if (!ta) return;
+  const val = ta.value;
+  const re = /\{\{([^}]+)\}\}/g;
+  let m, idx = 0;
+  while ((m = re.exec(val)) !== null) {
+    if (idx === tokIdx) {
+      ta.focus();
+      ta.setSelectionRange(m.index + 2, m.index + 2 + m[1].length);
+      return;
+    }
+    idx++;
+  }
+}
+
+function onBlurtEditTextareaKeydown(e) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
+    e.preventDefault();
+    blurtEditWrapSelection();
+  } else if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+    e.preventDefault();
+    saveBlurtEditModal();
+  }
+}
+
+function resetEditedCardRuntimeState(itemIdx) {
+  const prefix = `${itemIdx}_`;
+  [blurtState.openToks, blurtState.typedDrafts, blurtState.missedToks].forEach(map => {
+    Object.keys(map || {}).forEach(k => { if (k.startsWith(prefix)) delete map[k]; });
+  });
+  delete blurtState.typedMisses[itemIdx];
+  if (blurtState.pendingAdvance && blurtState.pendingAdvance.itemIdx === itemIdx) {
+    blurtState.pendingAdvance = null;
+  }
+  if ((blurtState.cardFade[itemIdx] || 0) >= 4) {
+    blurtState.cardFade[itemIdx] = 3;
+  }
+  const sheet = getActiveBlurtDeck()[blurtState.idx];
+  if (sheet && sheet.items[itemIdx]) {
+    blurtState.chipGames[itemIdx] = buildSingleChipGame(sheet.items[itemIdx]);
+  }
+}
+
+function saveBlurtEditModal() {
+  const sheetId = blurtEditCtx.sheetId;
+  const itemIdx = blurtEditCtx.itemIdx;
+  if (!sheetId || itemIdx < 0) return;
+  const k = document.getElementById("blurtEditK").value.trim();
+  const rawVt = document.getElementById("blurtEditVt").value.replace(/\{\{\s*\}\}/g, "").trim();
+  const hook = document.getElementById("blurtEditHook").value.trim();
+  const trap = document.getElementById("blurtEditTrap").value.trim();
+
+  if (!rawVt) {
+    setBlurtEditMsg("❌ 지문 내용이 비어 있습니다. 지문을 입력해 주세요.", "bad");
+    return;
+  }
+  if (hasUnbalancedBlurtBraces(rawVt)) {
+    setBlurtEditMsg("❌ {{ 와 }} 괄호 짝이 맞지 않거나 중첩되어 있습니다. 먼저 수정해 주세요.", "bad");
+    return;
+  }
+
+  const key = `${sheetId}#${itemIdx}`;
+  const orig = BLURT_ORIGINALS[key];
+  if (!profile.blurtEdits) profile.blurtEdits = {};
+  const finalK = k || (orig ? orig.k : "");
+
+  // If user edited it back to exact original text, store reset tombstone
+  if (orig && finalK === orig.k && rawVt === orig.vt && hook === orig.hook && trap === orig.trap) {
+    if (profile.blurtEdits[key]) {
+      profile.blurtEdits[key] = { deleted: true, ts: Date.now() };
+    }
+  } else {
+    profile.blurtEdits[key] = {
+      k: finalK,
+      vt: rawVt,
+      hook,
+      trap,
+      ts: Date.now()
+    };
+  }
+
+  applyBlurtEditsToDecks();
+  resetEditedCardRuntimeState(itemIdx);
+  saveProfile(true);
+  if (hasMeaningfulBlurtWip()) markBlurtWipDirty(true);
+  closeBlurtEditModal();
+  renderBlurtBody();
+  playSfx("ok", 3);
+}
+
+function resetBlurtEditItem() {
+  const sheetId = blurtEditCtx.sheetId;
+  const itemIdx = blurtEditCtx.itemIdx;
+  if (!sheetId || itemIdx < 0) return;
+  if (!confirm(`${itemIdx + 1}번 카드의 지문과 네모박스를 기본 원문으로 복원할까요?`)) return;
+
+  const key = `${sheetId}#${itemIdx}`;
+  if (!profile.blurtEdits) profile.blurtEdits = {};
+  profile.blurtEdits[key] = { deleted: true, ts: Date.now() };
+  applyBlurtEditsToDecks();
+  resetEditedCardRuntimeState(itemIdx);
+  saveProfile(true);
+  if (hasMeaningfulBlurtWip()) markBlurtWipDirty(true);
+  closeBlurtEditModal();
+  renderBlurtBody();
+  playSfx("ok", 2);
 }
 
 // === Mid-Session Save & Resume (중간 저장 · 이어하기) ===
@@ -7165,12 +7703,14 @@ function renderBlurtBody() {
       else if (cfl === 3) cardStagePill = `<span class="blurt-lock" style="background:#FFEDD5;color:#C2410C">🌑 3/3</span>`;
       else cardStagePill = `<span class="blurt-lock" style="background:var(--ok-bg);color:var(--ok)">🏆 완료(대기)</span>`;
     }
+    const isEdited = isBlurtItemEdited(sheet.id, i);
     const headTools = `
       <div class="blurt-item-tools">
         ${cardStagePill}
         ${repCnt ? `<span class="blurt-lock rep-miss">🔁상습${repCnt}회</span>` : (wasMiss ? `<span class="blurt-lock prev-miss">🔴주의</span>` : "")}
         ${lv >= 2 && !blurtState.showHooks && it.hook ? `<button class="blurt-mini-ico" onclick="peekBlurtHook(${i})" title="두문자 힌트 1개만 보기">💡</button>` : ""}
         <button class="blurt-mini-ico" onclick="speakSingleBlurtItem(${i})" title="이 항목 음성 듣기">🔊</button>
+        <button class="blurt-mini-ico${isEdited ? " edited" : ""}" onclick="openBlurtEditModal(${i})" title="${isEdited ? "수정됨 · 지문 및 가리는 네모박스 다시 수정" : "지문 및 가리는 네모박스 수정"}">✏️</button>
       </div>`;
 
     let bodyHtml = "";
@@ -7743,6 +8283,10 @@ function clearStarAll() {
 
 // === Keyboard Shortcuts for PC ===
 document.addEventListener("keydown", e => {
+  if (!document.getElementById("blurtEditModal").classList.contains("hidden")) {
+    if (e.key === "Escape") closeBlurtEditModal();
+    return;
+  }
   if (!document.getElementById("syncModal").classList.contains("hidden")) {
     if (e.key === "Escape") closeSyncModal();
     return;
