@@ -884,6 +884,148 @@ body.dark .king-tag.star { background: rgba(245,158,11,0.18); color: #FCD34D; bo
   font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 99px;
   background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #92400E; border: 1px solid #F59E0B;
 }
+/* 8·9장 전용 분류 게임 (King Sort Drill) */
+.ks-section {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-top: 4px solid #0284C7; border-radius: 15px;
+  padding: 13px 14px 12px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.ks-section-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.ks-section-head h4 { margin: 0 0 2px; font-size: 14.5px; font-weight: 900; color: var(--text); }
+.ks-section-head p { margin: 0; font-size: 11.8px; color: var(--muted); font-weight: 700; line-height: 1.45; word-break: keep-all; }
+.ks-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px;
+}
+.ks-card {
+  background: var(--surface2); border: 1.5px solid var(--border); border-radius: 12px;
+  padding: 11px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  transition: border-color 0.14s, transform 0.12s;
+}
+.ks-card:hover { border-color: #0284C7; }
+.ks-card.wide { grid-column: 1 / -1; border-color: rgba(217, 119, 6, 0.55); background: linear-gradient(135deg, rgba(254, 243, 199, 0.45), var(--surface2)); }
+body.dark .ks-card.wide { background: linear-gradient(135deg, rgba(180, 83, 9, 0.2), var(--surface2)); }
+.ks-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ks-ch-tag {
+  font-size: 10.8px; font-weight: 900; padding: 2px 8px; border-radius: 99px;
+  background: #E0F2FE; color: #0369A1; border: 1px solid #7DD3FC;
+}
+body.dark .ks-ch-tag { background: rgba(2,132,199,0.22); color: #7DD3FC; border-color: rgba(125,211,252,0.35); }
+.ks-ch-tag.boss { background: #FEF3C7; color: #B45309; border-color: #FCD34D; }
+body.dark .ks-ch-tag.boss { background: rgba(245,158,11,0.22); color: #FCD34D; border-color: rgba(252,211,77,0.4); }
+.ks-status-pill {
+  font-size: 10.6px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+  background: var(--card); color: var(--muted); border: 1px solid var(--border);
+}
+.ks-status-pill.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.ks-status-pill.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.ks-card-title { font-size: 13.6px; font-weight: 900; color: var(--text); line-height: 1.35; word-break: keep-all; }
+.ks-card-desc { font-size: 11.4px; color: var(--muted); font-weight: 700; line-height: 1.4; word-break: keep-all; }
+.ks-card-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.ks-go-btn {
+  flex: 1; min-width: 104px; border: none; border-radius: 9px; padding: 7.5px 9px;
+  font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
+  background: linear-gradient(135deg, #0284C7, #2563EB); color: #fff;
+  transition: transform 0.1s, filter 0.12s;
+}
+.ks-go-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.ks-card.wide .ks-go-btn { background: linear-gradient(135deg, #D97706, #EA580C); }
+.ks-retry-btn {
+  flex: 0 1 auto; border: 1.5px solid var(--bad); background: var(--bad-bg); color: var(--bad);
+  border-radius: 9px; padding: 7px 9px; font-family: inherit; font-size: 11.8px; font-weight: 900;
+  cursor: pointer; transition: transform 0.1s, filter 0.12s; white-space: nowrap;
+}
+.ks-retry-btn:hover { filter: brightness(0.96); transform: translateY(-1px); }
+
+/* King Sort Play View */
+.ks-meta-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.ks-mode-title { font-size: 14.5px; font-weight: 900; color: var(--text); word-break: keep-all; }
+.ks-prompt-card {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 18px 17px 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.ks-prompt-badge-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.ks-prompt-text {
+  margin: 0; font-size: 17px; font-weight: 900; line-height: 1.55;
+  color: var(--text); word-break: keep-all;
+}
+.ks-choices {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.ks-choices.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.ks-choices.cols-2-lg .ks-choice-btn { padding: 16px 14px; font-size: 14.8px; }
+.ks-choice-btn {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  text-align: left; border: 1.8px solid var(--border); background: var(--card);
+  color: var(--text); border-radius: 13px; padding: 12px 12px;
+  font-family: inherit; font-size: 13.4px; font-weight: 900; line-height: 1.35;
+  cursor: pointer; transition: all 0.12s; word-break: keep-all;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.ks-choice-btn:hover:not(:disabled) {
+  border-color: var(--accent); background: var(--surface2); transform: translateY(-1px);
+}
+.ks-choice-btn:disabled { cursor: default; }
+.ks-choice-num {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 7px;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
+  font-size: 11.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+}
+.ks-choice-btn.ok {
+  background: var(--ok-bg); border-color: var(--ok); color: var(--ok);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+}
+.ks-choice-btn.ok .ks-choice-num { background: var(--ok); color: #fff; border-color: var(--ok); }
+.ks-choice-btn.bad {
+  background: var(--bad-bg); border-color: var(--bad); color: var(--bad);
+  animation: ksShake 0.26s ease-in-out;
+}
+.ks-choice-btn.bad .ks-choice-num { background: var(--bad); color: #fff; border-color: var(--bad); }
+.ks-choice-btn.dim { opacity: 0.45; }
+@keyframes ksShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.ks-fb {
+  border-radius: 13px; padding: 13px 14px; margin-bottom: 12px;
+  border: 1.5px solid var(--border); background: var(--surface2);
+}
+.ks-fb.ok { background: var(--ok-bg); border-color: var(--ok); }
+.ks-fb.bad { background: var(--bad-bg); border-color: var(--bad); }
+.ks-fb-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 14px; font-weight: 900; margin-bottom: 6px;
+}
+.ks-fb.ok .ks-fb-head { color: var(--ok); }
+.ks-fb.bad .ks-fb-head { color: var(--bad); }
+.ks-fb-ref {
+  font-size: 11.2px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+  background: rgba(255,255,255,0.7); color: #334155; border: 1px solid rgba(15,23,42,0.12);
+}
+body.dark .ks-fb-ref { background: rgba(15,23,42,0.55); color: #E2E8F0; border-color: rgba(255,255,255,0.16); }
+.ks-fb-body { font-size: 12.8px; font-weight: 700; line-height: 1.55; color: var(--text); word-break: keep-all; }
+.ks-miss-item {
+  padding: 10px 12px; border-radius: 11px; background: var(--surface2);
+  border: 1px solid var(--border); border-left: 4px solid var(--bad); margin-bottom: 8px;
+}
+.ks-miss-q { font-size: 13.2px; font-weight: 800; color: var(--text); line-height: 1.45; margin-bottom: 5px; word-break: keep-all; }
+.ks-miss-ans { font-size: 12px; font-weight: 800; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ks-miss-tip { font-size: 11.6px; color: var(--muted); font-weight: 700; margin-top: 4px; line-height: 1.45; word-break: keep-all; }
+@media (max-width: 560px) {
+  .ks-grid { grid-template-columns: 1fr; }
+  .ks-choices.cols-3 { grid-template-columns: repeat(2, 1fr); }
+  .ks-prompt-text { font-size: 15.5px; }
+  .ks-choice-num { display: none; }
+}
 #viewBlurt.king-mode .blurt-lv-btn.lv3.active {
   background: linear-gradient(135deg, #D97706, #EA580C); color: #fff; border-color: transparent;
   box-shadow: 0 3px 10px rgba(217,119,6,0.34);
@@ -1491,6 +1633,17 @@ body.dark .bedit-pbox:hover { background: var(--bad-bg); color: var(--bad); bord
         </div>
       </div>
 
+      <div class="ks-section" id="kingSortSection">
+        <div class="ks-section-head">
+          <div>
+            <h4>⚡ 8·9장 전용 분류 게임 (행위 → 기관·청문·형량·과태료 즉답)</h4>
+            <p>시험 출제 방향 그대로 <b>행위/업무</b>를 보고 정답 버튼 터치! <b>틀린 것만 무한 반복</b>으로 0개 될 때까지 끝냅니다.</p>
+          </div>
+          <span class="king-mode-badge" id="kingSortTotalBadge">5개 드릴 · 144문항</span>
+        </div>
+        <div class="ks-grid" id="kingSortGrid"></div>
+      </div>
+
       <div class="section-label" style="padding-left:4px">📚 철도왕 강의별 3단계 복원 덱 (강의 추가 시 자동 확장)</div>
       <div id="kingDeckList"></div>
     </div>
@@ -1805,6 +1958,73 @@ body.dark .bedit-pbox:hover { background: var(--bad-bg); color: var(--bad); bord
       <div class="btn-row">
         <button class="secondary-btn" onclick="prevBlurtSheet()">← 이전 장</button>
         <button class="secondary-btn" onclick="nextBlurtSheet()">다음 장 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KING 8·9장 CLASSIFICATION DRILL VIEW -->
+  <div id="viewKingSort" class="hidden">
+    <div class="play-header">
+      <button class="icon-btn" onclick="quitKingSort()">← 철도왕으로</button>
+      <div class="play-pills">
+        <span class="pill" id="ksCounter">1 / 26</span>
+        <span class="pill combo hidden" id="ksCombo">🔥 0 COMBO</span>
+        <span class="pill" id="ksWrongPill" style="color:var(--bad)">❌ 0</span>
+        <button class="icon-btn" id="btnKsAuto" onclick="toggleKingSortAuto()" title="정답일 때 자동으로 다음 문제로 넘기기 (오답은 항상 멈춤)">⚡ 자동넘김 ON</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-bar" id="ksProgBar" style="width:0%"></div></div>
+
+    <div id="ksPlayArea">
+      <div class="ks-meta-row">
+        <div class="ks-mode-title" id="ksModeTitle">🏛️ [8장] 위임·위탁 6기관 분류</div>
+        <span class="king-mode-badge hidden" id="ksRetryBadge" style="background:var(--bad-bg);color:var(--bad);border-color:var(--bad)">❌ 틀린 문제 복습 중</span>
+      </div>
+
+      <div class="ks-prompt-card">
+        <div class="ks-prompt-badge-row">
+          <span class="ks-ch-tag" id="ksPromptHintTag">🏛️ 담당 기관은?</span>
+          <span class="ks-status-pill hidden" id="ksStarBadge">★ 최빈출</span>
+        </div>
+        <p class="ks-prompt-text" id="ksPromptText"></p>
+      </div>
+
+      <div class="ks-choices" id="ksChoices"></div>
+
+      <div class="ks-fb hidden" id="ksFeedback">
+        <div class="ks-fb-head">
+          <span id="ksFbTitle"></span>
+          <span class="ks-fb-ref" id="ksFbRef"></span>
+        </div>
+        <div class="ks-fb-body" id="ksFbBody"></div>
+      </div>
+
+      <button class="primary-btn hidden" id="btnKsNext" onclick="nextKingSort()">다음 문제 → (Enter)</button>
+      <div class="kbd-hint" id="ksKbdHint">PC 단축키: 숫자키 1~7 선택 · Enter / Space 다음 문제 · Esc 나가기</div>
+    </div>
+
+    <div id="ksSummaryArea" class="hidden">
+      <div class="card">
+        <div class="result-hero">
+          <div style="font-size:44px" id="ksSumEmoji">🎉</div>
+          <div style="font-size:14.5px;font-weight:900;color:var(--muted)" id="ksSumModeLabel">분류 게임 완료!</div>
+          <div class="result-score" id="ksSumScore">100%</div>
+          <div style="font-size:13px;font-weight:800;color:var(--accent)" id="ksSumSub">오답 0개 완벽 정복!</div>
+        </div>
+        <div class="result-grid">
+          <div class="stat-pill"><b id="ksSumOk">0</b><span>정답</span></div>
+          <div class="stat-pill"><b id="ksSumBad">0</b><span>오답</span></div>
+          <div class="stat-pill"><b id="ksSumMaxCombo">0</b><span>최대 콤보</span></div>
+        </div>
+        <button class="primary-btn hidden" id="btnKsRetryWrongs" style="background:linear-gradient(135deg,#DC2626,#B91C1C)" onclick="retryKingSortWrongs()">🔥 방금 틀린 문제만 바로 다시 풀기! →</button>
+        <div class="btn-row">
+          <button class="secondary-btn" onclick="restartKingSortAll()">🔄 전체 다시 풀기</button>
+          <button class="secondary-btn" onclick="quitKingSort()">👑 철도왕 코너로</button>
+        </div>
+      </div>
+      <div class="card hidden" id="ksSumMissCard">
+        <div class="section-label">❌ 이번 라운드 틀린 항목 (철도왕 교재 정답 정리)</div>
+        <div id="ksSumMissList"></div>
       </div>
     </div>
   </div>
@@ -3662,6 +3882,243 @@ const KING_BLURT_DATA = [
   }
 ];
 
+// === 8·9장 전용 분류 게임 데이터 (100% 철도왕 8강 p.242~249 · 9강 p.254~265 교재 원문 기반) ===
+const KING_SORT_DATA = [
+  {
+    id: "ks_8_org",
+    ch: "8강 · 보칙",
+    title: "🏛️ 위임·위탁 6기관 분류",
+    desc: "영 §62~§63 (무조건 1문제 출제!) — 시·도지사 / 철도특별사법경찰대장 / 교공 / 철기연 / 국철공 / 전문기관",
+    hintTag: "🏛️ 어느 기관의 위임·위탁 업무일까요?",
+    cols: 2,
+    categories: [
+      "시·도지사",
+      "철도특별사법경찰대장",
+      "한국교통안전공단",
+      "한국철도기술연구원",
+      "국가철도공단",
+      "철도안전 전문기관"
+    ],
+    items: [
+      { id: "org_1", ans: 0, star: true, q: "(소관 도시철도) 이동·출발 등의 명령과 운행기준 등의 지시, 조언·정보의 제공 및 안전조치 업무", ref: "영 §62① 1호", tip: "소관 도시철도의 이동·출발 명령 및 운행기준 지시는 '시·도지사' 위임 권한!" },
+      { id: "org_2", ans: 0, q: "(소관 도시철도) 법 §82① 10호(철도시설 내 사람·자동차·철도차량 운행제한 등 안전조치 불이행) 과태료 부과·징수", ref: "영 §62① 2호", tip: "소관 도시철도 안전조치 불이행 과태료 = '시·도지사' ↔ 직무지시 불응·무단출입·흡연 과태료 = '철도특별사법경찰대장'!" },
+      { id: "org_3", ans: 1, star: true, q: "술을 마셨거나 약물을 사용하였는지에 대한 확인 또는 검사", ref: "영 §62② 1호", tip: "시·도지사 X! 음주·약물 확인 또는 검사는 '철도특별사법경찰대장' 위임!" },
+      { id: "org_4", ans: 1, star: true, q: "철도보안정보체계의 구축·운영", ref: "영 §62② 2호", tip: "한국교통안전공단 X! '철도보안정보체계' = 철도특별사법경찰대장 ↔ '철도안전 정보체계' = 한국교통안전공단!" },
+      { id: "org_5", ans: 1, q: "직무상 지시 불응 · 여객출입 금지장소 출입/투척 · 철도시설 무단출입 · 오물투기 · 여객열차 흡연 · 공중위해 과태료 부과·징수", ref: "영 §62② 3호", tip: "열차·역사 질서 위반 과태료 부과·징수는 '철도특별사법경찰대장' 위임!" },
+      { id: "org_6", ans: 2, q: "안전관리기준에 대한 적합 여부 검사", ref: "영 §63① 1호", tip: "안전관리기준 적합 여부 검사 및 안전관리체계 정기·수시검사는 '한국교통안전공단'!" },
+      { id: "org_7", ans: 2, star: true, q: "법 §7⑤ 철도운영 및 철도시설의 안전관리에 필요한 기술기준 제정·개정을 위한 연구·개발", ref: "영 §63① 1의2호", tip: "기술기준 2분 함정! '철도운영·철도시설 안전관리' 기술기준 = 한국교통안전공단 ↔ '철도차량 제작관리·품질유지' 기술기준 = 한국철도기술연구원!" },
+      { id: "org_8", ans: 2, star: true, q: "안전관리체계에 대한 정기검사 또는 수시검사", ref: "영 §63① 1의3호", tip: "안전관리체계 정기·수시검사 = 한국교통안전공단 ↔ 제작자승인·품질관리체계 정기·수시검사 = 한국철도기술연구원!" },
+      { id: "org_9", ans: 2, q: "철도운영자등에 대한 안전관리 수준평가", ref: "영 §63① 1의4호", tip: "철도운영자등 안전관리 수준평가는 '한국교통안전공단' 위탁!" },
+      { id: "org_10", ans: 2, star: true, q: "운전면허시험의 실시", ref: "영 §63① 2호", tip: "운전면허시험과 관제자격증명시험 실시는 모두 '한국교통안전공단'!" },
+      { id: "org_11", ans: 2, q: "운전면허증·관제자격증명서의 발급·재발급·기재사항 변경 · 갱신 발급/통지 · 반납 수령/보관 · 자료 유지/관리", ref: "영 §63① 3~6호", tip: "운전면허증·관제자격증명서의 발급·갱신·반납 수령/보관·자료 관리는 모두 '한국교통안전공단'!" },
+      { id: "org_12", ans: 2, star: true, q: "관제자격증명시험의 실시", ref: "영 §63① 6의2호", tip: "관제자격증명시험 실시도 운전면허시험과 마찬가지로 '한국교통안전공단'!" },
+      { id: "org_13", ans: 2, star: true, q: "철도차량정비기술자의 인정 · 철도차량정비경력증 발급/관리 · 인정의 취소/정지 · 인정 취소 청문", ref: "영 §63① 6의3·6의4·7의2호", tip: "정비기술자 인정·경력증·취소/정지·청문 = '한국교통안전공단' ↔ 철도안전 전문인력 자격부여 = '철도안전 전문기관'!" },
+      { id: "org_14", ans: 2, star: true, q: "종합시험운행 결과의 검토", ref: "영 §63① 6의5호", tip: "철기연·국가철도공단 X! '종합시험운행 결과의 검토'는 한국교통안전공단!" },
+      { id: "org_15", ans: 2, star: true, q: "철도차량의 이력관리에 관한 사항", ref: "영 §63① 6의6호", tip: "한국철도기술연구원 X! '철도차량의 이력관리'는 한국교통안전공단!" },
+      { id: "org_16", ans: 2, q: "철도차량 정비조직 인증·변경인증 적합 여부 확인 및 정비조직운영기준 작성", ref: "영 §63① 6의7·6의8호", tip: "정비기술자·정비조직 인증·정비조직운영기준은 모두 '한국교통안전공단'!" },
+      { id: "org_17", ans: 2, q: "정밀안전진단기관이 수행한 정밀안전진단의 결과 평가", ref: "영 §63① 6의9호", tip: "정밀안전진단 '결과 평가'는 한국교통안전공단 위탁!" },
+      { id: "org_18", ans: 2, star: true, q: "철도안전 자율보고의 접수", ref: "영 §63① 6의10호", tip: "6강 규칙 §88 완벽 연결! '철도안전 자율보고의 접수'는 한국교통안전공단!" },
+      { id: "org_19", ans: 2, q: "철도안전 지식 보급과 철도안전 정보 종합관리를 위한 정보체계 구축 및 관리", ref: "영 §63① 7호", tip: "'철도안전 정보체계' = 한국교통안전공단 ↔ '철도보안정보체계' = 철도특별사법경찰대장!" },
+      { id: "org_20", ans: 3, star: true, q: "제작자승인 시 철도차량 제작관리·품질유지 기술기준 제정·개정을 위한 연구·개발", ref: "영 §63② 1호", tip: "철도운영·시설 안전관리 기술기준 = 한국교통안전공단 ↔ 철도차량 제작관리·품질유지 기술기준 = 한국철도기술연구원!" },
+      { id: "org_21", ans: 3, star: true, q: "제작자승인·품질관리체계 유지에 대한 정기·수시검사 (법 §26의8·§27의2④ 준용)", ref: "영 §63② 5호", tip: "안전관리체계 정기·수시검사 = 한국교통안전공단 ↔ 제작자승인·품질관리체계 정기·수시검사 = 한국철도기술연구원!" },
+      { id: "org_22", ans: 3, star: true, q: "철도차량·철도용품 표준규격 5목 (제정·개정·폐지 신청 접수·검토·처리결과 통보·표준규격서 작성·기록 및 보관)", ref: "영 §63② 8호", tip: "★ 8강 0순위! '표준규격 5목(가~마)'은 무조건 한국철도기술연구원!" },
+      { id: "org_23", ans: 3, star: true, q: "철도차량 개조승인검사", ref: "영 §63② 9호", tip: "★ 8강 0순위! '철도차량 개조승인검사'는 한국철도기술연구원(이력관리·정비조직은 한국교통안전공단)!" },
+      { id: "org_24", ans: 4, star: true, q: "철도보호지구 및 노면전차 철도보호지구 바깥쪽 경계선 20m 이내 행위 신고 수리 · 금지/제한 · 필요한 조치명령", ref: "영 §63③ 1호", tip: "★ '철도보호지구 · 노면전차 20m 행위 신고/조치명령'은 국가철도공단!" },
+      { id: "org_25", ans: 4, star: true, q: "손실보상과 손실보상에 관한 협의", ref: "영 §63③ 2호", tip: "★ 철도보호지구에 따른 '손실보상과 손실보상에 관한 협의'는 국가철도공단!" },
+      { id: "org_26", ans: 5, star: true, q: "법 §69④ 철도안전 전문인력 자격부여신청 접수 · 자격증명서 발급 · 관계 자료 제출 요청 및 자료 유지·관리", ref: "영 §63④", tip: "★ '철도안전 전문인력 자격부여'는 장관이 지정·고시하는 '철도안전 전문기관' (한국교통안전공단 X)!" }
+    ]
+  },
+  {
+    id: "ks_8_hear",
+    ch: "8강 · 보칙",
+    title: "⚖️ 청문 14호 — '취소+정지' vs '취소만'",
+    desc: "법 §75 (철도왕 ★★★) — 정지까지 청문하는 딱 4개 호와 취소만 청문하는 10개 호 즉시 판별!",
+    hintTag: "⚖️ 법 §75 청문 대상 범위는?",
+    cols: 2,
+    largeBtns: true,
+    categories: [
+      "취소 + 정지 모두 청문 (4호)",
+      "취소만 청문 · 정지 X (10호)"
+    ],
+    items: [
+      { id: "hr_1", ans: 0, star: true, q: "운전면허", ref: "법 §75 4호", tip: "운전면허의 취소 및 '효력정지' — 개인 자격 중 취소+정지 모두 청문하는 2개 중 하나!" },
+      { id: "hr_2", ans: 0, star: true, q: "관제자격증명", ref: "법 §75 4의2호", tip: "관제자격증명의 취소 또는 '효력정지' — 운전면허와 나란히 취소+효력정지 청문!" },
+      { id: "hr_3", ans: 0, star: true, q: "위험물 포장·용기검사기관", ref: "법 §75 8의2호", tip: "★ 기관 예외 1! 기관이지만 지정 취소뿐만 아니라 '업무정지'도 청문 대상!" },
+      { id: "hr_4", ans: 0, star: true, q: "위험물취급전문교육기관", ref: "법 §75 8의3호", tip: "★ 기관 예외 2! 기관이지만 지정 취소뿐만 아니라 '업무정지'도 청문 대상!" },
+      { id: "hr_5", ans: 1, star: true, q: "안전관리체계 승인", ref: "법 §75 1호", tip: "철도왕 빨간 판서 최빈출 함정! '안전관리체계의 승인 취소'만 청문 (효력정지 X)!" },
+      { id: "hr_6", ans: 1, q: "운전적성검사기관 지정 (관제적성·교육훈련·정비교육·안전전문기관 준용 포함)", ref: "법 §75 2호", tip: "지정취소만 청문 (업무정지 제외)!" },
+      { id: "hr_7", ans: 1, star: true, q: "철도차량정비기술자 인정", ref: "법 §75 4의3호", tip: "★ 개인 자격 함정! 운전면허·관제자격과 달리 정비기술자는 '인정 취소'만 청문 (정지 X)!" },
+      { id: "hr_8", ans: 1, q: "형식승인 (철도차량·철도용품)", ref: "법 §75 5호", tip: "형식승인의 '취소'만 청문 대상!" },
+      { id: "hr_9", ans: 1, q: "제작자승인 (철도차량·철도용품)", ref: "법 §75 6호", tip: "제작자승인의 '취소'만 청문 대상!" },
+      { id: "hr_10", ans: 1, q: "인증정비조직 인증", ref: "법 §75 7호", tip: "인증정비조직의 '인증 취소'만 청문 대상!" },
+      { id: "hr_11", ans: 1, q: "정밀안전진단기관 지정", ref: "법 §75 8호", tip: "정밀안전진단기관의 '지정 취소'만 청문 대상!" },
+      { id: "hr_12", ans: 1, q: "시험기관 지정", ref: "법 §75 9호", tip: "시험기관의 '지정 취소'만 청문 대상!" },
+      { id: "hr_13", ans: 1, star: true, q: "철도운행안전관리자 자격", ref: "법 §75 10호", tip: "★ 개인 자격 함정! 철도운행안전관리자는 '자격 취소'만 청문 (정지 X)!" },
+      { id: "hr_14", ans: 1, star: true, q: "철도안전전문기술자 자격", ref: "법 §75 11호", tip: "★ 개인 자격 함정! 철도안전전문기술자는 '자격 취소'만 청문 (정지 X)!" }
+    ]
+  },
+  {
+    id: "ks_9_jail",
+    ch: "9강 · 벌칙",
+    title: "⛓️ 징역·벌금 형량 분류",
+    desc: "법 §78·§79·§80③ — 무기·5년↑ / 10년·1억 / 5년 / 3년 / 2년 / 1년 / 벌금만(징역 X) 즉답!",
+    hintTag: "⛓️ 이 위반행위의 법정 형량은?",
+    cols: 3,
+    categories: [
+      "무기 · 5년↑ (벌금 X)",
+      "10년 · 1억",
+      "5년 · 5천만",
+      "3년 · 3천만",
+      "2년 · 2천만",
+      "1년 · 1천만",
+      "벌금만 (징역 X)"
+    ],
+    items: [
+      { id: "jl_1", ans: 0, star: true, q: "사람이 탑승하여 운행 중인 철도차량에 불을 놓아 소훼한 사람", ref: "법 §78① 1호", tip: "무기징역 또는 5년 이상 징역(벌금 선택 없음, 미수범 처벌)! 사망 가중 시 사형·무기·7년↑!" },
+      { id: "jl_2", ans: 0, star: true, q: "사람이 탑승하여 운행 중인 철도차량을 탈선·충돌하게 하거나 파괴한 사람", ref: "법 §78① 2호", tip: "무기징역 또는 5년 이상 징역(미수범 처벌)! 단순 시설·차량 파손(위험 발생)은 10년·1억!" },
+      { id: "jl_3", ans: 1, star: true, q: "철도시설 또는 철도차량을 파손하여 철도차량 운행에 위험을 발생하게 한 사람", ref: "법 §78② · 기출 Q01", tip: "실제 기출 Q01 정답! 무기·5년↑ 아님 → '10년 이하 징역 또는 1억원 이하 벌금' (미수범 처벌)!" },
+      { id: "jl_4", ans: 2, star: true, q: "폭행·협박으로 철도종사자의 직무집행을 방해한 자", ref: "법 §79① (딱 1개!)", tip: "법 §79① 5년 이하 징역은 오직 딱 1개! (열차운행 지장 시 형의 1/2 가중)" },
+      { id: "jl_5", ans: 2, q: "[가중] 위해물품 휴대·적재 또는 철도보호지구 행위제한 위반으로 사람을 사상(死傷)에 이르게 한 자", ref: "법 §80③", tip: "기본형 2년 → 열차운행 지장 시 1/2 가중 → 사람 사상 시 '5년 이하 징역 또는 5천만원 이하 벌금'!" },
+      { id: "jl_6", ans: 3, star: true, q: "안전관리체계의 승인을 받지 아니하고 철도운영을 하거나 철도시설을 관리한 자", ref: "법 §79② 1호", tip: "아예 미승인 = 3년 ↔ 거짓 승인 = 2년 ↔ 변경승인 미이행 = 1천만 과태료 ↔ 변경신고 미이행 = 500만 과태료!" },
+      { id: "jl_7", ans: 3, q: "철도차량 또는 철도용품 제작자승인을 받지 아니하고 제작한 자", ref: "법 §79② 2·3호", tip: "제작자승인 미취득 제작 = 3년 ↔ 거짓 제작자승인·면제 = 2년!" },
+      { id: "jl_8", ans: 3, q: "개조승인을 받지 아니하고 철도차량을 임의로 개조하여 운행한 자", ref: "법 §79② 3의2호", tip: "개조승인 미취득 임의 개조·운행 = 3년 ↔ 개조신고 미이행 = 500만 과태료(1회 150)!" },
+      { id: "jl_9", ans: 3, q: "적정 개조능력이 있다고 인정되지 아니한 자에게 철도차량 개조 작업을 수행하게 한 자", ref: "법 §79② 3의3호", tip: "개조승인 미취득·적정 개조능력 미인정자 개조 작업 모두 3년 이하 징역!" },
+      { id: "jl_10", ans: 3, q: "국토교통부장관의 운행제한 명령을 따르지 아니하고 철도차량을 운행한 자", ref: "법 §79② 3의4호", tip: "장관 운행제한 명령 불응 운행 = 3년 이하 징역!" },
+      { id: "jl_11", ans: 3, q: "철도사고등 발생 시 §40의2 조치사항·현장이탈 금지를 위반하여 사람을 사상 또는 차량·시설 파손에 이르게 한 자", ref: "법 §79② 4호", tip: "사고 조치·현장이탈 금지 위반으로 사상·파손 발생 = 3년 이하 징역!" },
+      { id: "jl_12", ans: 3, star: true, q: "술을 마시거나 약물을 사용한 상태에서 업무를 한 사람", ref: "법 §79② 5호", tip: "음주 3단계 필수! 종사자 음주·약물 업무 = 3년 ↔ 검사 불응 = 2년 ↔ 여객 음주 타인위해 = 1년!" },
+      { id: "jl_13", ans: 3, star: true, q: "운송 금지 위험물의 운송을 위탁하거나 그 위험물을 운송한 자 (및 위험물 운송자)", ref: "법 §79② 6·7호", tip: "운송금지 위험물·위험물 운송 = 3년 ↔ 위해물품 휴대·적재 = 2년 ↔ 위험물취급 절차 위반 = 500만 과태료!" },
+      { id: "jl_14", ans: 3, q: "여객열차에서 다른 사람을 폭행하여 열차운행에 지장을 초래한 자", ref: "법 §79② 7의2호", tip: "여객열차 타인 폭행 운행지장 = 3년 ↔ 철도종사자 폭행·협박 직무방해 = 5년!" },
+      { id: "jl_15", ans: 3, q: "철도차량을 향해 돌 등 투척 / 궤도 중심 양측 폭 3m 이내 물건 방치 / 철도교량 등 구역에 폭발물·인화성 물건 적치", ref: "법 §79② 8호 (§48① 2~4호)", tip: "법 §48① 2~4호(돌 투척·폭 3m 방치·교량 폭발물 적치)는 모두 3년 이하 징역!" },
+      { id: "jl_16", ans: 3, q: "[업무상·중대한 과실] 사람이 탑승하여 운행 중인 철도차량 소훼·탈선·충돌·파괴", ref: "법 §78⑤", tip: "§78①(탑승차량 소훼·탈선) 과실 구분: 단순 과실 = 1년·1천만 ↔ 업무상·중과실 = 3년·3천만!" },
+      { id: "jl_17", ans: 4, star: true, q: "거짓이나 부정한 방법으로 안전관리체계의 승인을 받은 자", ref: "법 §79③ 1호", tip: "아예 미승인 = 3년 ↔ 거짓 승인 = 2년! (철도왕 판서: 3년 X / 2년 거짓 / 1년 개인!)" },
+      { id: "jl_18", ans: 4, q: "안전관리체계 유지를 위반하여 철도운영이나 철도시설 관리에 중대하고 명백한 지장을 초래한 자", ref: "법 §79③ 2호", tip: "유지 위반 중대·명백 지장 = 2년 징역 ↔ 단순 유지 시정조치명령 불응 = 1천만 과태료!" },
+      { id: "jl_19", ans: 4, q: "거짓·부정 지정기관(적성·교육·정밀안전진단·안전전문 등) 지정 취득 / 업무정지 기간 중 해당 업무 수행", ref: "법 §79③ 3·4호", tip: "거짓 지정기관 지정 및 업무정지 중 업무 수행은 2년 이하 징역!" },
+      { id: "jl_20", ans: 4, q: "거짓·부정한 방법으로 형식승인 · 제작자승인 · 제작자승인 면제를 받은 자", ref: "법 §79③ 5·7·8호", tip: "기관 승인 거짓 취득 = 2년 ↔ 개인 자격(운전면허·관제·정비기술자) 거짓 취득 = 1년!" },
+      { id: "jl_21", ans: 4, star: true, q: "형식승인을 받지 아니한 철도차량을 운행하거나 형식승인 미취득 철도용품을 사용한 자", ref: "법 §79③ 6·11호", tip: "형식 미승인 차량 '운행'·용품 '사용' = 2년 ↔ 차량·용품 '판매' = 1년!" },
+      { id: "jl_22", ans: 4, q: "완성검사를 받지 아니하고 철도차량을 판매하거나 제작·수입·판매·사용 중지명령에 불응한 자", ref: "법 §79③ 9·12호", tip: "완성검사 미필 차량 판매 및 중지명령 불응은 2년 이하 징역!" },
+      { id: "jl_23", ans: 4, star: true, q: "종합시험운행을 실시하지 아니하거나 결과를 장관에게 보고하지 아니하고 정상운행한 자", ref: "법 §79③ 13호", tip: "종합시험운행 '미실시·미보고 정상운행' = 2년 ↔ '결과 허위 보고' = 1년!" },
+      { id: "jl_24", ans: 4, q: "철도차량정비 미실시 운행 / 원상복구 명령 불응 / 거짓 정비조직 인증 / 정밀안전진단 미실시·부적합 차량 운행", ref: "법 §79③ 13의2~13의6호", tip: "정비 미실시 운행·거짓 정비조직 인증·정밀안전진단 미실시/부적합 운행 모두 2년!" },
+      { id: "jl_25", ans: 4, q: "특별한 사유 없이 열차운행을 중지하지 아니하거나 중지 요청 종사자에게 불이익 조치를 한 자", ref: "법 §79③ 13의7·13의8호", tip: "열차운행 미중지 및 중지 요청 종사자 불이익 조치는 2년 이하 징역!" },
+      { id: "jl_26", ans: 4, star: true, q: "술을 마셨거나 약물을 사용하였는지에 대한 확인 또는 검사에 불응한 자", ref: "법 §79③ 15호", tip: "음주 3단계! 음주 업무 = 3년 ↔ 확인·검사 불응 = 2년 ↔ 여객 음주 타인위해 = 1년!" },
+      { id: "jl_27", ans: 4, star: true, q: "정당한 사유 없이 위해물품을 휴대하거나 적재한 사람", ref: "법 §79③ 16호", tip: "운송금지 위험물 = 3년 ↔ 위해물품 휴대·적재 = 2년! (열차운행 지장 시 1/2 가중, 사상 시 5년!)" },
+      { id: "jl_28", ans: 4, q: "철도보호지구 행위제한 미신고 또는 금지·제한·조치명령 불응자 (§45①~③)", ref: "법 §79③ 17호", tip: "§45①~③ 위반 = 2년 징역 (사상 시 5년) ↔ §45④ 조치명령 불응 = 50만 과태료!" },
+      { id: "jl_29", ans: 4, star: true, q: "운행 중 비상정지버튼을 누르거나 승강용 출입문을 여는 행위를 한 사람", ref: "법 §79③ 18호 ★★★", tip: "9강 최고 빈출 ★★★! 비상정지버튼·승강용 출입문 개방 = '2년 이하 징역 또는 2천만원 이하 벌금'!" },
+      { id: "jl_30", ans: 4, star: true, q: "철도안전 자율보고를 한 사람에게 불이익한 조치를 한 자", ref: "법 §79③ 19호 ★★★", tip: "9강 최고 빈출 ★★★! 자율보고 불이익 조치 = '2년 이하 징역 또는 2천만원 이하 벌금'!" },
+      { id: "jl_31", ans: 4, q: "[업무상·중대한 과실] 철도시설 또는 철도차량을 파손하여 운행 위험을 발생하게 한 사람", ref: "법 §78⑥", tip: "§78②(시설·차량 파손) 과실 구분: 단순 과실 = 1천만 벌금만 ↔ 업무상·중과실 = 2년·2천만!" },
+      { id: "jl_32", ans: 5, star: true, q: "운전면허를 받지 아니하고(취소·효력정지 포함) 운전하거나 관제자격 없이 관제업무에 종사한 사람", ref: "법 §79④ 1·3의3호", tip: "철도왕 1년 공식 = '개인 자격증 시리즈'! 무면허·무자격 운전/관제는 1년 이하 징역!" },
+      { id: "jl_33", ans: 5, star: true, q: "거짓·부정한 방법으로 운전면허 · 관제자격증명 · 철도차량정비기술자 인정 · 철도운행안전관리자 자격을 취득한 사람", ref: "법 §79④ 2~2의3·13호", tip: "기관 승인 거짓 = 2년 ↔ 개인 자격(운전·관제·정비기술자·운행안전관리자) 거짓 = 1년!" },
+      { id: "jl_34", ans: 5, q: "운전면허증 · 관제자격증명서 · 철도차량정비경력증 · 철도안전 전문인력 자격을 대여·차용·알선한 사람", ref: "법 §79④ 2의4·3의4·5의2·16호", tip: "개인 자격증·경력증 대여·차용·알선은 모두 1년 이하 징역!" },
+      { id: "jl_35", ans: 5, q: "실무수습 미이수 운전·관제 / 신체·적성검사 미수검·불합격 업무 및 종사하게 한 철도운영자등", ref: "법 §79④ 3~5호", tip: "실무수습 미이수 및 신체·적성검사 불합격 업무·종사 모두 1년 이하 징역!" },
+      { id: "jl_36", ans: 5, star: true, q: "형식승인을 받지 아니한 철도차량 또는 철도용품을 판매한 자", ref: "법 §79④ 6호", tip: "형식 미승인 차량 '운행'·용품 '사용' = 2년 ↔ 차량·용품 '판매' = 1년!" },
+      { id: "jl_37", ans: 5, star: true, q: "종합시험운행 결과를 허위로 보고한 자", ref: "법 §79④ 7호", tip: "종합시험운행 '미실시·미보고 정상운행' = 2년 ↔ '결과 허위 보고' = 1년!" },
+      { id: "jl_38", ans: 5, q: "정비조직 인증 미취득 철도차량정비 / 이동·출발·정지 명령 불응 / 운행안전관리자 미배치 작업", ref: "법 §79④ 7의2·8·14호", tip: "미인증 정비·이동/출발/정지 명령 불응·운행안전관리자 미배치 작업은 모두 1년!" },
+      { id: "jl_39", ans: 5, star: true, q: "영상기록장치 임의 조작·다른 곳 비춤·운행기간 외 기록 / 목적 외 이용·타인 제공 / 분실·도난·유출·변조·훼손", ref: "법 §79④ 9~11호 ★★★", tip: "영상기록장치 2분 필수! 조작·제공·유출 = '1년 징역' ↔ 미설치·미운영 = '1천만원 과태료(1회 300)'!" },
+      { id: "jl_40", ans: 5, star: true, q: "술을 마시거나 약물을 복용하고 다른 사람에게 위해를 주는 행위를 한 사람 (여객)", ref: "법 §79④ 12호", tip: "종사자 음주 업무 = 3년 ↔ 검사 불응 = 2년 ↔ 여객 음주·약물 타인 위해 = 1년!" },
+      { id: "jl_41", ans: 5, star: true, q: "정기교육을 받지 아니하고 업무를 한 사람 및 종사하게 한 철도운영자등", ref: "법 §79④ 15호", tip: "정기교육 미이수 = 1년 징역 ↔ 안전교육·직무교육 미실시 = 500만원 과태료(1회 150)!" },
+      { id: "jl_42", ans: 5, q: "[단순 과실] 사람이 탑승하여 운행 중인 철도차량 소훼·탈선·충돌·파괴", ref: "법 §78③", tip: "§78① 단순 과실 = 1년·1천만 ↔ 업무상·중과실 = 3년·3천만!" },
+      { id: "jl_43", ans: 6, star: true, q: "철도종사자와 여객 등에게 성적(性的) 수치심을 일으키는 행위를 한 자", ref: "법 §79⑤", tip: "징역 없이 '500만원 이하의 벌금'만! (1년 이하 징역 아님!)" },
+      { id: "jl_44", ans: 6, star: true, q: "[단순 과실] 철도시설 또는 철도차량을 파손하여 운행 위험을 발생하게 한 사람", ref: "법 §78④", tip: "징역 없이 '1천만원 이하의 벌금'만! (업무상·중과실이면 2년·2천만!)" }
+    ]
+  },
+  {
+    id: "ks_9_fine",
+    ch: "9강 · 과태료",
+    title: "💸 과태료 5단계 · [별표 6] 1회 금액",
+    desc: "법 §82 · 영 [별표 6] (30·60·90% 만능공식!) — 상한과 1회 금액을 한 번에 즉답!",
+    hintTag: "💸 과태료 상한 (별표 6 1회 금액)은?",
+    cols: 3,
+    categories: [
+      "1천만 (1회 300)",
+      "500만 (1회 150)",
+      "300만 (1회 90)",
+      "100만 (1회 30)",
+      "50만 (1회 15)"
+    ],
+    items: [
+      { id: "fn_1", ans: 0, star: true, q: "안전관리체계의 변경승인을 받지 아니하고 안전관리체계를 변경한 자", ref: "법 §82① 1호", tip: "변경승인 미이행 = 1천만(300/600/900) ↔ 변경신고 미이행 = 500만(150/300/450)!" },
+      { id: "fn_2", ans: 0, q: "정당한 사유 없이 안전관리체계 유지 시정조치 명령에 따르지 아니한 자", ref: "법 §82① 2호", tip: "모든 시정조치·개선 명령 불응은 1천만원 이하(1회 300)!" },
+      { id: "fn_3", ans: 0, star: true, q: "철도안전 우수운영자 지정 위반 시정조치 명령에 따르지 아니한 자", ref: "법 §82① 2의2호", tip: "우수운영자 유사 표시 자체 = 300만(1회 90) ↔ 그 시정조치명령 불응 = 1천만(1회 300)!" },
+      { id: "fn_4", ans: 0, q: "형식승인 변경승인을 받지 아니한 자", ref: "법 §82① 4호", tip: "형식승인 변경승인 미이행 = 1천만(300) ↔ 경미한 변경신고 미이행 = 500만(150)!" },
+      { id: "fn_5", ans: 0, q: "제작자승인 지위 승계 신고 미이행자 / 형식승인표시를 하지 아니한 자", ref: "법 §82① 5·6호", tip: "제작자승인 지위승계 신고 미이행 및 형식승인표시 미이행 = 1천만원 이하(1회 300)!" },
+      { id: "fn_6", ans: 0, q: "조사·열람·수거 등을 거부·방해 또는 기피한 자", ref: "법 §82① 7호", tip: "조사·열람·수거 및 §73 자료제출·출입검사 거부·방해·기피는 모두 1천만(1회 300)!" },
+      { id: "fn_7", ans: 0, q: "중지명령 받은 제작자의 시정조치계획 미제출·진행상황 미보고 / 종합시험운행 개선·시정 명령 불응자", ref: "법 §82① 8·9호", tip: "중지명령 시정조치계획 미제출 및 종합시험운행 개선·시정 명령 불응 = 1천만(1회 300)!" },
+      { id: "fn_8", ans: 0, star: true, q: "철도차량 이력사항을 고의로 미입력 · 위조/변조/고의 훼손 · 무단으로 외부에 제공한 자", ref: "법 §82① 9의2호 ★", tip: "이력사항 '고의' 미입력·위조/변조/훼손·무단 외부제공 = 1천만(300) ↔ '과실' 미입력 = 500만(150)!" },
+      { id: "fn_9", ans: 0, q: "정비조직인증 변경인증 미이행자 및 인증정비조직 준수사항 위반자", ref: "법 §82① 9의3·9의4호", tip: "정비조직 '변경인증' = 1천만(300) ↔ '변경신고' = 500만(150)!" },
+      { id: "fn_10", ans: 0, q: "정밀안전진단 명령 불응 / 진단 결과 평가 자료 미제출·거짓 제출 / 관제 안전조치(§39의2③) 불응", ref: "법 §82① 9의5·9의6·10호", tip: "정밀안전진단 명령·자료 불응 및 관제 안전조치 불응 = 1천만(1회 300)!" },
+      { id: "fn_11", ans: 0, star: true, q: "영상기록장치를 설치·운영하지 아니한 자", ref: "법 §82① 10의2호", tip: "영상기록장치 미설치·미운영 = 1천만 과태료(1회 300) ↔ 임의조작·목적 외 이용/제공·유출 = 1년 징역!" },
+      { id: "fn_12", ans: 0, q: "국토교통부장관의 성능인증을 받은 보안검색장비를 사용하지 아니한 자", ref: "법 §82① 13의2호", tip: "성능인증 보안검색장비 미사용 = 1천만(300) ↔ 인증·시험기관 기준 위반 = 500만(150)!" },
+      { id: "fn_13", ans: 0, star: true, q: "철도종사자의 직무상 지시에 따르지 아니한 사람", ref: "법 §82① 14호", tip: "철도종사자 직무상 지시 불응 = 1천만원 이하 과태료(1회 300 / 2회 600 / 3회 900)!" },
+      { id: "fn_14", ans: 0, star: true, q: "철도사고등 즉시보고(§61①)·고장 등 보고(§61의2) 위반 / §73 보고·자료제출·출입검사 거부·방해·기피", ref: "법 §82① 15~18호", tip: "즉시보고(§61①)·고장보고(§61의2) = 1천만(300) ↔ 즉시보고 외 사고 보고(§61②) = 500만(150)!" },
+      { id: "fn_15", ans: 1, star: true, q: "안전관리체계의 변경신고를 하지 아니하고 변경한 자", ref: "법 §82② 1호", tip: "변경승인 미이행 = 1천만(300) ↔ 변경신고 미이행 = 500만(1회 150 / 2회 300 / 3회 450)!" },
+      { id: "fn_16", ans: 1, star: true, q: "안전교육 또는 직무교육을 실시하지 아니하거나 안전교육 실시 여부를 미확인·미조치한 자", ref: "법 §82② 2·2의2호", tip: "안전교육·직무교육·위험물안전교육 위반은 모두 500만(1회 150)! (정기교육 미이수는 1년 징역!)" },
+      { id: "fn_17", ans: 1, q: "형식승인 경미한 변경신고 · 정비조직인증 변경신고 · 개조신고 미이행자", ref: "법 §82② 3·4·6호", tip: "모든 '변경신고·개조신고' 미이행 = 500만(1회 150)!" },
+      { id: "fn_18", ans: 1, star: true, q: "철도차량 이력사항을 과실로 입력하지 아니한 자", ref: "법 §82② 5호", tip: "이력사항 '고의' 미입력 = 1천만(300) ↔ '과실' 미입력 = 500만(1회 150)!" },
+      { id: "fn_19", ans: 1, star: true, q: "법 §40의2 철도종사자 준수사항(업무 중 핸드폰 사용 등)을 위반한 자", ref: "법 §82② 7호 · 별표 6 터목", tip: "철도왕 현장 강조! 업무 중 핸드폰 등 §40의2 위반 = 500만(1회 150 / 2회 300 / 3회 450)!" },
+      { id: "fn_20", ans: 1, star: true, q: "위험물취급의 방법·절차 등을 따르지 아니하고 위험물취급을 한 자 (철도 운송 제외)", ref: "법 §82② 7의2호 ★★ · 별표 6 허목", tip: "위험물취급 방법·절차 위반(운송 제외) = 500만(1회 150)!" },
+      { id: "fn_21", ans: 1, q: "위험물 포장·용기 검사 미필 판매·사용 / 고용 종사자 위험물취급안전교육 미이수", ref: "법 §82② 7의3·7의4호", tip: "위험물 포장·용기 검사 미필 및 위험물안전교육 미이수 모두 500만(1회 150)!" },
+      { id: "fn_22", ans: 1, star: true, q: "여객출입 금지장소에 출입하거나 물건을 여객열차 밖으로 던지는 행위를 한 사람", ref: "법 §82② 8호", tip: "여객출입 금지장소 출입 및 여객열차 밖 물건 투척 = 500만(1회 150)!" },
+      { id: "fn_23", ans: 1, q: "여객열차에서의 금지행위에 관한 사항을 안내하지 아니한 자", ref: "법 §82② 8의2호", tip: "교육(안전·직무·위험물)과 금지행위 미안내는 모두 500만(1회 150)!" },
+      { id: "fn_24", ans: 1, star: true, q: "철도시설(선로는 제외한다)에 승낙 없이 출입하거나 통행한 사람", ref: "법 §82② 9호 ★★★", tip: "최빈출 대조! 철도시설(선로 제외!) 무단 출입 = 500만(1회 150) ↔ 선로 무단 출입 = 100만(1회 30)!" },
+      { id: "fn_25", ans: 1, q: "철도시설에 유해물 또는 오물을 버리거나 열차운행에 지장을 준 사람", ref: "법 §82② 10호", tip: "철도시설 유해물·오물 투기·운행지장 = 500만(1회 150)!" },
+      { id: "fn_26", ans: 1, q: "보안검색장비 성능인증 기준·방법·절차 위반 인증/시험기관 / §61②(즉시보고 외) 사고 보고 위반자", ref: "법 §82② 11·12호", tip: "즉시보고(§61①) = 1천만(300) ↔ 그 외 사고 보고(§61②) = 500만(150)!" },
+      { id: "fn_27", ans: 2, star: true, q: "철도안전 우수운영자로 지정되었음을 나타내는 표시 또는 유사 표시를 한 자", ref: "법 §82③ 1호", tip: "300만(1회 90 / 2회 180 / 3회 270)은 딱 2개: 우수운영자 표시·운전면허증 미반납!" },
+      { id: "fn_28", ans: 2, star: true, q: "운전면허증을 반납하지 아니한 사람", ref: "법 §82③ 4호", tip: "운전면허증 미반납 = 300만 이하(1회 90 / 2회 180 / 3회 270)! (무면허 운전은 1년 징역!)" },
+      { id: "fn_29", ans: 3, star: true, q: "업무에 종사하는 동안 열차 내에서 흡연한 사람 (철도종사자)", ref: "법 §82④ 1호", tip: "종사자 업무 중 열차 흡연도 승객 여객열차 흡연과 동일하게 100만(1회 30 / 2회 60 / 3회 90)!" },
+      { id: "fn_30", ans: 3, star: true, q: "여객열차에서 흡연한 사람 (승객)", ref: "법 §82④ 2호", tip: "여객열차 흡연 = 100만 이하(1회 30 / 2회 60 / 3회 90)!" },
+      { id: "fn_31", ans: 3, star: true, q: "선로에 승낙 없이 출입하거나 통행한 사람", ref: "법 §82④ 3호 ★★★", tip: "최빈출 대조! 선로 무단 출입 = 100만(1회 30) ↔ 선로 제외 철도시설 무단 출입 = 500만(1회 150)!" },
+      { id: "fn_32", ans: 3, q: "폭언 또는 고성방가 등 소란을 피우는 행위를 한 사람", ref: "법 §82④ 4호", tip: "폭언·고성방가 소란 = 100만 이하(1회 30 / 2회 60 / 3회 90)!" },
+      { id: "fn_33", ans: 4, q: "법 §45④ 철도보호지구 행위제한 조치명령에 따르지 아니한 자", ref: "법 §82⑤ 1호", tip: "§45①~③ 미신고·명령불응 = 2년 징역 ↔ §45④ 조치명령 불응 = 50만(1회 15 / 2회 30 / 3회 45)!" },
+      { id: "fn_34", ans: 4, star: true, q: "[별표 6 보목] 여객에게 위해를 끼칠 우려가 있는 동식물을 안전조치 없이 여객열차에 동승·휴대한 사람", ref: "법 §82⑤ 2호 · 별표 6 보목", tip: "공중·여객 위해행위 3종(동식물·법정 감염병자·기부/판매/연설) = 50만 이하(1회 15 / 2회 30 / 3회 45)!" },
+      { id: "fn_35", ans: 4, q: "[별표 6 보목] 전염 우려 법정 감염병자가 철도종사자의 허락 없이 여객열차에 탄 사람", ref: "법 §82⑤ 2호 · 별표 6 보목", tip: "공중·여객 위해행위 보목 = 50만 이하(1회 15 / 2회 30 / 3회 45)!" },
+      { id: "fn_36", ans: 4, q: "[별표 6 보목] 철도종사자 허락 없이 기부 부탁 · 물품 판매/배부 · 연설/권유 등으로 여객에게 불편을 끼친 사람", ref: "법 §82⑤ 2호 · 별표 6 보목", tip: "공중·여객 위해행위 보목 = 50만 이하(1회 15 / 2회 30 / 3회 45)!" }
+    ]
+  },
+  {
+    id: "ks_9_twin",
+    ch: "9강 · 최종 보스",
+    wide: true,
+    boss: true,
+    title: "🔥 징역 vs 과태료 쌍둥이 킬러 혼합전",
+    desc: "9장 최빈출 쌍둥이 8가족(안전관리체계·음주·영상기록·형식/시험·위험물·이력/보고·교육·출입/면허)을 징역·과태료 한판 섞어 완전 격파!",
+    hintTag: "🔥 징역일까, 과태료일까? 정확한 처벌은?",
+    cols: 3,
+    categories: [
+      "3년 징역 (3천만)",
+      "2년 징역 (2천만)",
+      "1년 징역 (1천만)",
+      "1천만 과태료 (1회 300)",
+      "500만 과태료 (1회 150)",
+      "300 / 100만 과태료"
+    ],
+    items: [
+      { id: "tw_1", ans: 0, star: true, q: "안전관리체계 승인을 아예 받지 아니하고 철도운영·철도시설 관리", ref: "법 §79② 1호", tip: "안전관리체계 4단: 아예 미승인=3년 / 거짓 승인=2년 / 변경승인 미이행=1천만(300) / 변경신고 미이행=500만(150)!" },
+      { id: "tw_2", ans: 1, star: true, q: "거짓·부정한 방법으로 안전관리체계 승인 취득", ref: "법 §79③ 1호", tip: "아예 미승인=3년 ↔ 거짓 승인=2년!" },
+      { id: "tw_3", ans: 3, star: true, q: "안전관리체계 변경승인을 받지 아니하고 변경", ref: "법 §82① 1호", tip: "변경승인 미이행=1천만 과태료(1회 300) ↔ 변경신고 미이행=500만 과태료(1회 150)!" },
+      { id: "tw_4", ans: 4, star: true, q: "안전관리체계 변경신고를 하지 아니하고 변경", ref: "법 §82② 1호", tip: "변경승인=1천만(300) ↔ 변경신고=500만(150)!" },
+      { id: "tw_5", ans: 0, star: true, q: "철도종사자가 술을 마시거나 약물을 사용한 상태에서 업무 수행", ref: "법 §79② 5호", tip: "음주 3단: 종사자 음주 업무=3년 / 음주·약물 검사 불응=2년 / 여객 음주 타인위해=1년!" },
+      { id: "tw_6", ans: 1, star: true, q: "철도종사자가 음주·약물 확인 또는 검사에 불응", ref: "법 §79③ 15호", tip: "음주 업무=3년 ↔ 확인·검사 불응=2년 ↔ 여객 음주 타인위해=1년!" },
+      { id: "tw_7", ans: 2, star: true, q: "여객이 술·약물을 복용하고 다른 사람에게 위해를 주는 행위", ref: "법 §79④ 12호", tip: "여객 음주·약물 타인 위해 = 1년 징역 (종사자 업무=3년, 검사불응=2년)!" },
+      { id: "tw_8", ans: 2, star: true, q: "영상기록장치 임의 조작 · 목적 외 이용/타인 제공 · 분실/도난/유출/변조/훼손", ref: "법 §79④ 9~11호", tip: "영상기록장치 2분! 임의 조작·제공·유출=1년 징역 ↔ 미설치·미운영=1천만 과태료(1회 300)!" },
+      { id: "tw_9", ans: 3, star: true, q: "영상기록장치를 설치·운영하지 아니한 자", ref: "법 §82① 10의2호", tip: "1년 징역 X! 미설치·미운영 = '1천만원 이하 과태료(1회 300)' ↔ 조작·제공·유출 = '1년 징역'!" },
+      { id: "tw_10", ans: 1, star: true, q: "형식승인 미취득 철도차량 운행 (또는 미취득 철도용품 사용)", ref: "법 §79③ 6·11호", tip: "형식 미승인 차량 '운행'·용품 '사용'=2년 ↔ 차량·용품 '판매'=1년!" },
+      { id: "tw_11", ans: 2, star: true, q: "형식승인 미취득 철도차량·철도용품 판매", ref: "법 §79④ 6호", tip: "운행/사용=2년 ↔ 판매=1년!" },
+      { id: "tw_12", ans: 1, star: true, q: "종합시험운행 미실시 또는 결과 미보고 정상운행", ref: "법 §79③ 13호", tip: "종합시험운행 미실시·미보고=2년 ↔ 결과 허위 보고=1년!" },
+      { id: "tw_13", ans: 2, star: true, q: "종합시험운행 결과 허위 보고", ref: "법 §79④ 7호", tip: "미실시·미보고 정상운행=2년 ↔ 결과 허위 보고=1년!" },
+      { id: "tw_14", ans: 0, star: true, q: "운송 금지 위험물의 운송 위탁 또는 운송", ref: "법 §79② 6호", tip: "위험물 3단: 운송금지 위험물=3년 / 위해물품 휴대·적재=2년 / 위험물취급 절차 위반=500만 과태료(150)!" },
+      { id: "tw_15", ans: 1, star: true, q: "정당한 사유 없이 위해물품 휴대·적재", ref: "법 §79③ 16호", tip: "운송금지 위험물=3년 ↔ 위해물품 휴대·적재=2년!" },
+      { id: "tw_16", ans: 4, star: true, q: "위험물취급 방법·절차 위반 (철도 운송 제외)", ref: "법 §82② 7의2호", tip: "위험물취급 방법·절차 위반(운송 제외) = 500만 과태료(1회 150)!" },
+      { id: "tw_17", ans: 3, star: true, q: "철도차량 이력사항 고의 미입력 · 위조/변조/고의 훼손 · 무단 외부제공", ref: "법 §82① 9의2호", tip: "이력사항 고의·변조·무단제공=1천만(300) ↔ 과실 미입력=500만(150)!" },
+      { id: "tw_18", ans: 4, star: true, q: "철도차량 이력사항 과실 미입력", ref: "법 §82② 5호", tip: "이력사항 고의=1천만(300) ↔ 과실=500만(150)!" },
+      { id: "tw_19", ans: 3, star: true, q: "철도사고등 즉시보고(§61①) · 고장 등 보고(§61의2) 미보고·거짓 보고", ref: "법 §82① 15호", tip: "즉시보고(§61①)·고장보고(§61의2)=1천만(300) ↔ 즉시보고 외 보고(§61②)=500만(150)!" },
+      { id: "tw_20", ans: 4, star: true, q: "즉시보고 외 철도사고등 의무보고(§61②) 미보고·거짓 보고", ref: "법 §82② 12호", tip: "§61① 즉시보고=1천만(300) ↔ §61② 그 외 보고=500만(150)!" },
+      { id: "tw_21", ans: 2, star: true, q: "정기교육 미이수 업무 수행 및 종사하게 한 철도운영자등", ref: "법 §79④ 15호", tip: "정기교육 미이수=1년 징역 ↔ 안전교육·직무교육 미실시=500만 과태료(1회 150)!" },
+      { id: "tw_22", ans: 4, star: true, q: "철도시설(선로는 제외한다)에 승낙 없이 출입·통행", ref: "법 §82② 9호", tip: "선로 제외 철도시설 출입=500만 과태료(1회 150) ↔ 선로 출입=100만 과태료(1회 30)!" },
+      { id: "tw_23", ans: 5, star: true, q: "선로 무단 출입·통행 / 종사자·승객 열차 내 흡연", ref: "법 §82④ 1~3호", tip: "선로 무단 출입 · 종사자/승객 열차 내 흡연 = 100만 과태료(1회 30)!" },
+      { id: "tw_24", ans: 5, star: true, q: "운전면허증 미반납 / 철도안전 우수운영자 지정·유사 표시", ref: "법 §82③ 1·4호", tip: "운전면허증 미반납 · 우수운영자 표시 자체 = 300만 과태료(1회 90)! (무면허 운전=1년, 우수표시 시정명령 불응=1천만!)" }
+    ]
+  }
+];
+
 const RANKS = [
   { xp: 0,    emoji: "🚂", name: "수습기관사" },
   { xp: 300,  emoji: "🚆", name: "철도견습생" },
@@ -3748,6 +4205,7 @@ function defaultProfile() {
     blurt: {},          // sheetId -> {missed: [idx...], pct: int, best: int, runs: int, srsBox, due, scratch: str, ts: ms}
     blurtEdits: {},     // "sheetId#idx" -> {k, vt, hook, trap, ts} or {deleted: true, ts}
     cmp: {},            // cmpId -> {pct: int, best: int, runs: int, srsBox: 1..5, due: ms, ts: ms}
+    kingSort: {},       // modeId -> {runs: int, bestAcc: int, lastAcc: int, wrongIds: [itemId...], ts: ms}
     dailyLog: {},       // "YYYY-MM-DD" -> { q: [ox/mc/cl ids], blurt: ["bl_1#0"], cmp: ["cmp_0"] }
     sound: true, dark: false,
     updatedAt: 0
@@ -3764,6 +4222,7 @@ function loadProfile() {
     if (!p.blurt) p.blurt = {};
     if (!p.blurtEdits) p.blurtEdits = {};
     if (!p.cmp) p.cmp = {};
+    if (!p.kingSort) p.kingSort = {};
     if (!p.dailyLog) p.dailyLog = {};
     if (!p.wrongHist) p.wrongHist = {};
     if (!p.repeatCleared) p.repeatCleared = {};
@@ -4034,6 +4493,25 @@ function mergeProfiles(local, remote) {
         runs: Math.max(a.runs || 0, b.runs || 0),
         srsBox: newer.srsBox !== undefined ? newer.srsBox : (older.srsBox || 0),
         due: newer.due !== undefined ? newer.due : (older.due || 0),
+        ts: Math.max(a.ts || 0, b.ts || 0)
+      };
+    }
+  });
+
+  // Merge King 8·9장 classification drill records
+  const allKS = new Set([...Object.keys(local.kingSort || {}), ...Object.keys(remote.kingSort || {})]);
+  allKS.forEach(id => {
+    const a = local.kingSort && local.kingSort[id];
+    const b = remote.kingSort && remote.kingSort[id];
+    if (a && !b) m.kingSort[id] = a;
+    else if (b && !a) m.kingSort[id] = b;
+    else if (a && b) {
+      const newer = (a.ts || 0) >= (b.ts || 0) ? a : b;
+      m.kingSort[id] = {
+        runs: Math.max(a.runs || 0, b.runs || 0),
+        bestAcc: Math.max(a.bestAcc || 0, b.bestAcc || 0),
+        lastAcc: newer.lastAcc || 0,
+        wrongIds: Array.isArray(newer.wrongIds) ? newer.wrongIds.slice() : [],
         ts: Math.max(a.ts || 0, b.ts || 0)
       };
     }
@@ -4493,6 +4971,7 @@ function findBlurtSheetById(sheetId) {
 }
 
 function renderKingCorner() {
+  renderKingSortHome();
   const listEl = document.getElementById("kingDeckList");
   const metaEl = document.getElementById("kingSummaryMeta");
   const quickBtn = document.getElementById("btnKingQuickStart");
@@ -4840,7 +5319,7 @@ function runRoutineStep2() {
   const rec = profile.blurt && profile.blurt[sheet.id];
   const hasMissed = !!(rec && Array.isArray(rec.missed) && rec.missed.length > 0);
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
@@ -4993,7 +5472,7 @@ function populateSetSelect() {
 
 function goTab(tab) {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.remove("hidden");
@@ -5114,7 +5593,7 @@ function startBusanMock(startIdx = 30) {
   mockState.startedAt = Date.now();
   mockState.submitted = false;
 
-  ["viewHome", "viewPlay", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMockResult", "viewCompare", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
@@ -5356,7 +5835,7 @@ function launchSession(mode, queue) {
   state.timeScore = 0;
   state.timePaused = false;
 
-  ["viewHome", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  ["viewHome", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
   document.getElementById("navTabs").classList.add("hidden");
   document.getElementById("viewPlay").classList.remove("hidden");
 
@@ -5381,6 +5860,7 @@ function stopTimers() {
   stopMockTimer();
   stopBlurtTimer();
   stopBlurtTts();
+  if (typeof stopKingSortTimer === "function") stopKingSortTimer();
 }
 function updateTimerUI() {
   const s = Math.max(0, state.timeLeft);
@@ -5822,7 +6302,7 @@ function refreshCompareHeaderMeta() {
 
 function startCompareMode() {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
   document.getElementById("navTabs").classList.add("hidden");
   document.getElementById("viewCompare").classList.remove("hidden");
   loadCompareTable(state.cmpIdx || 0);
@@ -6149,7 +6629,7 @@ function startBlurtChapterQuiz(kind, limit) {
 }
 function returnToBlurtSheet() {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
@@ -6914,7 +7394,7 @@ document.addEventListener("visibilitychange", () => {
 // === Entry / Exit / Meta ===
 function startBlurtMode() {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
@@ -6941,7 +7421,7 @@ function startBlurtMode() {
 
 function startKingBlurtMode(sheetIdx = 0, startLv = 3, retryOnly = false, focusMode = 3, forceFresh = false) {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
@@ -8525,7 +9005,7 @@ function changeRepeatMin() {
 
 function openRepeatBlurtCard(sheetIdx, cardIdx, deck = "base") {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
@@ -8686,6 +9166,361 @@ function clearStarAll() {
   }
 }
 
+// === 8·9장 전용 분류 게임 엔진 (King Sort Drill) ===
+const kingSortState = {
+  modeId: null,
+  retryMode: false,
+  queue: [],
+  idx: 0,
+  answered: false,
+  okCnt: 0,
+  badCnt: 0,
+  combo: 0,
+  maxCombo: 0,
+  roundWrongs: [],     // [{ item, picked }]
+  roundCorrectIds: [], // [item.id]
+  autoAdvance: true,
+  autoTimer: null,
+  finished: false
+};
+
+function stopKingSortTimer() {
+  if (kingSortState.autoTimer) {
+    clearTimeout(kingSortState.autoTimer);
+    kingSortState.autoTimer = null;
+  }
+}
+
+function getKingSortMode(modeId) {
+  return KING_SORT_DATA.find(m => m.id === modeId) || KING_SORT_DATA[0];
+}
+
+function renderKingSortHome() {
+  const gridEl = document.getElementById("kingSortGrid");
+  const totalBadge = document.getElementById("kingSortTotalBadge");
+  if (!gridEl) return;
+  const totalItems = KING_SORT_DATA.reduce((a, m) => a + m.items.length, 0);
+  const totalWrongs = KING_SORT_DATA.reduce((a, m) => {
+    const rec = profile.kingSort && profile.kingSort[m.id];
+    const validSet = new Set(m.items.map(it => it.id));
+    const wCnt = (rec && Array.isArray(rec.wrongIds)) ? rec.wrongIds.filter(id => validSet.has(id)).length : 0;
+    return a + wCnt;
+  }, 0);
+  if (totalBadge) {
+    totalBadge.textContent = totalWrongs > 0
+      ? `${KING_SORT_DATA.length}개 드릴 · ❌ 오답 ${totalWrongs}개 대기`
+      : `${KING_SORT_DATA.length}개 드릴 · 총 ${totalItems}문항`;
+  }
+  gridEl.innerHTML = KING_SORT_DATA.map(m => {
+    const rec = profile.kingSort && profile.kingSort[m.id];
+    const validSet = new Set(m.items.map(it => it.id));
+    const wrongIds = (rec && Array.isArray(rec.wrongIds)) ? rec.wrongIds.filter(id => validSet.has(id)) : [];
+    const wCnt = wrongIds.length;
+    let statusHtml = `<span class="ks-status-pill">${m.items.length}문항 · 미실시</span>`;
+    if (rec && rec.runs > 0) {
+      if (wCnt === 0) {
+        statusHtml = `<span class="ks-status-pill ok">✅ 100% 정복 (${rec.runs}회)</span>`;
+      } else {
+        statusHtml = `<span class="ks-status-pill bad">최근 ${rec.lastAcc || 0}% · ❌ ${wCnt}개</span>`;
+      }
+    } else if (wCnt > 0) {
+      statusHtml = `<span class="ks-status-pill bad">진행중 · ❌ ${wCnt}개</span>`;
+    }
+    const retryBtn = wCnt > 0
+      ? `<button class="ks-retry-btn" onclick="startKingSort('${m.id}', true)">❌ 틀린 ${wCnt}개만</button>`
+      : "";
+    return `<div class="ks-card${m.wide ? " wide" : ""}">
+      <div>
+        <div class="ks-card-top">
+          <span class="ks-ch-tag${m.boss ? " boss" : ""}">${escapeHtml(m.ch)}</span>
+          ${statusHtml}
+        </div>
+        <div class="ks-card-title" style="margin-top:5px">${escapeHtml(m.title)}</div>
+        <div class="ks-card-desc">${escapeHtml(m.desc)}</div>
+      </div>
+      <div class="ks-card-btns">
+        <button class="ks-go-btn" onclick="startKingSort('${m.id}', false)">⚡ 전체 ${m.items.length}문항 시작 →</button>
+        ${retryBtn}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function startKingSort(modeId, retryOnly = false) {
+  const mode = getKingSortMode(modeId);
+  if (!mode) return;
+  stopTimers();
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById("navTabs").classList.add("hidden");
+  document.getElementById("viewKingSort").classList.remove("hidden");
+
+  let pool = mode.items.slice();
+  if (retryOnly) {
+    const rec = profile.kingSort && profile.kingSort[mode.id];
+    const wrongSet = new Set((rec && Array.isArray(rec.wrongIds)) ? rec.wrongIds : []);
+    const filtered = mode.items.filter(it => wrongSet.has(it.id));
+    if (filtered.length > 0) pool = filtered;
+    else retryOnly = false;
+  }
+
+  kingSortState.modeId = mode.id;
+  kingSortState.retryMode = !!retryOnly;
+  kingSortState.queue = shuffle(pool);
+  kingSortState.idx = 0;
+  kingSortState.answered = false;
+  kingSortState.okCnt = 0;
+  kingSortState.badCnt = 0;
+  kingSortState.combo = 0;
+  kingSortState.maxCombo = 0;
+  kingSortState.roundWrongs = [];
+  kingSortState.roundCorrectIds = [];
+  kingSortState.finished = false;
+
+  document.getElementById("ksPlayArea").classList.remove("hidden");
+  document.getElementById("ksSummaryArea").classList.add("hidden");
+  document.getElementById("ksModeTitle").textContent = `${mode.title} (${mode.ch})`;
+  document.getElementById("ksRetryBadge").classList.toggle("hidden", !kingSortState.retryMode);
+  updateKingSortAutoBtn();
+  renderKingSortQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateKingSortAutoBtn() {
+  const btn = document.getElementById("btnKsAuto");
+  if (!btn) return;
+  btn.textContent = kingSortState.autoAdvance ? "⚡ 자동넘김 ON" : "⏸️ 자동넘김 OFF";
+  btn.classList.toggle("synced", !!kingSortState.autoAdvance);
+}
+
+function toggleKingSortAuto() {
+  kingSortState.autoAdvance = !kingSortState.autoAdvance;
+  updateKingSortAutoBtn();
+  if (!kingSortState.autoAdvance) stopKingSortTimer();
+}
+
+function renderKingSortQuestion() {
+  stopKingSortTimer();
+  const mode = getKingSortMode(kingSortState.modeId);
+  const item = kingSortState.queue[kingSortState.idx];
+  if (!mode || !item) { finishKingSort(); return; }
+
+  kingSortState.answered = false;
+  const total = kingSortState.queue.length;
+  document.getElementById("ksCounter").textContent = `${kingSortState.idx + 1} / ${total}`;
+  document.getElementById("ksWrongPill").textContent = `❌ ${kingSortState.badCnt}`;
+  const comboEl = document.getElementById("ksCombo");
+  if (kingSortState.combo >= 2) {
+    comboEl.textContent = `🔥 ${kingSortState.combo} COMBO`;
+    comboEl.classList.remove("hidden");
+  } else {
+    comboEl.classList.add("hidden");
+  }
+  document.getElementById("ksProgBar").style.width = `${Math.round((kingSortState.idx / total) * 100)}%`;
+
+  document.getElementById("ksPromptHintTag").textContent = mode.hintTag;
+  document.getElementById("ksStarBadge").classList.toggle("hidden", !item.star);
+  document.getElementById("ksPromptText").textContent = item.q;
+
+  const choicesEl = document.getElementById("ksChoices");
+  choicesEl.className = "ks-choices" + (mode.cols === 3 ? " cols-3" : "") + (mode.largeBtns ? " cols-2-lg" : "");
+  choicesEl.innerHTML = mode.categories.map((cat, ci) =>
+    `<button class="ks-choice-btn" data-idx="${ci}" onclick="pickKingSort(${ci})"><span class="ks-choice-num">${ci + 1}</span><span>${escapeHtml(cat)}</span></button>`
+  ).join("");
+
+  document.getElementById("ksFeedback").classList.add("hidden");
+  document.getElementById("btnKsNext").classList.add("hidden");
+  const kbd = document.getElementById("ksKbdHint");
+  if (kbd) kbd.textContent = `PC 단축키: 숫자키 1~${mode.categories.length} 선택 · Enter / Space 다음 문제 · Esc 나가기`;
+}
+
+function pickKingSort(choiceIdx) {
+  if (kingSortState.answered || kingSortState.finished) return;
+  const mode = getKingSortMode(kingSortState.modeId);
+  const item = kingSortState.queue[kingSortState.idx];
+  if (!mode || !item || choiceIdx < 0 || choiceIdx >= mode.categories.length) return;
+
+  kingSortState.answered = true;
+  const isOk = choiceIdx === item.ans;
+
+  if (isOk) {
+    kingSortState.okCnt++;
+    kingSortState.combo++;
+    if (kingSortState.combo > kingSortState.maxCombo) kingSortState.maxCombo = kingSortState.combo;
+    kingSortState.roundCorrectIds.push(item.id);
+    playSfx("ok", kingSortState.combo);
+  } else {
+    kingSortState.badCnt++;
+    kingSortState.combo = 0;
+    kingSortState.roundWrongs.push({ item, picked: choiceIdx });
+    playSfx("bad");
+  }
+
+  document.getElementById("ksWrongPill").textContent = `❌ ${kingSortState.badCnt}`;
+  const comboEl = document.getElementById("ksCombo");
+  if (kingSortState.combo >= 2) {
+    comboEl.textContent = `🔥 ${kingSortState.combo} COMBO`;
+    comboEl.classList.remove("hidden");
+  } else {
+    comboEl.classList.add("hidden");
+  }
+
+  const btns = document.querySelectorAll("#ksChoices .ks-choice-btn");
+  btns.forEach(btn => {
+    const idx = parseInt(btn.dataset.idx, 10);
+    btn.disabled = true;
+    if (idx === item.ans) btn.classList.add("ok");
+    else if (idx === choiceIdx && !isOk) btn.classList.add("bad");
+    else btn.classList.add("dim");
+  });
+
+  const fb = document.getElementById("ksFeedback");
+  fb.className = "ks-fb " + (isOk ? "ok" : "bad");
+  fb.classList.remove("hidden");
+  const ansLabel = mode.categories[item.ans];
+  document.getElementById("ksFbTitle").textContent = isOk
+    ? `✅ 정답! 「${ansLabel}」`
+    : `❌ 오답! 정답은 「${ansLabel}」`;
+  document.getElementById("ksFbRef").textContent = item.ref || mode.ch;
+  document.getElementById("ksFbBody").textContent = item.tip || "";
+
+  const nextBtn = document.getElementById("btnKsNext");
+  const isLast = kingSortState.idx + 1 >= kingSortState.queue.length;
+  nextBtn.textContent = isLast
+    ? "결과 확인하기 → (Enter)"
+    : (isOk && kingSortState.autoAdvance ? "다음 문제 → (자동 넘김 중 · Enter)" : "확인 · 다음 문제 → (Enter)");
+  nextBtn.classList.remove("hidden");
+
+  // Correct picks auto-advance smoothly when ON; wrong picks ALWAYS pause so user reads the exact trap!
+  if (isOk && kingSortState.autoAdvance) {
+    stopKingSortTimer();
+    kingSortState.autoTimer = setTimeout(() => {
+      if (!kingSortState.finished && kingSortState.answered) nextKingSort();
+    }, 680);
+  }
+}
+
+function nextKingSort() {
+  stopKingSortTimer();
+  if (kingSortState.finished) return;
+  kingSortState.idx++;
+  if (kingSortState.idx >= kingSortState.queue.length) finishKingSort();
+  else renderKingSortQuestion();
+}
+
+function finishKingSort() {
+  stopKingSortTimer();
+  kingSortState.finished = true;
+  const mode = getKingSortMode(kingSortState.modeId);
+  if (!mode) return;
+
+  const total = kingSortState.queue.length;
+  const acc = total > 0 ? Math.round((kingSortState.okCnt / total) * 100) : 0;
+
+  // Persist stats & wrongIds to profile.kingSort
+  if (!profile.kingSort) profile.kingSort = {};
+  const prev = profile.kingSort[mode.id] || { runs: 0, bestAcc: 0, lastAcc: 0, wrongIds: [], ts: 0 };
+  const validSet = new Set(mode.items.map(it => it.id));
+  const roundWrongIds = kingSortState.roundWrongs.map(w => w.item.id);
+  let nextWrongIds;
+  if (kingSortState.retryMode) {
+    const stillWrong = new Set((prev.wrongIds || []).filter(id => validSet.has(id)));
+    kingSortState.roundCorrectIds.forEach(id => stillWrong.delete(id));
+    roundWrongIds.forEach(id => stillWrong.add(id));
+    nextWrongIds = Array.from(stillWrong);
+  } else {
+    nextWrongIds = Array.from(new Set(roundWrongIds));
+  }
+  profile.kingSort[mode.id] = {
+    runs: (prev.runs || 0) + 1,
+    bestAcc: Math.max(prev.bestAcc || 0, acc),
+    lastAcc: acc,
+    wrongIds: nextWrongIds,
+    ts: Date.now()
+  };
+  saveProfile(true);
+
+  document.getElementById("ksProgBar").style.width = "100%";
+  document.getElementById("ksPlayArea").classList.add("hidden");
+  document.getElementById("ksSummaryArea").classList.remove("hidden");
+
+  const missCnt = kingSortState.roundWrongs.length;
+  document.getElementById("ksSumEmoji").textContent = missCnt === 0 ? "🏆" : (acc >= 80 ? "🔥" : "💪");
+  document.getElementById("ksSumModeLabel").textContent = kingSortState.retryMode
+    ? `${mode.title} · 틀린 문제 복습 완료`
+    : `${mode.title} · 라운드 완료`;
+  document.getElementById("ksSumScore").textContent = `${acc}%`;
+  document.getElementById("ksSumOk").textContent = kingSortState.okCnt;
+  document.getElementById("ksSumBad").textContent = missCnt;
+  document.getElementById("ksSumMaxCombo").textContent = kingSortState.maxCombo;
+
+  const subEl = document.getElementById("ksSumSub");
+  const retryBtn = document.getElementById("btnKsRetryWrongs");
+  const missCard = document.getElementById("ksSumMissCard");
+  const missList = document.getElementById("ksSumMissList");
+
+  if (missCnt === 0) {
+    subEl.textContent = nextWrongIds.length === 0
+      ? "🎉 노미스 100% 완주! 이 분류 드릴 오답 0개 정복!"
+      : `🎉 이번 복습 노미스! (남은 누적 오답 ${nextWrongIds.length}개)`;
+    retryBtn.classList.toggle("hidden", nextWrongIds.length === 0);
+    if (nextWrongIds.length > 0) {
+      retryBtn.textContent = `🔥 남은 누적 오답 ${nextWrongIds.length}문제 계속 풀기! →`;
+    }
+    missCard.classList.add("hidden");
+    playSfx("win");
+    burstConfetti();
+  } else {
+    subEl.textContent = `방금 틀린 ${missCnt}개만 바로 다시 돌려 0개로 만들어 보세요!`;
+    retryBtn.textContent = `🔥 방금 틀린 ${missCnt}문제만 바로 다시 풀기! →`;
+    retryBtn.classList.remove("hidden");
+    missCard.classList.remove("hidden");
+    missList.innerHTML = kingSortState.roundWrongs.map(w => `
+      <div class="ks-miss-item">
+        <div class="ks-miss-q">${escapeHtml(w.item.q)}</div>
+        <div class="ks-miss-ans">
+          <span style="color:var(--bad)">내 선택: ${escapeHtml(mode.categories[w.picked])}</span>
+          <span style="color:var(--ok)">→ 정답: ${escapeHtml(mode.categories[w.item.ans])}</span>
+          <span class="ks-fb-ref">${escapeHtml(w.item.ref || "")}</span>
+        </div>
+        ${w.item.tip ? `<div class="ks-miss-tip">💡 ${escapeHtml(w.item.tip)}</div>` : ""}
+      </div>
+    `).join("");
+  }
+}
+
+function retryKingSortWrongs() {
+  if (!kingSortState.modeId) return;
+  startKingSort(kingSortState.modeId, true);
+}
+
+function restartKingSortAll() {
+  if (!kingSortState.modeId) return;
+  startKingSort(kingSortState.modeId, false);
+}
+
+function quitKingSort() {
+  stopKingSortTimer();
+  // If user exits mid-round after missing items, persist those misses into wrongIds without losing prior progress
+  if (!kingSortState.finished && kingSortState.modeId && kingSortState.roundWrongs.length > 0) {
+    const mode = getKingSortMode(kingSortState.modeId);
+    if (mode) {
+      if (!profile.kingSort) profile.kingSort = {};
+      const prev = profile.kingSort[mode.id] || { runs: 0, bestAcc: 0, lastAcc: 0, wrongIds: [], ts: 0 };
+      const merged = new Set(prev.wrongIds || []);
+      kingSortState.roundWrongs.forEach(w => merged.add(w.item.id));
+      profile.kingSort[mode.id] = Object.assign({}, prev, {
+        wrongIds: Array.from(merged),
+        ts: Date.now()
+      });
+      saveProfile(true);
+    }
+  }
+  goTab("home");
+  setHomeTab("king");
+}
+
 // === Keyboard Shortcuts for PC ===
 document.addEventListener("keydown", e => {
   if (!document.getElementById("blurtEditModal").classList.contains("hidden")) {
@@ -8694,6 +9529,31 @@ document.addEventListener("keydown", e => {
   }
   if (!document.getElementById("syncModal").classList.contains("hidden")) {
     if (e.key === "Escape") closeSyncModal();
+    return;
+  }
+  if (!document.getElementById("viewKingSort").classList.contains("hidden")) {
+    if (e.key === "Escape") { e.preventDefault(); quitKingSort(); return; }
+    if (kingSortState.finished) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (!document.getElementById("btnKsRetryWrongs").classList.contains("hidden")) retryKingSortWrongs();
+        else restartKingSortAll();
+      }
+      return;
+    }
+    if (!kingSortState.answered) {
+      if (/^[1-9]$/.test(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        const mode = getKingSortMode(kingSortState.modeId);
+        if (mode && idx < mode.categories.length) {
+          e.preventDefault();
+          pickKingSort(idx);
+        }
+      }
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      nextKingSort();
+    }
     return;
   }
   if (!document.getElementById("viewMock").classList.contains("hidden")) {
