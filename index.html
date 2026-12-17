@@ -6029,7 +6029,7 @@ function toChoseongHint(str) {
     const code = ch.charCodeAt(0);
     if (code >= 0xAC00 && code <= 0xD7A3) {
       out += CHO_TABLE[Math.floor((code - 0xAC00) / 588)];
-    } else if (code >= 48 && code <= 57) {
+    } else if ((code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122)) {
       out += "□";
     } else {
       out += ch;
@@ -7853,6 +7853,7 @@ function tapBlurtChip(itemIdx, poolIdx) {
 function isNoHintBlank(s) {
   const txt = String(s || "");
   if (/[0-9]/.test(txt)) return true;
+  if (/[A-Za-z]/.test(txt) && !/[가-힣]/.test(txt)) return true;
   if (/(대통령|국토교통부|국토부령|경고|만원|천만|억원|백만)/.test(txt)) return true;
   return false;
 }
