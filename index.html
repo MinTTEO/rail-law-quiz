@@ -108,16 +108,17 @@ body {
 
 /* Nav Tabs */
 .nav-tabs {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 14px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px;
 }
 .nav-tab {
   border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-  border-radius: 13px; padding: 10px 6px; font-size: 12.8px; font-weight: 800;
+  border-radius: 13px; padding: 10px 4px; font-size: 12.2px; font-weight: 800;
   cursor: pointer; text-align: center; transition: all 0.15s; white-space: nowrap;
 }
 @media (max-width: 560px) {
   .nav-tabs { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .nav-tab { font-size: 12.6px; padding: 9px 6px; }
+  .nav-tab { font-size: 12.4px; padding: 9px 6px; }
+  .nav-tab[data-tab="home"] { grid-column: 1 / -1; }
 }
 .nav-tab.active {
   background: var(--accent); color: #fff; border-color: var(--accent);
@@ -1334,6 +1335,70 @@ body.dark .bedit-pbox:hover { background: var(--bad-bg); color: var(--bad); bord
 .bedit-actions .primary-btn { flex: 1 1 160px; margin-bottom: 0; }
 .bedit-actions .secondary-btn { flex: 0 1 auto; }
 
+/* Hard Chapters (💦 힘들었던 챕터 — 3단계 초성 통과 시도 기록) */
+.hard-summary-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 11px 0 12px;
+}
+.hard-view-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 6px;
+}
+.hard-vtab {
+  border: 1.5px solid var(--border); background: var(--surface2); color: var(--muted);
+  border-radius: 11px; padding: 9px 8px; font-family: inherit; font-size: 12.4px; font-weight: 900;
+  cursor: pointer; transition: all 0.12s;
+}
+.hard-vtab.active {
+  background: linear-gradient(135deg, #EA580C, #C2410C); color: #fff; border-color: transparent;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
+}
+.hard-chap-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-left: 5px solid #EA580C;
+  border-radius: 15px; padding: 14px 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.hard-chap-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;
+}
+.hard-chap-title {
+  font-size: 14.5px; font-weight: 900; color: var(--text); margin: 5px 0 4px; word-break: keep-all;
+}
+.hard-chap-meta {
+  display: flex; gap: 8px; flex-wrap: wrap; font-size: 11.8px; font-weight: 800; color: var(--muted);
+  margin-bottom: 8px;
+}
+.hard-bar-track {
+  height: 7px; border-radius: 99px; background: var(--surface2); overflow: hidden;
+  border: 1px solid var(--border); margin-bottom: 10px;
+}
+.hard-bar-fill {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, #F59E0B, #EA580C, #DC2626);
+}
+.hard-card-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+.hard-card-row {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 11px;
+  padding: 9px 11px; display: flex; justify-content: space-between; align-items: center;
+  gap: 8px; flex-wrap: wrap;
+}
+.hard-card-left { flex: 1 1 220px; min-width: 0; }
+.hard-card-k {
+  font-size: 12.7px; font-weight: 800; color: var(--text); line-height: 1.4; word-break: keep-all;
+}
+.hard-card-sub {
+  font-size: 11.2px; font-weight: 700; color: var(--muted); margin-top: 3px;
+  display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+}
+.hard-att-pill {
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 99px;
+  font-size: 11.2px; font-weight: 900; white-space: nowrap;
+}
+.hard-att-pill.mid { background: #FEF3C7; color: #B45309; border: 1px solid #F59E0B; }
+.hard-att-pill.high { background: #FFEDD5; color: #C2410C; border: 1px solid #FB923C; }
+.hard-att-pill.max { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad); }
+.hard-att-pill.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+body.dark .hard-att-pill.mid { background: rgba(245,158,11,0.2); color: #FCD34D; border-color: rgba(245,158,11,0.45); }
+body.dark .hard-att-pill.high { background: rgba(234,88,12,0.24); color: #FDBA74; border-color: rgba(251,146,60,0.45); }
+.hard-card-actions { display: flex; gap: 5px; flex-shrink: 0; align-items: center; }
+
 .kbd-hint {
   text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 10px; font-weight: 600;
 }
@@ -1347,7 +1412,71 @@ body.dark .bedit-pbox:hover { background: var(--bad-bg); color: var(--bad); bord
   .mastery-grid { grid-template-columns: 1fr; }
   .home-tab-btn { font-size: 11.4px; padding: 8px 2px; }
   .q-text { font-size: 16px; }
-  .kbd-hint { display: none; }
+  /* Hard Chapters (💦 힘들었던 챕터 — 3단계 초성 통과 시도 기록) */
+.hard-summary-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 11px 0 12px;
+}
+.hard-view-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 6px;
+}
+.hard-vtab {
+  border: 1.5px solid var(--border); background: var(--surface2); color: var(--muted);
+  border-radius: 11px; padding: 9px 8px; font-family: inherit; font-size: 12.4px; font-weight: 900;
+  cursor: pointer; transition: all 0.12s;
+}
+.hard-vtab.active {
+  background: linear-gradient(135deg, #EA580C, #C2410C); color: #fff; border-color: transparent;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
+}
+.hard-chap-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-left: 5px solid #EA580C;
+  border-radius: 15px; padding: 14px 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.hard-chap-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;
+}
+.hard-chap-title {
+  font-size: 14.5px; font-weight: 900; color: var(--text); margin: 5px 0 4px; word-break: keep-all;
+}
+.hard-chap-meta {
+  display: flex; gap: 8px; flex-wrap: wrap; font-size: 11.8px; font-weight: 800; color: var(--muted);
+  margin-bottom: 8px;
+}
+.hard-bar-track {
+  height: 7px; border-radius: 99px; background: var(--surface2); overflow: hidden;
+  border: 1px solid var(--border); margin-bottom: 10px;
+}
+.hard-bar-fill {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, #F59E0B, #EA580C, #DC2626);
+}
+.hard-card-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+.hard-card-row {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 11px;
+  padding: 9px 11px; display: flex; justify-content: space-between; align-items: center;
+  gap: 8px; flex-wrap: wrap;
+}
+.hard-card-left { flex: 1 1 220px; min-width: 0; }
+.hard-card-k {
+  font-size: 12.7px; font-weight: 800; color: var(--text); line-height: 1.4; word-break: keep-all;
+}
+.hard-card-sub {
+  font-size: 11.2px; font-weight: 700; color: var(--muted); margin-top: 3px;
+  display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+}
+.hard-att-pill {
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 99px;
+  font-size: 11.2px; font-weight: 900; white-space: nowrap;
+}
+.hard-att-pill.mid { background: #FEF3C7; color: #B45309; border: 1px solid #F59E0B; }
+.hard-att-pill.high { background: #FFEDD5; color: #C2410C; border: 1px solid #FB923C; }
+.hard-att-pill.max { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad); }
+.hard-att-pill.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+body.dark .hard-att-pill.mid { background: rgba(245,158,11,0.2); color: #FCD34D; border-color: rgba(245,158,11,0.45); }
+body.dark .hard-att-pill.high { background: rgba(234,88,12,0.24); color: #FDBA74; border-color: rgba(251,146,60,0.45); }
+.hard-card-actions { display: flex; gap: 5px; flex-shrink: 0; align-items: center; }
+
+.kbd-hint { display: none; }
 }
 </style>
 </head>
@@ -1375,6 +1504,7 @@ body.dark .bedit-pbox:hover { background: var(--bad-bg); color: var(--bad); bord
     <button class="nav-tab active" data-tab="home" onclick="goTab('home')">🎮 게임 시작</button>
     <button class="nav-tab" data-tab="wrong" onclick="goTab('wrong')">🚨 오답노트<span class="badge-cnt" id="wrongBadge">0</span></button>
     <button class="nav-tab" data-tab="repeat" onclick="goTab('repeat')">🔁 상습오답<span class="badge-cnt" id="repeatBadge" style="background:#BE123C">0</span></button>
+    <button class="nav-tab" data-tab="hard" onclick="goTab('hard')">💦 힘든 챕터<span class="badge-cnt" id="hardBadge" style="background:#EA580C">0</span></button>
     <button class="nav-tab" data-tab="star" onclick="goTab('star')">⭐ 별표함<span class="badge-cnt" id="starBadge" style="background:var(--gold)">0</span></button>
   </div>
 
@@ -1630,6 +1760,7 @@ body.dark .bedit-pbox:hover { background: var(--bad-bg); color: var(--bad); bord
         <div class="king-cta-row">
           <button class="king-cta-btn" id="btnKingQuickStart" onclick="startKingBlurtMode(0, 3, false, 3)">🟡 바로 3단계 무한반복 (3개씩 집중) →</button>
           <button class="king-cta-btn ghost" id="btnKingQuickAll" onclick="startKingBlurtMode(0, 3, false, 0)">📋 전체 카드 한눈에 3단계</button>
+          <button class="king-cta-btn ghost" id="btnKingHardJump" onclick="goTab('hard')">💦 힘들었던 챕터 (0)</button>
         </div>
       </div>
 
@@ -2094,6 +2225,42 @@ body.dark .bedit-pbox:hover { background: var(--bad-bg); color: var(--bad); bord
       <button class="primary-btn" id="btnStartRepeat" style="background:linear-gradient(135deg,#BE123C,#9F1239)" onclick="startRepeatDrill()">🔥 상습오답 퀴즈 집중 격파전 시작!</button>
     </div>
     <div id="repeatListArea"></div>
+  </div>
+
+  <!-- HARD CHAPTERS (💦 힘들었던 챕터 — 3단계 초성 통과 시도 기록) VIEW -->
+  <div id="viewHard" class="hidden">
+    <div class="card" style="border-color:rgba(234,88,12,0.35)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+        <div>
+          <div style="font-size:16px;font-weight:900">💦 힘들었던 챕터 (<span id="hardTotalCnt">0</span>개 번호 · <span id="hardChapCnt">0</span>개 챕터)</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">3단계 초성맞추기에서 <b id="hardMinLbl">2</b>번 이상 만에 통과한 번호와 챕터가 자동 기록됩니다! 다시 도전해 <b>1번 만에 통과</b>하면 자동 정복!</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <select id="hardMinSelect" style="flex:0 0 auto;min-width:96px;padding:6px 8px;font-size:12px" onchange="changeHardMin()" title="힘들었던 번호 기준 (통과까지 걸린 횟수)">
+            <option value="2">2번↑ (추천)</option>
+            <option value="3">3번↑</option>
+            <option value="4">4번↑</option>
+          </select>
+          <select id="hardScopeSelect" style="flex:0 0 auto;min-width:118px;padding:6px 8px;font-size:12px" onchange="changeHardScope()" title="표시 범위">
+            <option value="active">현재 힘든 번호만</option>
+            <option value="history">역대 힘들었던 전체</option>
+          </select>
+          <button class="icon-btn" onclick="clearHardAll()" style="color:var(--bad)">🗑️ 기록 초기화</button>
+        </div>
+      </div>
+
+      <div class="hard-summary-grid">
+        <div class="stat-pill"><b id="hardStCards">0</b><span>힘든 번호 수</span></div>
+        <div class="stat-pill"><b id="hardStAvg">0회</b><span>평균 통과 시도</span></div>
+        <div class="stat-pill"><b id="hardStMax">0회</b><span>최다 통과 시도</span></div>
+      </div>
+
+      <div class="hard-view-tabs">
+        <button class="hard-vtab active" id="btnHardViewChap" onclick="setHardViewMode('chapter')">📁 챕터별 묶어보기 (추천)</button>
+        <button class="hard-vtab" id="btnHardViewCard" onclick="setHardViewMode('card')">🔥 가장 힘들었던 번호 TOP</button>
+      </div>
+    </div>
+    <div id="hardListArea"></div>
   </div>
 
   <!-- STARRED VIEW -->
@@ -4393,6 +4560,8 @@ function defaultProfile() {
     blurtEdits: {},     // "sheetId#idx" -> {k, vt, hook, trap, ts} or {deleted: true, ts}
     cmp: {},            // cmpId -> {pct: int, best: int, runs: int, srsBox: 1..5, due: ms, ts: ms}
     kingSort: {},       // modeId -> {runs: int, bestAcc: int, lastAcc: int, wrongIds: [itemId...], ts: ms}
+    lv3Stats: {},       // "sheetId#cardIdx" -> {lastAttempts, maxAttempts, totalPasses, totalRetries, lastMissBlanks, clearedAt, ts}
+    hardMin: 2,         // threshold for 힘들었던 챕터 (2 | 3 | 4회 이상만에 통과)
     dailyLog: {},       // "YYYY-MM-DD" -> { q: [ox/mc/cl ids], blurt: ["bl_1#0"], cmp: ["cmp_0"] }
     sound: true, dark: false,
     updatedAt: 0
@@ -4410,6 +4579,8 @@ function loadProfile() {
     if (!p.blurtEdits) p.blurtEdits = {};
     if (!p.cmp) p.cmp = {};
     if (!p.kingSort) p.kingSort = {};
+    if (!p.lv3Stats) p.lv3Stats = {};
+    if (![2, 3, 4].includes(p.hardMin)) p.hardMin = 2;
     if (!p.dailyLog) p.dailyLog = {};
     if (!p.wrongHist) p.wrongHist = {};
     if (!p.repeatCleared) p.repeatCleared = {};
@@ -4704,6 +4875,28 @@ function mergeProfiles(local, remote) {
     }
   });
 
+  // Merge Lv.3 초성 통과 시도 기록 (힘들었던 챕터)
+  m.hardMin = [2, 3, 4].includes(local.hardMin) ? local.hardMin : ([2, 3, 4].includes(remote.hardMin) ? remote.hardMin : 2);
+  const allLv3 = new Set([...Object.keys(local.lv3Stats || {}), ...Object.keys(remote.lv3Stats || {})]);
+  allLv3.forEach(id => {
+    const a = local.lv3Stats && local.lv3Stats[id];
+    const b = remote.lv3Stats && remote.lv3Stats[id];
+    if (a && !b) m.lv3Stats[id] = a;
+    else if (b && !a) m.lv3Stats[id] = b;
+    else if (a && b) {
+      const newer = (a.ts || 0) >= (b.ts || 0) ? a : b;
+      m.lv3Stats[id] = {
+        lastAttempts: newer.lastAttempts || 1,
+        maxAttempts: Math.max(a.maxAttempts || 1, b.maxAttempts || 1),
+        totalPasses: Math.max(a.totalPasses || 0, b.totalPasses || 0),
+        totalRetries: Math.max(a.totalRetries || 0, b.totalRetries || 0),
+        lastMissBlanks: newer.lastMissBlanks || 0,
+        clearedAt: Math.max(a.clearedAt || 0, b.clearedAt || 0),
+        ts: Math.max(a.ts || 0, b.ts || 0)
+      };
+    }
+  });
+
   // Merge dailyLog (union per date, keep recent 14 days)
   const allDays = Array.from(new Set([...Object.keys(local.dailyLog || {}), ...Object.keys(remote.dailyLog || {})])).sort().slice(-14);
   allDays.forEach(day => {
@@ -4862,6 +5055,7 @@ async function syncNow(showMessage = false) {
       updateDashboard();
       if (!document.getElementById("viewWrong").classList.contains("hidden")) renderReviewList("wrong");
       if (!document.getElementById("viewRepeat").classList.contains("hidden")) renderReviewList("repeat");
+      if (!document.getElementById("viewHard").classList.contains("hidden")) renderHardChaptersView();
       if (!document.getElementById("viewStar").classList.contains("hidden")) renderReviewList("star");
       if (!document.getElementById("viewBlurt").classList.contains("hidden")) { refreshBlurtHeaderMeta(); renderBlurtBody(); }
     }
@@ -5073,6 +5267,11 @@ function updateDashboard() {
 
   document.getElementById("wrongBadge").textContent = Object.keys(profile.wrongs).length;
   document.getElementById("repeatBadge").textContent = getRepeatWrongIds().length;
+  const hardActiveCnt = getHardLv3Entries("active").length;
+  const hardBadgeEl = document.getElementById("hardBadge");
+  if (hardBadgeEl) hardBadgeEl.textContent = hardActiveCnt;
+  const kingHardBtn = document.getElementById("btnKingHardJump");
+  if (kingHardBtn) kingHardBtn.textContent = hardActiveCnt > 0 ? `💦 힘들었던 챕터 (${hardActiveCnt})` : "💦 힘들었던 챕터";
   document.getElementById("starBadge").textContent = Object.keys(profile.stars).length;
 
   // SRS & Mastery
@@ -5503,6 +5702,7 @@ function startDailyBlurtReview(dateKey, sheetId, offsetDays) {
     startKingBlurtMode(found.sIdx, offsetDays === 0 ? 3 : 4, false, blurtState.focusMode || 3);
   } else {
     blurtState.deck = "base";
+  blurtState.hardReviewMode = false;
     blurtState.idx = found.sIdx;
     startBlurtMode();
   }
@@ -5547,12 +5747,13 @@ function runRoutineStep2() {
   const rec = profile.blurt && profile.blurt[sheet.id];
   const hasMissed = !!(rec && Array.isArray(rec.missed) && rec.missed.length > 0);
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
   document.getElementById("viewBlurt").classList.remove("hidden");
   blurtState.deck = "base";
+  blurtState.hardReviewMode = false;
   loadBlurtSheet(nextIdx, hasMissed, false);
 }
 
@@ -5700,7 +5901,7 @@ function populateSetSelect() {
 
 function goTab(tab) {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.remove("hidden");
@@ -5715,6 +5916,9 @@ function goTab(tab) {
   } else if (tab === "repeat") {
     document.getElementById("viewRepeat").classList.remove("hidden");
     renderReviewList("repeat");
+  } else if (tab === "hard") {
+    document.getElementById("viewHard").classList.remove("hidden");
+    renderHardChaptersView();
   } else if (tab === "star") {
     document.getElementById("viewStar").classList.remove("hidden");
     renderReviewList("star");
@@ -5821,7 +6025,7 @@ function startBusanMock(startIdx = 30) {
   mockState.startedAt = Date.now();
   mockState.submitted = false;
 
-  ["viewHome", "viewPlay", "viewMockResult", "viewCompare", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMockResult", "viewCompare", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
@@ -6063,7 +6267,7 @@ function launchSession(mode, queue) {
   state.timeScore = 0;
   state.timePaused = false;
 
-  ["viewHome", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  ["viewHome", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
   document.getElementById("navTabs").classList.add("hidden");
   document.getElementById("viewPlay").classList.remove("hidden");
 
@@ -6530,7 +6734,7 @@ function refreshCompareHeaderMeta() {
 
 function startCompareMode() {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewBlurt", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => document.getElementById(id).classList.add("hidden"));
   document.getElementById("navTabs").classList.add("hidden");
   document.getElementById("viewCompare").classList.remove("hidden");
   loadCompareTable(state.cmpIdx || 0);
@@ -6857,7 +7061,7 @@ function startBlurtChapterQuiz(kind, limit) {
 }
 function returnToBlurtSheet() {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
@@ -6881,6 +7085,9 @@ const blurtState = {
   typeMode: true,     // Library silent typing mode for Lv.3 & Lv.4 (default ON)
   masteryMode: true,  // Lv.3 auto-retry per-card mastery ladder (1/3 -> 2/3 -> 3/3 -> done/wait)
   cardFade: {},       // itemIdx -> 1 | 2 | 3 | 4(mastered waiting)
+  cardRetries: {},    // itemIdx -> failed try count in Lv.3 before passing 3/3
+  cardMissBlanks: {}, // itemIdx -> cumulative missed blanks across Lv.3 tries
+  cardPassAttempts: {}, // itemIdx -> final attempts (1 + retries) when passed in this session
   masteryMsg: "",     // Transient banner feedback on retry / level-up / chunk mastery
   masteryTimer: null, // Pending auto-transition timer
   pendingAdvance: null, // { itemIdx, run } waiting for user Enter / click after finishing a card
@@ -6891,6 +7098,7 @@ const blurtState = {
   hookPeek: {},       // itemIdx -> true (1-item peek when global OFF)
   scratchOpen: false,
   retryOnly: false,
+  hardReviewMode: false,
   activeIndices: [],
   openToks: {},       // "itemIdx_tokIdx" -> true (cellophane peeled open)
   chipGames: {},      // itemIdx -> { pool:[{text,ok}], pickedOk:Set, pickedBad:Set, done:bool }
@@ -7455,6 +7663,9 @@ function hasMeaningfulBlurtWip() {
 function buildBlurtWipSnapshot() {
   const grades = Object.assign({}, blurtState.grades);
   const cardFade = Object.assign({}, blurtState.cardFade);
+  const cardRetries = Object.assign({}, blurtState.cardRetries);
+  const cardMissBlanks = Object.assign({}, blurtState.cardMissBlanks);
+  const cardPassAttempts = Object.assign({}, blurtState.cardPassAttempts);
   const openToks = Object.assign({}, blurtState.openToks);
   const missedToks = Object.assign({}, blurtState.missedToks);
   const typedMisses = Object.assign({}, blurtState.typedMisses);
@@ -7476,6 +7687,9 @@ function buildBlurtWipSnapshot() {
       fadeLevel = lv === 4 ? 2 : 1;
       fadePhase = 0;
       Object.keys(cardFade).forEach(k => delete cardFade[k]);
+      Object.keys(cardRetries).forEach(k => delete cardRetries[k]);
+      Object.keys(cardMissBlanks).forEach(k => delete cardMissBlanks[k]);
+      Object.keys(cardPassAttempts).forEach(k => delete cardPassAttempts[k]);
       Object.keys(openToks).forEach(k => delete openToks[k]);
       Object.keys(missedToks).forEach(k => delete missedToks[k]);
       Object.keys(typedMisses).forEach(k => delete typedMisses[k]);
@@ -7505,6 +7719,9 @@ function buildBlurtWipSnapshot() {
     activeIndices: blurtState.activeIndices.slice(),
     grades,
     cardFade,
+    cardRetries,
+    cardMissBlanks,
+    cardPassAttempts,
     openToks,
     missedToks,
     typedMisses,
@@ -7515,6 +7732,7 @@ function buildBlurtWipSnapshot() {
 }
 
 function saveBlurtWip(triggerCloud = false, showToast = false, forceSave = false) {
+  if (blurtState.hardReviewMode && !forceSave) return false;
   const deck = getActiveBlurtDeck();
   const sheet = deck[blurtState.idx];
   if (!sheet || blurtState.loadedSheetId !== sheet.id) return false;
@@ -7622,12 +7840,13 @@ document.addEventListener("visibilitychange", () => {
 // === Entry / Exit / Meta ===
 function startBlurtMode() {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
   document.getElementById("viewBlurt").classList.remove("hidden");
   blurtState.deck = "base";
+  blurtState.hardReviewMode = false;
   // Prefer the most recently mid-saved base sheet (matching law filter if set)
   let bestWipIdx = -1, bestWipTs = -1;
   BLURT_DATA.forEach((s, i) => {
@@ -7649,12 +7868,13 @@ function startBlurtMode() {
 
 function startKingBlurtMode(sheetIdx = 0, startLv = 3, retryOnly = false, focusMode = 3, forceFresh = false) {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
   document.getElementById("viewBlurt").classList.remove("hidden");
   blurtState.deck = "king";
+  blurtState.hardReviewMode = false;
   blurtState.focusMode = focusMode;
   blurtState.typeMode = true;
   blurtState.masteryMode = true;
@@ -7674,16 +7894,22 @@ function startKingBlurtMode(sheetIdx = 0, startLv = 3, retryOnly = false, focusM
 
 function quitBlurtMode() {
   const wasKing = blurtState.deck === "king";
-  if (blurtState.loadedSheetId && !blurtState.savedThisRound && (blurtState.wipDirty || hasMeaningfulBlurtWip())) {
+  const wasHard = !!blurtState.hardReviewMode;
+  if (!wasHard && blurtState.loadedSheetId && !blurtState.savedThisRound && (blurtState.wipDirty || hasMeaningfulBlurtWip())) {
     saveBlurtWip(true, false, false);
   } else {
     flushBlurtScratch(true);
   }
   blurtState.loadedSheetId = null;
+  blurtState.hardReviewMode = false;
   stopBlurtTimer();
   stopBlurtTts();
-  goTab("home");
-  if (wasKing) setHomeTab("king");
+  if (wasHard) {
+    goTab("hard");
+  } else {
+    goTab("home");
+    if (wasKing) setHomeTab("king");
+  }
 }
 
 function populateBlurtSelect() {
@@ -7810,6 +8036,9 @@ function loadBlurtSheet(idx, retryOnly = false, keepLevel = false, forceFresh = 
     blurtState.focusPos = Math.max(0, Math.min(savedWip.focusPos || 0, Math.max(0, blurtState.activeIndices.length - 1)));
     blurtState.grades = Object.assign({}, savedWip.grades || {});
     blurtState.cardFade = Object.assign({}, savedWip.cardFade || {});
+    blurtState.cardRetries = Object.assign({}, savedWip.cardRetries || {});
+    blurtState.cardMissBlanks = Object.assign({}, savedWip.cardMissBlanks || {});
+    blurtState.cardPassAttempts = Object.assign({}, savedWip.cardPassAttempts || {});
     blurtState.openToks = Object.assign({}, savedWip.openToks || {});
     blurtState.missedToks = Object.assign({}, savedWip.missedToks || {});
     blurtState.typedMisses = Object.assign({}, savedWip.typedMisses || {});
@@ -7891,6 +8120,9 @@ function resetBlurtLevelState(preserveProgress) {
   blurtState.typedMisses = {};
   blurtState.missedToks = {};
   blurtState.cardFade = {};
+  blurtState.cardRetries = {};
+  blurtState.cardMissBlanks = {};
+  blurtState.cardPassAttempts = {};
   blurtState.lastFocusedCard = -1;
   blurtState.savedThisRound = false;
   document.getElementById("blurtFeedback").className = "feedback";
@@ -8113,8 +8345,11 @@ function checkMasteryChunkProgression(finishedItemIdx) {
 
   // Case 1: This card had a miss -> keep red chips visible until user presses Enter!
   if (misses > 0) {
+    blurtState.cardRetries[finishedItemIdx] = (blurtState.cardRetries[finishedItemIdx] || 0) + 1;
+    blurtState.cardMissBlanks[finishedItemIdx] = (blurtState.cardMissBlanks[finishedItemIdx] || 0) + misses;
+    const retryCnt = blurtState.cardRetries[finishedItemIdx];
     playSfx("bad");
-    blurtState.masteryMsg = `🔁 ${finishedItemIdx + 1}번 [${curFadeName}] ${misses}곳 놓침 (빨간 칩 확인!) → Enter로 다음 이동`;
+    blurtState.masteryMsg = `🔁 ${finishedItemIdx + 1}번 [${curFadeName}] ${misses}곳 놓침 (${retryCnt}회 실패 · 다음 ${retryCnt + 1}회차 도전!) → Enter로 다음 이동`;
     if (pb) pb.textContent = blurtState.masteryMsg;
     blurtState.pendingAdvance = {
       itemIdx: finishedItemIdx,
@@ -8128,7 +8363,7 @@ function checkMasteryChunkProgression(finishedItemIdx) {
       }
     };
     markBlurtWipDirty(true);
-    showCardEnterAdvanceBtn(finishedItemIdx, `🔁 ${finishedItemIdx + 1}번 재도전 예약 · Enter 눌러 다음으로 ↵`, "retry");
+    showCardEnterAdvanceBtn(finishedItemIdx, `🔁 ${finishedItemIdx + 1}번 ${retryCnt + 1}회차 재도전 예약 · Enter 눌러 다음으로 ↵`, "retry");
     return true;
   }
 
@@ -8155,16 +8390,25 @@ function checkMasteryChunkProgression(finishedItemIdx) {
     return true;
   }
 
-  // Case 3: This card clean-swept 3/3 -> mark THIS card as mastered/waiting (stage 4)!
+  // Case 3: This card clean-swept 3/3 -> mark THIS card as mastered/waiting (stage 4) & record Lv.3 pass attempts!
   blurtState.cardFade[finishedItemIdx] = 4;
   blurtState.grades[finishedItemIdx] = true;
   blurtState.savedThisRound = false;
+  const passRetries = blurtState.cardRetries[finishedItemIdx] || 0;
+  const passAttempts = 1 + passRetries;
+  const passMissBlanks = blurtState.cardMissBlanks[finishedItemIdx] || 0;
+  blurtState.cardPassAttempts[finishedItemIdx] = passAttempts;
+  const lv3Res = recordLv3Pass(sheet.id, finishedItemIdx, passAttempts, passMissBlanks);
   recordDailyActivity("blurt", `${sheet.id}#${finishedItemIdx}`, true);
+
+  const attLabel = passAttempts === 1
+    ? (lv3Res && lv3Res.graduated ? "✨ 1번 만에 통과! 힘든 챕터 정복!" : "✨ 1번 만에 통과!")
+    : `💦 ${passAttempts}번 만에 통과 · 힘든 챕터 기록됨`;
 
   const allChunkMastered = visible.every(i => getCardFadeLevel(i) >= 4);
   if (!allChunkMastered) {
     playSfx("ok", 6);
-    blurtState.masteryMsg = `🏆 ${finishedItemIdx + 1}번 3/3 완벽 마스터(대기)! → Enter 눌러 남은 번호로 이동`;
+    blurtState.masteryMsg = `🏆 ${finishedItemIdx + 1}번 3/3 완료 (${attLabel}) → Enter 눌러 남은 번호로 이동`;
     if (pb) pb.textContent = blurtState.masteryMsg;
     blurtState.pendingAdvance = {
       itemIdx: finishedItemIdx,
@@ -8176,7 +8420,7 @@ function checkMasteryChunkProgression(finishedItemIdx) {
       }
     };
     markBlurtWipDirty(true);
-    showCardEnterAdvanceBtn(finishedItemIdx, `🏆 ${finishedItemIdx + 1}번 3/3 완료(대기)! · Enter 눌러 다음으로 ↵`, "win");
+    showCardEnterAdvanceBtn(finishedItemIdx, `🏆 ${finishedItemIdx + 1}번 3/3 완료 (${passAttempts}번 만에 통과) · Enter ↵`, "win");
     return true;
   }
 
@@ -8250,6 +8494,12 @@ function checkBlurtTypedCardDone(itemIdx) {
   const sheet = getActiveBlurtDeck()[blurtState.idx];
   const toks = getBlurtTokens(sheet.items[itemIdx]);
   const allDone = toks.every((_, tIdx) => !isBlurtTokenMasked(tIdx, toks.length, itemIdx) || !!blurtState.openToks[`${itemIdx}_${tIdx}`]);
+  if (allDone && blurtState.lv === 3 && blurtState.typeMode && !blurtState.cardPassAttempts[itemIdx]) {
+    const missCnt = blurtState.typedMisses[itemIdx] || 0;
+    const attempts = 1 + missCnt;
+    blurtState.cardPassAttempts[itemIdx] = attempts;
+    recordLv3Pass(sheet.id, itemIdx, attempts, missCnt);
+  }
   if (allDone && !blurtState.typedMisses[itemIdx] && blurtState.grades[itemIdx] === undefined) {
     blurtState.grades[itemIdx] = true;
     blurtState.savedThisRound = false;
@@ -8809,17 +9059,30 @@ function renderBlurtBody() {
     const repKey = `${sheet.id}#${i}`;
     const repCnt = isActiveRepeatWrong(repKey) ? (profile.wrongHist[repKey].count || 0) : 0;
     let cardStagePill = "";
+    const curRetries = blurtState.cardRetries[i] || 0;
+    const curPassAtt = blurtState.cardPassAttempts[i] || 0;
+    const savedLv3 = profile.lv3Stats && profile.lv3Stats[repKey];
+    let tryPill = "";
     if (lv === 3 && blurtState.typeMode && blurtState.masteryMode) {
       const cfl = getCardFadeLevel(i);
       if (cfl === 1) cardStagePill = `<span class="blurt-lock" style="background:var(--violet-bg);color:var(--violet)">🌫️ 1/3</span>`;
       else if (cfl === 2) cardStagePill = `<span class="blurt-lock" style="background:#FEF3C7;color:#B45309">🌗 2/3</span>`;
       else if (cfl === 3) cardStagePill = `<span class="blurt-lock" style="background:#FFEDD5;color:#C2410C">🌑 3/3</span>`;
-      else cardStagePill = `<span class="blurt-lock" style="background:var(--ok-bg);color:var(--ok)">🏆 완료(대기)</span>`;
+      else cardStagePill = `<span class="blurt-lock" style="background:var(--ok-bg);color:var(--ok)">🏆 ${curPassAtt ? (curPassAtt + "번만에 통과") : "완료(대기)"}</span>`;
+
+      if (cfl < 4 && curRetries > 0) {
+        tryPill = `<span class="blurt-lock" style="background:#FFEDD5;color:#C2410C">🔥 ${curRetries + 1}회차</span>`;
+      } else if (cfl < 4 && savedLv3 && savedLv3.lastAttempts >= (profile.hardMin || 2) && (savedLv3.ts || 0) > (savedLv3.clearedAt || 0)) {
+        tryPill = `<span class="blurt-lock" style="background:var(--bad-bg);color:var(--bad)">💦 최근 ${savedLv3.lastAttempts}번</span>`;
+      }
+    } else if (lv === 3 && curPassAtt > 0) {
+      tryPill = `<span class="blurt-lock" style="background:${curPassAtt === 1 ? "var(--ok-bg)" : "#FFEDD5"};color:${curPassAtt === 1 ? "var(--ok)" : "#C2410C"}">${curPassAtt === 1 ? "✨ 1번만에" : "💦 " + curPassAtt + "번만에"}</span>`;
     }
     const isEdited = isBlurtItemEdited(sheet.id, i);
     const headTools = `
       <div class="blurt-item-tools">
         ${cardStagePill}
+        ${tryPill}
         ${repCnt ? `<span class="blurt-lock rep-miss">🔁상습${repCnt}회</span>` : (wasMiss ? `<span class="blurt-lock prev-miss">🔴주의</span>` : "")}
         ${lv >= 2 && !blurtState.showHooks && it.hook ? `<button class="blurt-mini-ico" onclick="peekBlurtHook(${i})" title="두문자 힌트 1개만 보기">💡</button>` : ""}
         <button class="blurt-mini-ico" onclick="speakSingleBlurtItem(${i})" title="이 항목 음성 듣기">🔊</button>
@@ -9233,7 +9496,7 @@ function changeRepeatMin() {
 
 function openRepeatBlurtCard(sheetIdx, cardIdx, deck = "base") {
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
@@ -9266,6 +9529,316 @@ function renderBlurtRepeatItemHtml(id) {
     <div class="review-a" style="white-space:pre-line">${escapeHtml(ref.item.v)}</div>
     ${ref.item.hook ? `<div class="memo-badge">💡 ${escapeHtml(ref.item.hook)}</div>` : ""}
   </div>`;
+}
+
+// === 💦 힘들었던 챕터 (3단계 초성 통과 시도 기록 엔진) ===
+let hardViewMode = "chapter";  // "chapter" | "card"
+let hardViewScope = "active";  // "active" (최근 기준 이상 & 미졸업) | "history" (역대 최다 기준 이상 전체)
+
+function recordLv3Pass(sheetId, cardIdx, attempts, missBlanks = 0) {
+  if (!sheetId || typeof cardIdx !== "number") return null;
+  if (!profile.lv3Stats) profile.lv3Stats = {};
+  const key = `${sheetId}#${cardIdx}`;
+  const prev = profile.lv3Stats[key] || {
+    lastAttempts: 0, maxAttempts: 0, totalPasses: 0, totalRetries: 0, lastMissBlanks: 0, clearedAt: 0, ts: 0
+  };
+  const thr = profile.hardMin || 2;
+  const wasHard = prev.lastAttempts >= thr && (prev.ts || 0) > (prev.clearedAt || 0);
+  const att = Math.max(1, Math.round(attempts || 1));
+  const now = Date.now();
+  profile.lv3Stats[key] = {
+    lastAttempts: att,
+    maxAttempts: Math.max(prev.maxAttempts || 0, att),
+    totalPasses: (prev.totalPasses || 0) + 1,
+    totalRetries: (prev.totalRetries || 0) + Math.max(0, att - 1),
+    lastMissBlanks: Math.max(0, missBlanks || 0),
+    clearedAt: att >= thr ? 0 : (prev.clearedAt || 0),
+    ts: now
+  };
+  saveProfile(true);
+  const hardBadgeEl = document.getElementById("hardBadge");
+  if (hardBadgeEl) hardBadgeEl.textContent = getHardLv3Entries("active").length;
+  return { attempts: att, graduated: wasHard && att === 1 };
+}
+
+function getHardLv3Entries(scope = hardViewScope) {
+  const thr = profile.hardMin || 2;
+  const out = [];
+  Object.entries(profile.lv3Stats || {}).forEach(([id, rec]) => {
+    if (!rec) return;
+    const ref = parseBlurtRef(id);
+    if (!ref) return;
+    const isCleared = (rec.clearedAt || 0) >= (rec.ts || 0);
+    if (scope === "active") {
+      if (isCleared || (rec.lastAttempts || 1) < thr) return;
+    } else {
+      if ((rec.maxAttempts || 1) < thr) return;
+    }
+    const metric = scope === "active" ? (rec.lastAttempts || 1) : (rec.maxAttempts || 1);
+    out.push({ id, rec, ref, metric, isCleared });
+  });
+  out.sort((a, b) =>
+    (b.metric - a.metric) ||
+    ((b.rec.totalRetries || 0) - (a.rec.totalRetries || 0)) ||
+    ((b.rec.ts || 0) - (a.rec.ts || 0))
+  );
+  return out;
+}
+
+function getHardAttPillClass(n) {
+  if (n <= 1) return "ok";
+  if (n === 2) return "mid";
+  if (n === 3) return "high";
+  return "max";
+}
+
+function setHardViewMode(mode) {
+  hardViewMode = mode === "card" ? "card" : "chapter";
+  renderHardChaptersView();
+}
+
+function changeHardMin() {
+  const val = parseInt(document.getElementById("hardMinSelect").value, 10);
+  if ([2, 3, 4].includes(val)) {
+    profile.hardMin = val;
+    saveProfile(true);
+    updateDashboard();
+    renderHardChaptersView();
+  }
+}
+
+function changeHardScope() {
+  const val = document.getElementById("hardScopeSelect").value;
+  hardViewScope = val === "history" ? "history" : "active";
+  renderHardChaptersView();
+}
+
+function clearHardCard(id) {
+  if (!profile.lv3Stats || !profile.lv3Stats[id]) return;
+  profile.lv3Stats[id].clearedAt = Date.now();
+  saveProfile(true);
+  updateDashboard();
+  renderHardChaptersView();
+}
+
+function clearHardAll() {
+  const keys = Object.keys(profile.lv3Stats || {});
+  if (!keys.length) return;
+  if (!confirm("3단계 초성맞추기 통과 시도 기록(힘들었던 챕터)을 전부 초기화할까요?")) return;
+  profile.lv3Stats = {};
+  saveProfile(true);
+  updateDashboard();
+  renderHardChaptersView();
+}
+
+function startHardChapterBlurt(sheetId) {
+  const found = findBlurtSheetById(sheetId);
+  if (!found) return;
+  const entries = getHardLv3Entries(hardViewScope).filter(e => e.ref.sheet.id === sheetId);
+  const indices = Array.from(new Set(entries.map(e => e.ref.cIdx))).sort((a, b) => a - b);
+  if (!indices.length) return;
+  stopTimers();
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById("navTabs").classList.add("hidden");
+  document.getElementById("viewBlurt").classList.remove("hidden");
+
+  blurtState.deck = found.deck;
+  blurtState.hardReviewMode = true;
+  blurtState.focusMode = indices.length <= 1 ? 1 : 3;
+  blurtState.typeMode = true;
+  blurtState.masteryMode = true;
+  blurtState.fadeLevel = 1;
+  blurtState.fadePhase = 0;
+  blurtState.lv = 3;
+  loadBlurtSheet(found.sIdx, false, true, true);
+  blurtState.retryOnly = true;
+  blurtState.activeIndices = indices;
+  blurtState.focusPos = 0;
+  blurtState.lv = 3;
+  resetBlurtLevelState(false);
+  blurtState.masteryMsg = `💦 힘들었던 번호 ${indices.length}개 집중 재도전! (1번 만에 통과 시 자동 정복!)`;
+  renderBlurtBody();
+  setTimeout(() => {
+    const first = document.querySelector("#blurtList .btok-input");
+    if (first) focusBlurtInputWithCard(first, true);
+  }, 40);
+}
+
+function openHardBlurtCard(sheetId, cardIdx) {
+  const found = findBlurtSheetById(sheetId);
+  if (!found) return;
+  stopTimers();
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewKingSort", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById("navTabs").classList.add("hidden");
+  document.getElementById("viewBlurt").classList.remove("hidden");
+
+  blurtState.deck = found.deck;
+  blurtState.hardReviewMode = true;
+  blurtState.focusMode = 1;
+  blurtState.typeMode = true;
+  blurtState.masteryMode = true;
+  blurtState.fadeLevel = 1;
+  blurtState.fadePhase = 0;
+  blurtState.lv = 3;
+  loadBlurtSheet(found.sIdx, false, true, true);
+  blurtState.retryOnly = false;
+  blurtState.activeIndices = found.sheet.items.map((_, idx) => idx);
+  blurtState.lv = 3;
+  resetBlurtLevelState(false);
+  blurtState.focusPos = Math.max(0, Math.min(cardIdx, blurtState.activeIndices.length - 1));
+  blurtState.masteryMsg = `💦 ${cardIdx + 1}번 단독 3단계 집중 재도전! (1번 만에 통과 시 자동 정복!)`;
+  renderBlurtBody();
+  setTimeout(() => {
+    const first = document.querySelector("#blurtList .btok-input");
+    if (first) focusBlurtInputWithCard(first, true);
+  }, 40);
+}
+
+function renderHardChaptersView() {
+  const area = document.getElementById("hardListArea");
+  if (!area) return;
+  const thr = profile.hardMin || 2;
+  const minSel = document.getElementById("hardMinSelect");
+  if (minSel) minSel.value = String(thr);
+  const scopeSel = document.getElementById("hardScopeSelect");
+  if (scopeSel) scopeSel.value = hardViewScope;
+  const minLbl = document.getElementById("hardMinLbl");
+  if (minLbl) minLbl.textContent = thr;
+
+  document.getElementById("btnHardViewChap").classList.toggle("active", hardViewMode === "chapter");
+  document.getElementById("btnHardViewCard").classList.toggle("active", hardViewMode === "card");
+
+  const entries = getHardLv3Entries(hardViewScope);
+  const chapMap = new Map();
+  entries.forEach(e => {
+    const sid = e.ref.sheet.id;
+    if (!chapMap.has(sid)) chapMap.set(sid, { sheet: e.ref.sheet, deck: e.ref.deck, sIdx: e.ref.sIdx, items: [] });
+    chapMap.get(sid).items.push(e);
+  });
+  const chapters = Array.from(chapMap.values()).map(ch => {
+    const sumAtt = ch.items.reduce((a, x) => a + x.metric, 0);
+    const maxAtt = ch.items.reduce((a, x) => Math.max(a, x.metric), 0);
+    const sumRetries = ch.items.reduce((a, x) => a + (x.rec.totalRetries || 0), 0);
+    const avgAtt = ch.items.length ? (sumAtt / ch.items.length) : 0;
+    return Object.assign(ch, { sumAtt, maxAtt, sumRetries, avgAtt });
+  }).sort((a, b) => (b.items.length - a.items.length) || (b.avgAtt - a.avgAtt) || (b.maxAtt - a.maxAtt));
+
+  const totalCards = entries.length;
+  const avgAll = totalCards ? (entries.reduce((a, x) => a + x.metric, 0) / totalCards).toFixed(1) : "0";
+  const maxAll = totalCards ? entries.reduce((a, x) => Math.max(a, x.metric), 0) : 0;
+
+  document.getElementById("hardTotalCnt").textContent = totalCards;
+  document.getElementById("hardChapCnt").textContent = chapters.length;
+  document.getElementById("hardStCards").textContent = `${totalCards}개`;
+  document.getElementById("hardStAvg").textContent = `${avgAll}회`;
+  document.getElementById("hardStMax").textContent = `${maxAll}회`;
+  const hb = document.getElementById("hardBadge");
+  if (hb) hb.textContent = getHardLv3Entries("active").length;
+
+  if (!totalCards) {
+    const totalTracked = Object.keys(profile.lv3Stats || {}).length;
+    area.innerHTML = `<div class="card" style="text-align:center;padding:34px 18px;color:var(--muted)">
+      <div style="font-size:34px;margin-bottom:8px">${totalTracked > 0 ? "🏆" : "💦"}</div>
+      <div style="font-size:14.5px;font-weight:900;color:var(--text);margin-bottom:5px">
+        ${totalTracked > 0 ? `${thr}번 이상 걸린 힘든 번호가 0개입니다!` : "아직 3단계 초성 통과 기록이 없습니다."}
+      </div>
+      <div style="font-size:12.5px;line-height:1.55;word-break:keep-all">
+        ${totalTracked > 0
+          ? `지금까지 총 <b>${totalTracked}개 번호</b>의 3단계 통과 기록이 저장되어 있습니다.<br><b>[역대 힘들었던 전체]</b>로 바꾸면 과거에 힘들었다가 정복한 번호도 다시 볼 수 있어요!`
+          : `<b>👑 철도왕 코너</b> 또는 <b>🧠 백지복원 3단계(초성 타이핑)</b>에서 번호를 통과하면<br>몇 번 만에 통과했는지 자동 기록되어 힘들었던 챕터·번호가 여기에 모입니다!`}
+      </div>
+    </div>`;
+    return;
+  }
+
+  if (hardViewMode === "chapter") {
+    area.innerHTML = chapters.map((ch, idx) => {
+      const s = ch.sheet;
+      const isKing = ch.deck === "king";
+      const isRail = s.subject === "rail";
+      const badgeLbl = isKing
+        ? `${isRail ? "🚄" : "👑"} ${s.lectureNo || ((ch.sIdx + 1) + "강")}`
+        : `${LAW_LABELS[s.law] || "🧠"} · 백지복원 ${ch.sIdx + 1}장`;
+      const ratioPct = Math.min(100, Math.round((ch.items.length / Math.max(1, s.items.length)) * 100));
+      const rowsHtml = ch.items.map(e => {
+        const pillCls = getHardAttPillClass(e.metric);
+        const lastTxt = hardViewScope === "active"
+          ? `💦 ${e.rec.lastAttempts}번 만에 통과`
+          : `최다 ${e.rec.maxAttempts}번 (최근 ${e.rec.lastAttempts}번)`;
+        const extraMeta = [
+          e.rec.maxAttempts > e.rec.lastAttempts && hardViewScope === "active" ? `역대 최다 ${e.rec.maxAttempts}번` : "",
+          e.rec.lastMissBlanks > 0 ? `놓친 빈칸 ${e.rec.lastMissBlanks}곳` : "",
+          `총 ${e.rec.totalPasses || 1}회 통과`
+        ].filter(Boolean).join(" · ");
+        return `<div class="hard-card-row">
+          <div class="hard-card-left">
+            <div class="hard-card-k"><span class="blurt-num" style="margin-right:5px">${e.ref.cIdx + 1}</span>${escapeHtml(e.ref.item.k)}</div>
+            <div class="hard-card-sub">
+              <span class="hard-att-pill ${pillCls}">${lastTxt}</span>
+              ${extraMeta ? `<span>${escapeHtml(extraMeta)}</span>` : ""}
+            </div>
+          </div>
+          <div class="hard-card-actions">
+            <button class="icon-btn" style="padding:5px 8px;font-size:11.5px;border-color:#D97706;color:#B45309" onclick="openHardBlurtCard('${s.id}',${e.ref.cIdx})">🟡 3단계</button>
+            ${hardViewScope === "active" ? `<button class="del-btn" onclick="clearHardCard('${e.id}')" title="힘들었던 목록에서 졸업">✕ 졸업</button>` : ""}
+          </div>
+        </div>`;
+      }).join("");
+
+      return `<div class="hard-chap-card">
+        <div class="hard-chap-head">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="pill" style="font-size:11px;padding:2px 8px;background:#FFEDD5;color:#C2410C;border-color:#FB923C">TOP ${idx + 1}</span>
+            <span class="law-tag ${s.law}">${escapeHtml(badgeLbl)}</span>
+          </div>
+          <span class="hard-att-pill ${getHardAttPillClass(ch.maxAtt)}">최다 ${ch.maxAtt}번 · 평균 ${ch.avgAtt.toFixed(1)}번</span>
+        </div>
+        <div class="hard-chap-title">${escapeHtml(s.title)}</div>
+        <div class="hard-chap-meta">
+          <span>힘든 번호 <b>${ch.items.length}</b> / ${s.items.length}개 (${ratioPct}%)</span>
+          <span>·</span>
+          <span>누적 재도전 <b>${ch.sumRetries}회</b></span>
+        </div>
+        <div class="hard-bar-track"><div class="hard-bar-fill" style="width:${Math.max(8, ratioPct)}%"></div></div>
+        <button class="primary-btn" style="margin-bottom:0;background:linear-gradient(135deg,#EA580C,#C2410C);padding:10px 12px;font-size:13px" onclick="startHardChapterBlurt('${s.id}')">🟡 이 챕터 힘든 ${ch.items.length}개만 3단계 집중 재도전 →</button>
+        <div class="hard-card-list">${rowsHtml}</div>
+      </div>`;
+    }).join("");
+  } else {
+    area.innerHTML = entries.map((e, rank) => {
+      const s = e.ref.sheet;
+      const isKing = e.ref.deck === "king";
+      const tagLbl = isKing
+        ? `${s.subject === "rail" ? "🚄" : "👑"} ${s.lectureNo || ((e.ref.sIdx + 1) + "강")} #${e.ref.cIdx + 1}`
+        : `${LAW_LABELS[s.law] || "🧠"} · 백지복원 ${e.ref.sIdx + 1}장 #${e.ref.cIdx + 1}`;
+      const pillCls = getHardAttPillClass(e.metric);
+      const pillTxt = hardViewScope === "active"
+        ? `💦 ${e.rec.lastAttempts}번 만에 통과`
+        : `최다 ${e.rec.maxAttempts}번 (최근 ${e.rec.lastAttempts}번)`;
+      return `<div class="review-item" style="border-left:4px solid #EA580C">
+        <div class="review-head">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="pill" style="font-size:11px;padding:2px 7px">#${rank + 1}</span>
+            <span class="law-tag ${s.law}">${escapeHtml(tagLbl)}</span>
+            <span class="hard-att-pill ${pillCls}">${pillTxt}</span>
+          </div>
+          <div style="display:flex;gap:4px">
+            <button class="icon-btn" style="padding:3px 8px;font-size:11.5px;border-color:#D97706;color:#B45309" onclick="openHardBlurtCard('${s.id}',${e.ref.cIdx})">🟡 바로 3단계</button>
+            ${hardViewScope === "active" ? `<button class="del-btn" onclick="clearHardCard('${e.id}')">✕ 졸업</button>` : ""}
+          </div>
+        </div>
+        <div class="review-q">${escapeHtml(e.ref.item.k)}</div>
+        <div style="font-size:11.6px;font-weight:700;color:var(--muted);margin-bottom:5px">
+          ${escapeHtml(s.title)} · 누적 재도전 ${e.rec.totalRetries || 0}회 · 총 ${e.rec.totalPasses || 1}회 통과${e.rec.lastMissBlanks ? ` · 놓친 빈칸 ${e.rec.lastMissBlanks}곳` : ""}
+        </div>
+        ${e.ref.item.hook ? `<div class="memo-badge">💡 ${escapeHtml(e.ref.item.hook)}</div>` : ""}
+      </div>`;
+    }).join("");
+  }
 }
 
 // === Review Lists (오답노트 / 상습오답함 / 별표함) ===
@@ -9478,7 +10051,7 @@ function startKingSort(modeId, retryOnly = false) {
   const mode = getKingSortMode(modeId);
   if (!mode) return;
   stopTimers();
-  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewStar"].forEach(id => {
+  ["viewHome", "viewPlay", "viewMock", "viewMockResult", "viewCompare", "viewBlurt", "viewResult", "viewWrong", "viewRepeat", "viewHard", "viewStar"].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById("navTabs").classList.add("hidden");
