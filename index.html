@@ -330,6 +330,129 @@ body.dark .routine-btn.repeat-hot .routine-step-lbl { color: #FDA4AF; }
   font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.35;
   word-break: keep-all;
 }
+/* Personalized 29-Day Daily To-Do Checklist Card (1/2 ~ 1/30) */
+.todo-plan-card {
+  background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(37,99,235,0.07));
+  border: 2px solid rgba(16,185,129,0.42);
+  border-radius: 18px; padding: 14px 14px 13px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+body.dark .todo-plan-card {
+  background: linear-gradient(135deg, rgba(16,185,129,0.13), rgba(59,130,246,0.10));
+  border-color: rgba(52,211,153,0.40);
+}
+.todo-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.todo-head-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.todo-head h3 { margin: 0; font-size: 15.2px; font-weight: 900; letter-spacing: -0.25px; }
+.todo-date-pill {
+  font-size: 11px; font-weight: 900; color: #065F46; background: #D1FAE5;
+  border: 1px solid #6EE7B7; padding: 2.5px 8px; border-radius: 99px;
+}
+body.dark .todo-date-pill { color: #6EE7B7; background: #064E3B; border-color: #10B981; }
+.todo-prog-pill {
+  font-size: 11px; font-weight: 900; color: #1D4ED8; background: #DBEAFE;
+  border: 1px solid #93C5FD; padding: 2.5px 8px; border-radius: 99px;
+}
+.todo-prog-pill.all-done { color: #fff; background: #059669; border-color: #059669; }
+body.dark .todo-prog-pill { color: #93C5FD; background: #1E3A8A; border-color: #3B82F6; }
+body.dark .todo-prog-pill.all-done { color: #fff; background: #059669; border-color: #10B981; }
+.todo-nav {
+  display: flex; align-items: center; gap: 4px;
+}
+.todo-nav-btn {
+  border: 1.4px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 8px; padding: 3.5px 8px; font-family: inherit; font-size: 11.2px;
+  font-weight: 800; cursor: pointer; transition: all 0.14s;
+}
+.todo-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+.todo-nav-btn.active { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+body.dark .todo-nav-btn.active { background: #064E3B; border-color: #34D399; color: #6EE7B7; }
+.todo-week-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 6px 10px; margin-bottom: 9px; font-size: 11.6px; font-weight: 800;
+}
+.todo-week-bar .tw-theme { color: var(--text); }
+.todo-week-bar .tw-total { color: var(--muted); font-size: 11px; }
+.todo-list { display: flex; flex-direction: column; gap: 7px; }
+.todo-item {
+  display: flex; align-items: center; gap: 9px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 9px 10px; transition: all 0.15s;
+}
+.todo-item.done {
+  border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.06);
+}
+body.dark .todo-item.done { background: rgba(16,185,129,0.12); }
+.todo-chk {
+  width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+  border: 2px solid #94A3B8; background: var(--surface2); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900; cursor: pointer; transition: all 0.14s;
+}
+.todo-chk:hover { border-color: #10B981; transform: scale(1.06); }
+.todo-item.done .todo-chk {
+  background: #10B981; border-color: #10B981;
+}
+.todo-body { flex: 1; min-width: 0; cursor: pointer; }
+.todo-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 2px; }
+.todo-tag {
+  font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 5px;
+  background: var(--surface2); color: var(--accent); border: 1px solid var(--border);
+}
+.todo-tag.hot { color: #B91C1C; background: #FEE2E2; border-color: #FCA5A5; }
+.todo-tag.ok { color: #065F46; background: #D1FAE5; border-color: #6EE7B7; }
+.todo-tag.warn { color: #92400E; background: #FEF3C7; border-color: #FCD34D; }
+body.dark .todo-tag.hot { color: #FCA5A5; background: #450A0A; border-color: #991B1B; }
+body.dark .todo-tag.ok { color: #6EE7B7; background: #064E3B; border-color: #059669; }
+body.dark .todo-tag.warn { color: #FCD34D; background: #451A03; border-color: #B45309; }
+.todo-title {
+  font-size: 12.8px; font-weight: 900; color: var(--text); line-height: 1.32;
+  word-break: keep-all;
+}
+.todo-item.done .todo-title { text-decoration: line-through; opacity: 0.65; }
+.todo-desc {
+  font-size: 11.2px; font-weight: 700; color: var(--muted); line-height: 1.32;
+  word-break: keep-all;
+}
+.todo-go-btn {
+  flex-shrink: 0; border: 1.5px solid rgba(37,99,235,0.4);
+  background: rgba(37,99,235,0.08); color: var(--accent);
+  border-radius: 9px; padding: 6px 9px; font-family: inherit;
+  font-size: 11.2px; font-weight: 900; cursor: pointer; white-space: nowrap;
+  transition: all 0.14s;
+}
+.todo-go-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.todo-cal-drawer {
+  margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed var(--border);
+}
+.todo-cal-week { margin-bottom: 8px; }
+.todo-cal-wk-hd {
+  font-size: 11.2px; font-weight: 900; color: var(--accent); margin-bottom: 5px;
+}
+.todo-cal-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+}
+@media (max-width: 520px) {
+  .todo-cal-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.todo-cal-day {
+  border: 1.3px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 8px; padding: 5px 4px; text-align: center; cursor: pointer;
+  font-family: inherit; display: flex; flex-direction: column; gap: 1px; transition: all 0.13s;
+}
+.todo-cal-day:hover { border-color: var(--accent); }
+.todo-cal-day.sel { border-color: #2563EB; background: #EFF6FF; box-shadow: 0 0 0 1.5px #2563EB; }
+body.dark .todo-cal-day.sel { background: #1E3A8A; }
+.todo-cal-day.is-today { border-color: #F59E0B; }
+.todo-cal-day.complete { border-color: #10B981; background: #ECFDF5; }
+body.dark .todo-cal-day.complete { background: #064E3B; }
+.todo-cal-day .cd-d { font-size: 11px; font-weight: 900; }
+.todo-cal-day .cd-s { font-size: 9.8px; font-weight: 800; color: var(--muted); }
+.todo-cal-day.complete .cd-s { color: #059669; }
+body.dark .todo-cal-day.complete .cd-s { color: #6EE7B7; }
 /* 5-Pair Interleaving Confusion Drill Grid */
 .il-card {
   background: var(--surface); border: 1.5px solid rgba(124,58,237,0.26);
@@ -1541,8 +1664,31 @@ body.dark .hard-att-pill.high { background: rgba(234,88,12,0.24); color: #FDBA74
       <button class="home-tab-btn king" id="btnHomeTabKing" onclick="setHomeTab('king')">👑 철도왕</button>
     </div>
 
-    <!-- TAB 1: TODAY'S FOCUS (3 clean cards only) -->
+    <!-- TAB 1: TODAY'S FOCUS -->
     <div id="homeTab_today">
+      <!-- Personalized 29-Day Daily To-Do Checklist (2027.01.02 ~ 01.30) -->
+      <div class="todo-plan-card" id="dailyTodoCard">
+        <div class="todo-head">
+          <div class="todo-head-left">
+            <h3>📋 오늘 할 일</h3>
+            <span class="todo-date-pill" id="todoDatePill">1/2(토) · D-28</span>
+            <span class="todo-prog-pill" id="todoProgPill">0/4 완료</span>
+          </div>
+          <div class="todo-nav">
+            <button type="button" class="todo-nav-btn" onclick="shiftDailyTodoDay(-1)" title="이전 날짜">◀</button>
+            <button type="button" class="todo-nav-btn" id="btnTodoToday" onclick="jumpDailyTodoToday()">오늘</button>
+            <button type="button" class="todo-nav-btn" onclick="shiftDailyTodoDay(1)" title="다음 날짜">▶</button>
+            <button type="button" class="todo-nav-btn" id="btnTodoCal" onclick="toggleTodoCalendar()">🗓️ 전체 일정</button>
+          </div>
+        </div>
+        <div class="todo-week-bar">
+          <span class="tw-theme" id="todoWeekTheme">워밍업 · 오답 교정 + 철규 스타트</span>
+          <span class="tw-total" id="todoOverallStat">전체 0/116 완료</span>
+        </div>
+        <div class="todo-list" id="todoTaskList"></div>
+        <div class="todo-cal-drawer hidden" id="todoCalDrawer"></div>
+      </div>
+
       <!-- Today's 3-Step Pass Routine Card (P1-5 Choice Overload Relief) -->
       <div class="routine-card">
         <div class="routine-head">
@@ -5339,6 +5485,7 @@ function defaultProfile() {
     lv3Stats: {},       // "sheetId#cardIdx" -> {lastAttempts, maxAttempts, totalPasses, totalRetries, lastMissBlanks, clearedAt, ts}
     hardMin: 2,         // threshold for 힘들었던 챕터 (2 | 3 | 4회 이상만에 통과)
     dailyLog: {},       // "YYYY-MM-DD" -> { q: [ox/mc/cl ids], blurt: ["bl_1#0"], cmp: ["cmp_0"] }
+    planDone: {},       // "YYYY-MM-DD#idx" -> { done: bool, ts: ms }
     sound: true, dark: false,
     updatedAt: 0
   };
@@ -5358,6 +5505,7 @@ function loadProfile() {
     if (!p.lv3Stats) p.lv3Stats = {};
     if (![2, 3, 4].includes(p.hardMin)) p.hardMin = 2;
     if (!p.dailyLog) p.dailyLog = {};
+    if (!p.planDone) p.planDone = {};
     if (!p.wrongHist) p.wrongHist = {};
     if (!p.repeatCleared) p.repeatCleared = {};
     if (!p.repeatStreak) p.repeatStreak = {};
@@ -5649,6 +5797,16 @@ function mergeProfiles(local, remote) {
         ts: Math.max(a.ts || 0, b.ts || 0)
       };
     }
+  });
+
+  // Merge 29-day daily To-Do checklist checkmarks (newer timestamp wins)
+  const allPlan = new Set([...Object.keys(local.planDone || {}), ...Object.keys(remote.planDone || {})]);
+  allPlan.forEach(k => {
+    const a = local.planDone && local.planDone[k];
+    const b = remote.planDone && remote.planDone[k];
+    if (a && !b) m.planDone[k] = a;
+    else if (b && !a) m.planDone[k] = b;
+    else if (a && b) m.planDone[k] = (a.ts || 0) >= (b.ts || 0) ? a : b;
   });
 
   // Merge Lv.3 초성 통과 시도 기록 (힘들었던 챕터)
@@ -6355,6 +6513,371 @@ function updateTodayRoutineUI(dueSrs, dueBlurt, dueCmp) {
     document.getElementById("routineStep3Sub").textContent = "60% 핵심 배점 · 미풀이 우선";
   }
   renderDailyReviewCard();
+  renderDailyTodoCard();
+}
+
+// === Personalized 29-Day Daily To-Do Checklist (2027-01-02 ~ 2027-01-30) ===
+const STUDY_PLAN_29D = [
+  { date: "2027-01-02", dow: "토", wk: "워밍업 · 오답 교정 & 철규 스타트", tasks: [
+    { tag: "🚨 교정 · 25분", kind: "hot", title: "빨간펜 오기 6선 + 🔥 내 오답(1~8번 카드) 3단계", desc: "당일 1회·안전교육 제외 4종·관제 핵심 오답 먼저 바로잡기", act: "king:kw_wrong_12356:3", btn: "시작 →" },
+    { tag: "📘 개념 · 30분", kind: "", title: "약점 개념서 PDF 1~3쪽 정독 (1·2·3장 오답 원리)", desc: "기출문제 폴더 '오답_약점개념_완전정리.pdf' 1~3쪽 확인" },
+    { tag: "📝 기출 · 25분", kind: "ok", title: "철도차량운전규칙 기출문제집 1~20번 풀기", desc: "읽지 말고 바로 실전 풀이! 막히는 번호에 표시해 두기" },
+    { tag: "🌙 자기전 · 10분", kind: "warn", title: "2쪽 오답 치트시트 앞면(1쪽) 1회독", desc: "눈으로 1~3장 핵심 숫자·비교표만 가볍게 훑고 취침" }
+  ]},
+  { date: "2027-01-03", dow: "일", wk: "1주차 · 철규·도규 만점 확보 (효자 과목 선점!)", tasks: [
+    { tag: "📝 기출 · 25분", kind: "ok", title: "철도차량운전규칙 기출 21~40번 풀기 & 채점", desc: "틀린 번호만 체크하고 해설지 9~14쪽에서 이유 확인" },
+    { tag: "🟡 3단계 · 35분", kind: "", title: "철규 1부(제1~33조 · 동운방퇴진) 초성맞추기", desc: "편운안·제압차수·신상·동운방퇴진 5대 예외 집중 암기", act: "king:kw_r1:3", btn: "3단계 →" },
+    { tag: "🎯 실전 · 20분", kind: "ok", title: "철도차량운전규칙 4지선다 20Q 랜덤 테스트", desc: "방금 푼 개념 바로 인출 테스트로 굳히기", act: "mc:rail:20", btn: "20Q →" },
+    { tag: "🌙 자기전 · 10분", kind: "warn", title: "2쪽 오답 치트시트 뒷면(2쪽) 1회독", desc: "5장 위해물품·보안검색 + 6장 3대 보고제도 훑기" }
+  ]},
+  { date: "2027-01-04", dow: "월", wk: "1주차 · 철규·도규 만점 확보 (효자 과목 선점!)", tasks: [
+    { tag: "🔁 복습 · 20분", kind: "hot", title: "철규 기출 40제 중 어제 틀린 문항만 다시 풀기", desc: "전체가 아니라 틀렸던 번호만 100% 맞힐 때까지 확인" },
+    { tag: "🟡 3단계 · 35분", kind: "", title: "철규 2부(속도·입환·폐색·시계운전) 초성맞추기", desc: "대향·텅레일·자연차통·권구·단지전령·ATO X 완벽 암기", act: "king:kw_r2:3", btn: "3단계 →" },
+    { tag: "🟡 3단계 · 30분", kind: "", title: "철규 3부(신호현시·임시·수신호·입환전호) 초성맞추기", desc: "종주부차·감속 상위등황·200m·오너라/가거라 완결", act: "king:kw_r3:3", btn: "3단계 →" },
+    { tag: "🎯 실전 · 15분", kind: "ok", title: "철규 4지선다 20Q로 만점 감각 체크", desc: "목표 18/20(90%) 이상!", act: "mc:rail:20", btn: "20Q →" }
+  ]},
+  { date: "2027-01-05", dow: "화", wk: "1주차 · 철규·도규 만점 확보 (효자 과목 선점!)", tasks: [
+    { tag: "📝 기출 · 35분", kind: "ok", title: "도시철도운전규칙 기출문제집 40제 실전 풀이 & 채점", desc: "시간 30분 재고 한 번에 풀고 틀린 번호만 추리기" },
+    { tag: "🟡 3단계 · 35분", kind: "", title: "도규 1부(60일·600m·추퇴무·폐색) 초성맞추기", desc: "운유안·건축한계·매일 순회 2종·자차·단지·백색완장", act: "king:kw_u1:3", btn: "3단계 →" },
+    { tag: "⚖️ 비교 · 15분", kind: "", title: "철규 vs 도규 헷갈리는 핵심 비교표 훈련", desc: "상치↔상설, 자연차통↔자차, 오너라↔접근 한 번에 구분", act: "compare", btn: "비교표 →" },
+    { tag: "🎯 실전 · 15분", kind: "ok", title: "도시철도운전규칙 4지선다 20Q 랜덤 테스트", desc: "방금 푼 도규 개념 즉시 인출", act: "mc:urban:20", btn: "20Q →" }
+  ]},
+  { date: "2027-01-06", dow: "수", wk: "1주차 · 철규·도규 만점 확보 (효자 과목 선점!)", tasks: [
+    { tag: "🔁 복습 · 20분", kind: "hot", title: "도규 기출 40제 중 어제 틀린 문항만 다시 풀기", desc: "틀린 번호 해설 확인 후 백지에서 바로 떠올리기" },
+    { tag: "🟡 3단계 · 25분", kind: "", title: "도규 2부(상설신호·수신호·입환전호) 초성맞추기", desc: "종주부 9종·흑색바탕 백색화살표·명멸 녹색등·접근/퇴거", act: "king:kw_u2:3", btn: "3단계 →" },
+    { tag: "🔥 오답 · 30분", kind: "hot", title: "🔥 내 오답(9~16번 카드: 5·6장 집중) 3단계", desc: "위해물품 수치·보안검색·6장 3대 보고제도 집중 복구", act: "king:kw_wrong_12356:3", btn: "오답 3단계 →" },
+    { tag: "🎯 실전 · 15분", kind: "ok", title: "도시철도운전규칙 4지선다 20Q (목표 18/20↑)", desc: "도규 만점권 진입 확인!", act: "mc:urban:20", btn: "20Q →" }
+  ]},
+  { date: "2027-01-07", dow: "목", wk: "1주차 · 8장(보칙) 기출 격파", tasks: [
+    { tag: "📝 기출 · 20분", kind: "ok", title: "안전법 8장(보칙) 기출문제집 20제 풀기 & 채점", desc: "시간 15분 권장 · 틀린 문항 체크해 두기" },
+    { tag: "🟡 3단계 · 35분", kind: "", title: "8강 보칙(재정비된 핵심 92빈칸) 3단계 초성맞추기", desc: "7일/20일/10일 · 청문 4호 vs 10호 · 위임·위탁 6기관", act: "king:kw_8:3", btn: "8강 3단계 →" },
+    { tag: "🏛️ 분류 · 15분", kind: "ok", title: "8강 위임·위탁 6기관 분류게임 100% 도전", desc: "시도·특사경·교공·철기연·국철공·전문기관 1초 즉답", act: "sort:ks_8_org", btn: "분류게임 →" },
+    { tag: "⚖️ 분류 · 10분", kind: "ok", title: "8강 청문 14호(정지 포함 4호 vs 취소만 10호) 게임", desc: "운전·관제·위험물 2기관만 정지 포함!", act: "sort:ks_8_hear", btn: "청문게임 →" }
+  ]},
+  { date: "2027-01-08", dow: "금", wk: "1주차 · 9장(벌칙·과태료) 기출 격파", tasks: [
+    { tag: "📝 기출 · 25분", kind: "ok", title: "안전법 9장(벌칙) 기출문제집 30제 풀기 & 채점", desc: "상한(1천/500/300/100/50) vs 별표 6(A·2A·3A) 구분 주의!" },
+    { tag: "🟡 3단계 · 35분", kind: "", title: "9강 벌칙·과태료(이상 2곳 유지) 3단계 초성맞추기", desc: "5년 이상·7년 이상 딱 2곳 + 과태료 10~16번 카드 집중", act: "king:kw_9:3", btn: "9강 3단계 →" },
+    { tag: "💸 분류 · 15분", kind: "hot", title: "9강 과태료 5단계 · 별표 6 1회 금액 분류게임", desc: "300·150·90·30·15만 한 번에 1초 즉답 훈련", act: "sort:ks_9_fine", btn: "과태료게임 →" },
+    { tag: "🔥 보스 · 15분", kind: "hot", title: "9강 징역 vs 과태료 쌍둥이 킬러 혼합전", desc: "영상 미설치(1천만) vs 조작(1년), 이력 고의 vs 과실 격파!", act: "sort:ks_9_twin", btn: "쌍둥이 →" }
+  ]},
+  { date: "2027-01-09", dow: "토", wk: "1주차 총점검 · 철규·도규 만점 굳히기", tasks: [
+    { tag: "🔁 오답 · 25분", kind: "hot", title: "이번 주 틀린 철규·도규·8·9장 기출 오답만 재풀이", desc: "틀린 번호만 다시 풀어 100% 정리 (새 단원 추가 X)" },
+    { tag: "🔴 4단계 · 30분", kind: "", title: "철규 1~3부 4단계 셀로판지 고속 훑기", desc: "막히는 카드만 무한반복 ON으로 3회독 처리", act: "king:kw_r1:4", btn: "철규 4단계 →" },
+    { tag: "🔴 4단계 · 25분", kind: "", title: "도규 1~2부 4단계 셀로판지 고속 훑기", desc: "60일·600m·추퇴무·종주부·명멸 녹색등 즉답 체크", act: "king:kw_u1:4", btn: "도규 4단계 →" },
+    { tag: "🔥 실전 · 20분", kind: "ok", title: "부교공 25~26 실제 복기 킬러팩 테스트", desc: "1주차 마무리 실전 감각 점검!", act: "busanKiller", btn: "킬러팩 →" }
+  ]},
+  { date: "2027-01-10", dow: "일", wk: "2주차 · 안전법 최대 약점(6·5·3장) 완전 복구!", tasks: [
+    { tag: "📝 재풀이 · 20분", kind: "hot", title: "6장(사고조사·처리) 기출 20제 백지 재풀이 (목표 18/20↑)", desc: "지난번 11/20(55%) → 이번에 90% 이상으로 끌어올리기!" },
+    { tag: "📘 개념 · 15분", kind: "", title: "약점 개념서 PDF 6쪽(3대 보고 비교표) 정독", desc: "고장보고=장관 직접(45의18·차추주) ↔ 자율=공단(45의19)" },
+    { tag: "🟡 3단계 · 30분", kind: "", title: "6강 철도사고조사·처리 전체 3단계 초성맞추기", desc: "법 §60② 대통령령 3종 · 일피경복 · 경사분대 · 월/분기/2월말", act: "king:kw_6:3", btn: "6강 3단계 →" },
+    { tag: "🔥 4단계 · 20분", kind: "hot", title: "🔥 내 오답 14~16번(6장 집중) 4단계 셀로판지 무한반복", desc: "6장 11~15번 전멸 구간 완벽 봉쇄!", act: "king:kw_wrong_12356:4", btn: "오답 4단계 →" }
+  ]},
+  { date: "2027-01-11", dow: "월", wk: "2주차 · 안전법 5장 집중 복구 (위해물품·보호지구)", tasks: [
+    { tag: "📝 재풀이 · 25분", kind: "hot", title: "5장 기출 16~25번(위해물품·위험물·보호지구) 집중 재풀이", desc: "지난번 17~20번 0/4 전멸 구간 100% 만회!" },
+    { tag: "📘 개념 · 15분", kind: "", title: "약점 개념서 PDF 4쪽(위해물품 수치·위험물 2분) 정독", desc: "50℃ 미만·밀폐 60.5/개방 65.6·74 kBq·점니건뇌 vs 폭마인용유" },
+    { tag: "🟡 3단계 · 35분", kind: "", title: "5강 하(보호지구·금지행위·보안·퇴거) 3단계 초성맞추기", desc: "보호지구 대통령령 · 토지수용위 · 폭 3m · 시험기관 1년/3년/90일", act: "king:kw_5_2:3", btn: "5강 하 →" },
+    { tag: "🎯 실전 · 20분", kind: "ok", title: "안전법 4지선다 20Q 실전 점검", desc: "5장 핵심 배점 실전 인출 확인", act: "mc:safety:20", btn: "안전법 20Q →" }
+  ]},
+  { date: "2027-01-12", dow: "화", wk: "2주차 · 안전법 5장 마무리 (영상·협의서·보안검색)", tasks: [
+    { tag: "📝 재풀이 · 25분", kind: "hot", title: "5장 기출 1~15번 · 26~40번 재풀이 (목표 34/40↑)", desc: "화차 제외 · 작업협의서 3자(작업책임자 X) · 액체폭발물 체크" },
+    { tag: "📘 개념 · 15분", kind: "", title: "약점 개념서 PDF 5쪽(§47/§48/§50·보안장비·시험기관) 정독", desc: "무임승차 §47·§50 모두 X · 방검/방탄/방폭담요 · 거짓 1차 90일" },
+    { tag: "🟡 3단계 · 35분", kind: "", title: "5강 상(관제·영상·준수·음주·위해물품) 3단계 초성맞추기", desc: "0.02 vs 0.03 · 작업협의서 3개월 · 위해물품 11종", act: "king:kw_5_1:3", btn: "5강 상 →" },
+    { tag: "🔥 보스 · 15분", kind: "hot", title: "9강 쌍둥이 킬러게임 복습 (망각 방지)", desc: "5장 위반행위와 9장 벌칙·과태료 한꺼번에 연결!", act: "sort:ks_9_twin", btn: "쌍둥이 →" }
+  ]},
+  { date: "2027-01-13", dow: "수", wk: "2주차 · 안전법 3장 후반(관제·현직·교육·정비) 박살!", tasks: [
+    { tag: "📝 재풀이 · 25분", kind: "hot", title: "3장 기출 26~40번(관제·현직·교육·정비) 집중 재풀이", desc: "지난번 5/15 → 이번에 13/15 이상 목표!" },
+    { tag: "📘 개념 · 20분", kind: "", title: "약점 개념서 PDF 2~3쪽(관제·안전/직무교육 비교표) 정독", desc: "관제 360/280/5년/비전임/40h · 당일 1회 · 안전교육 제외 4종" },
+    { tag: "🟡 3단계 · 35분", kind: "", title: "3강 하(실무수습·관제·현직·교육·정비기술자) 3단계", desc: "최초검사 · 직무 변경 10분의 3 · 정비 잔여 30일 · 원격 10h", act: "king:kw_3_2:3", btn: "3강 하 →" },
+    { tag: "📅 복습 · 15분", kind: "warn", title: "오늘의 간격반복(SRS) 대기 문항 비우기", desc: "망각 직전 문제들 10분 컷으로 방어!", act: "srs", btn: "SRS 복습 →" }
+  ]},
+  { date: "2027-01-14", dow: "목", wk: "2주차 · 안전법 3장 전반 + 🔥 내 오답 100% 정복", tasks: [
+    { tag: "📝 재풀이 · 25분", kind: "ok", title: "3장 기출 1~25번 빠르게 재풀이 (12·14·20번 집중)", desc: "전문인력 3명=적성만 · 별표8 관제 X · 실효 3년 기능면제 X!" },
+    { tag: "🔴 4단계 · 25분", kind: "", title: "3강 상(면허·신체·적성·훈련·시험·취소) 4단계 셀로판지", desc: "잘 알던 전반부는 4단계로 빠르게 유지", act: "king:kw_3_1:4", btn: "3강 상 →" },
+    { tag: "🔥 4단계 · 30분", kind: "hot", title: "🔥 내 오답 전체 16카드 4단계 셀로판지 무한반복", desc: "1·2·3·5·6장 45오답 전 구간 100% 인출 도전!", act: "king:kw_wrong_12356:4", btn: "오답 4단계 →" },
+    { tag: "🎯 실전 · 15분", kind: "ok", title: "안전법 4지선다 20Q 실전 점검", desc: "2주차 약점 복구 성과 확인", act: "mc:safety:20", btn: "안전법 20Q →" }
+  ]},
+  { date: "2027-01-15", dow: "금", wk: "2주차 · 안전법 1·2장 망각 차단 + 상습오답 정리", tasks: [
+    { tag: "📝 점검 · 20분", kind: "ok", title: "1장(04·10·13·15)·2장(06·19·24·30) 오답 8문항 재확인", desc: "이미 86% 구간! 틀렸던 8문제만 딱 집어 방어" },
+    { tag: "🔴 4단계 · 25분", kind: "", title: "1강 총칙 · 2강 안전관리체계 4단계 셀로판지 고속 훑기", desc: "동력차·철도에·투자공시 5월말·개과시이사·계산착오 임의취소", act: "king:kw_1:4", btn: "1강 4단계 →" },
+    { tag: "🔴 4단계 · 25분", kind: "", title: "2강 안전관리체계 4단계 셀로판지 고속 훑기", desc: "대통령령 딱 3곳 · 재산피해 5/10/20억 · 중상자 7일 이내", act: "king:kw_2:4", btn: "2강 4단계 →" },
+    { tag: "🔁 오답 · 20분", kind: "hot", title: "상습오답함(2회↑ 틀린 문제) 2연속 정답 졸업 도전!", desc: "반복해서 틀리는 함정만 집중 박멸", act: "repeat", btn: "상습오답 →" }
+  ]},
+  { date: "2027-01-16", dow: "토", wk: "2주차 총점검 · 중간 실전 모의고사 (D-14)", tasks: [
+    { tag: "🏆 모의 · 35분", kind: "hot", title: "부산교통공사 실전 40Q 모의고사 1회 (목표 82점↑)", desc: "안전법 60% · 철규 20% · 도규 20% 실제 배점 그대로!", act: "busanMock", btn: "모의고사 →" },
+    { tag: "🔍 분석 · 25분", kind: "warn", title: "모의고사 틀린 문항만 조문·해설 즉시 정리", desc: "여기서 틀린 게 남은 2주 최우선 공략 타깃!" },
+    { tag: "🎯 실전 · 15분", kind: "ok", title: "철규 4지선다 20Q 감각 유지", desc: "만점권 유지 점검", act: "mc:rail:20", btn: "철규 20Q →" },
+    { tag: "🎯 실전 · 15분", kind: "ok", title: "도규 4지선다 20Q 감각 유지", desc: "만점권 유지 점검", act: "mc:urban:20", btn: "도규 20Q →" }
+  ]},
+  { date: "2027-01-17", dow: "일", wk: "3주차 · 8장 보칙 완벽 고정 (D-13)", tasks: [
+    { tag: "📝 재풀이 · 20분", kind: "ok", title: "8장(보칙) 기출 20제 시간 재고 재풀이 (목표 18/20↑)", desc: "청문·위임·위탁·공무원의제·민감정보 100% 체크" },
+    { tag: "🔴 4단계 · 25분", kind: "", title: "8강 보칙 4단계 셀로판지 무한반복", desc: "비용의 지원·7일/20일/10일·신체검사기관 제외·교공 청문 위탁", act: "king:kw_8:4", btn: "8강 4단계 →" },
+    { tag: "🏛️ 분류 · 15분", kind: "ok", title: "8강 위임·위탁 6기관 + 청문 14호 연속 100% 도전", desc: "보칙 무조건 출제 2문제 확보!", act: "sort:ks_8_org", btn: "6기관 →" },
+    { tag: "📅 복습 · 15분", kind: "warn", title: "SRS 대기 복습 + 청문 분류게임 마무리", desc: "망각 곡선 차단!", act: "sort:ks_8_hear", btn: "청문 →" }
+  ]},
+  { date: "2027-01-18", dow: "월", wk: "3주차 · 9장 벌칙·과태료 완벽 고정 (D-12)", tasks: [
+    { tag: "📝 재풀이 · 25분", kind: "ok", title: "9장(벌칙) 기출 30제 시간 재고 재풀이 (목표 27/30↑)", desc: "상한 vs 별표 6(A·2A·3A) 헷갈리지 않고 즉답 확인" },
+    { tag: "🔴 4단계 · 30분", kind: "", title: "9강 벌칙·과태료 4단계 셀로판지 무한반복", desc: "이상 2곳(5년/7년) + 과태료 5단계·보목 3종·쌍둥이 비교", act: "king:kw_9:4", btn: "9강 4단계 →" },
+    { tag: "⛓️ 분류 · 15분", kind: "ok", title: "9강 징역·벌금 형량 분류게임", desc: "무기5↑·10년1억·5·3·2·1년·500만 벌금 1초 판별", act: "sort:ks_9_jail", btn: "형량게임 →" },
+    { tag: "💸 분류 · 15분", kind: "hot", title: "9강 과태료 5단계 + 쌍둥이 킬러게임", desc: "9장 출제 비중 1위 과태료 완전 마스터!", act: "sort:ks_9_fine", btn: "과태료 →" }
+  ]},
+  { date: "2027-01-19", dow: "화", wk: "3주차 · 철규 만점 굳히기 고속 회독 (D-11)", tasks: [
+    { tag: "📝 실전 · 25분", kind: "ok", title: "철규 기출 40제 25분 컷 실전 재풀이 (목표 38/40↑)", desc: "실제 시험 속도보다 빠르게 풀어 여유 시간 확보 훈련" },
+    { tag: "🔴 4단계 · 25분", kind: "", title: "철규 1부·2부 4단계 셀로판지 고속 점검", desc: "동운방퇴진·대향·텅레일·자연차통·권구·단지전령", act: "king:kw_r2:4", btn: "철규 2부 →" },
+    { tag: "🔴 4단계 · 20분", kind: "", title: "철규 3부(신호·수신호·전호) 4단계 셀로판지", desc: "종주부차·감속 상위등황·단선=정지·가거라 위아래", act: "king:kw_r3:4", btn: "철규 3부 →" },
+    { tag: "⚖️ 비교 · 15분", kind: "", title: "철규 vs 도규 비교표 전 항목 100% 점검", desc: "두 규칙 섞여 나올 때 감점 0점 만들기!", act: "compare", btn: "비교표 →" }
+  ]},
+  { date: "2027-01-20", dow: "수", wk: "3주차 · 도규 만점 굳히기 고속 회독 (D-10)", tasks: [
+    { tag: "📝 실전 · 25분", kind: "ok", title: "도규 기출 40제 25분 컷 실전 재풀이 (목표 38/40↑)", desc: "도규에서 만점 뽑아 안전법 부담 확 줄이기!" },
+    { tag: "🔴 4단계 · 25분", kind: "", title: "도규 1부·2부 4단계 셀로판지 고속 점검", desc: "60일·600m·추퇴무·자차·단지·백색완장·종주부 9종", act: "king:kw_u1:4", btn: "도규 1부 →" },
+    { tag: "🎯 실전 · 15분", kind: "ok", title: "도규 4지선다 20Q 실전 테스트", desc: "19~20/20 만점 감각 고정!", act: "mc:urban:20", btn: "도규 20Q →" },
+    { tag: "📅 복습 · 15분", kind: "warn", title: "오늘의 SRS 망각 방지 복습 완료", desc: "밀린 SRS 0개 유지!", act: "srs", btn: "SRS 복습 →" }
+  ]},
+  { date: "2027-01-21", dow: "목", wk: "3주차 · 안전법 3장 실전 고속 돌파 (D-9)", tasks: [
+    { tag: "📝 실전 · 30분", kind: "ok", title: "안전법 3장 기출 40제 25분 컷 재풀이 (목표 36/40↑)", desc: "1~25번 + 26~40번 합산 90% 이상 도전!" },
+    { tag: "🔴 4단계 · 25분", kind: "", title: "3강 하(관제·현직·교육·정비기술자) 4단계 무한반복", desc: "가장 많이 틀렸던 3장 후반부 완전 체화", act: "king:kw_3_2:4", btn: "3강 하 →" },
+    { tag: "🔥 4단계 · 20분", kind: "hot", title: "🔥 내 오답 전체 16카드 4단계 셀로판지", desc: "틀렸던 45문항 하나도 안 놓치기!", act: "king:kw_wrong_12356:4", btn: "오답 4단계 →" },
+    { tag: "🔁 오답 · 15분", kind: "hot", title: "상습오답함 졸업 도전", desc: "2연속 정답으로 상습오답 0개 만들기", act: "repeat", btn: "상습오답 →" }
+  ]},
+  { date: "2027-01-22", dow: "금", wk: "3주차 · 안전법 5·6장 실전 고속 돌파 (D-8)", tasks: [
+    { tag: "📝 실전 · 35분", kind: "ok", title: "안전법 5장(40제)·6장(20제) 오답 중심 고속 재풀이", desc: "위해물품·보안검색·6장 3대 보고제도 100% 확인" },
+    { tag: "🔴 4단계 · 25분", kind: "", title: "5강 하 · 6강 4단계 셀로판지 무한반복", desc: "5·6장 핵심 함정 1초 컷 훈련", act: "king:kw_6:4", btn: "6강 4단계 →" },
+    { tag: "🎯 실전 · 20분", kind: "ok", title: "안전법 4지선다 20Q 실전 테스트", desc: "안전법 85~90점대 안정권 진입 확인", act: "mc:safety:20", btn: "안전법 20Q →" },
+    { tag: "🌙 자기전 · 10분", kind: "warn", title: "2쪽 오답 치트시트 앞·뒷면 1회독", desc: "눈으로 45오답 + 빨간펜 교정 6선 훑기" }
+  ]},
+  { date: "2027-01-23", dow: "토", wk: "3주차 총점검 · D-7 실전 모의고사", tasks: [
+    { tag: "🏆 모의 · 35분", kind: "hot", title: "D-7 부산교통공사 실전 40Q 모의고사 (목표 88점↑)", desc: "실제 시험장처럼 타이머 켜고 한 번에 풀기!", act: "busanMock", btn: "모의고사 →" },
+    { tag: "🔥 킬러 · 20분", kind: "hot", title: "부교공 25~26 실제 복기 킬러팩 재도전", desc: "극악 함정 문제 방어력 최종 점검", act: "busanKiller", btn: "킬러팩 →" },
+    { tag: "🔁 오답 · 25분", kind: "hot", title: "상습오답함 & 힘들었던 챕터 집중 보강", desc: "D-7 기준 마지막으로 구멍난 개념 전수 메우기", act: "repeat", btn: "상습오답 →" },
+    { tag: "📋 정리 · 15분", kind: "warn", title: "2쪽 오답 치트시트 + 별표 8대장 치트시트 점검", desc: "남은 6일 동안 이것만 반복해서 볼 최종 자료 준비!" }
+  ]},
+  { date: "2027-01-24", dow: "일", wk: "4주차 파이널 · 새 공부 금지! 오답·4단계 굳히기 (D-6)", tasks: [
+    { tag: "🔥 4단계 · 25분", kind: "hot", title: "🔥 내 오답 16카드 4단계 셀로판지 100% 완주", desc: "막히는 카드 없이 한 번에 쭉 통과하기", act: "king:kw_wrong_12356:4", btn: "오답 4단계 →" },
+    { tag: "🔴 4단계 · 30분", kind: "", title: "안전법 1·2·3장 4단계 셀로판지 고속 훑기", desc: "모르는 카드만 체크해서 한 번 더 돌리기", act: "king:kw_3_2:4", btn: "3장 4단계 →" },
+    { tag: "🎯 실전 · 20분", kind: "ok", title: "안전법 4지선다 20Q 실전 감각 유지", desc: "빠르고 정확하게 선지 함정 골라내기", act: "mc:safety:20", btn: "안전법 20Q →" },
+    { tag: "📄 치트 · 15분", kind: "warn", title: "2쪽 오답 치트시트 앞면(빨간펜 교정 + 1·2·3장) 정독", desc: "소리 내어 읽으며 숫자·예외 100% 각인" }
+  ]},
+  { date: "2027-01-25", dow: "월", wk: "4주차 파이널 · 안전법 5·6·8·9장 총고정 (D-5)", tasks: [
+    { tag: "🔴 4단계 · 30분", kind: "", title: "안전법 5강·6강 4단계 셀로판지 고속 훑기", desc: "위해물품·작업협의서·보안검색·6장 3대 보고제도", act: "king:kw_5_2:4", btn: "5강 4단계 →" },
+    { tag: "🔴 4단계 · 30분", kind: "", title: "안전법 8강·9강 4단계 셀로판지 고속 훑기", desc: "청문·위임위탁·이상 2곳·과태료 30·60·90%", act: "king:kw_9:4", btn: "9강 4단계 →" },
+    { tag: "🔥 보스 · 15분", kind: "hot", title: "9강 징역 vs 과태료 쌍둥이 킬러게임", desc: "헷갈리는 경중 8가족 100% 즉답!", act: "sort:ks_9_twin", btn: "쌍둥이 →" },
+    { tag: "📄 치트 · 15분", kind: "warn", title: "2쪽 오답 치트시트 뒷면(5·6장 + 30초 10공식) 정독", desc: "6장 3대 보고 표 눈 감고 떠올려보기" }
+  ]},
+  { date: "2027-01-26", dow: "화", wk: "4주차 파이널 · 철규·도규 100점 최종 확인 (D-4)", tasks: [
+    { tag: "🔴 4단계 · 25분", kind: "", title: "철규 1~3부 4단계 셀로판지 고속 1회독", desc: "동운방퇴진·자연차통·권구·단지전령·종주부차·입환전호", act: "king:kw_r1:4", btn: "철규 4단계 →" },
+    { tag: "🎯 실전 · 15분", kind: "ok", title: "철규 4지선다 20Q 만점 체크", desc: "목표 19~20/20!", act: "mc:rail:20", btn: "철규 20Q →" },
+    { tag: "🔴 4단계 · 25분", kind: "", title: "도규 1~2부 4단계 셀로판지 고속 1회독", desc: "60일·600m·추퇴무·자차·단지·백색완장·종주부 9종", act: "king:kw_u2:4", btn: "도규 4단계 →" },
+    { tag: "🎯 실전 · 15분", kind: "ok", title: "도규 4지선다 20Q 만점 체크", desc: "목표 19~20/20!", act: "mc:urban:20", btn: "도규 20Q →" }
+  ]},
+  { date: "2027-01-27", dow: "수", wk: "4주차 파이널 · 마지막 실전 리허설 (D-3)", tasks: [
+    { tag: "🏆 모의 · 35분", kind: "hot", title: "파이널 부산교통공사 실전 40Q 모의고사 (목표 90점↑)", desc: "마지막 실전 리허설! 시간 배분·마킹 실수 점검", act: "busanMock", btn: "모의고사 →" },
+    { tag: "🔁 오답 · 20분", kind: "hot", title: "모의고사 오답 + 상습오답함 최종 졸업", desc: "틀린 것 1~2개만 딱 기억하고 가볍게 털어내기", act: "repeat", btn: "상습오답 →" },
+    { tag: "🏛️ 분류 · 10분", kind: "ok", title: "8강 위임·위탁 6기관 100% 점검", desc: "보칙 1문제 100% 확보", act: "sort:ks_8_org", btn: "6기관 →" },
+    { tag: "💸 분류 · 10분", kind: "ok", title: "9강 과태료 5단계 100% 점검", desc: "벌칙·과태료 100% 확보", act: "sort:ks_9_fine", btn: "과태료 →" }
+  ]},
+  { date: "2027-01-28", dow: "목", wk: "4주차 파이널 · 전 과목 초압축 점검 (D-2)", tasks: [
+    { tag: "🔥 4단계 · 25분", kind: "hot", title: "🔥 내 오답 16카드 4단계 100% 최종 통과", desc: "내 약점은 이제 내 강점! 가볍게 완주", act: "king:kw_wrong_12356:4", btn: "오답 4단계 →" },
+    { tag: "⚖️ 비교 · 15분", kind: "", title: "철규 vs 도규 비교표 최종 점검", desc: "용어·체계·폐색·신호 4대 축 1초 구분", act: "compare", btn: "비교표 →" },
+    { tag: "📄 치트 · 25분", kind: "warn", title: "2쪽 오답 치트시트 + 부교공 별표 8대장 치트시트 정독", desc: "시험장에 가져갈 종이 2~3장만 반복해서 눈에 익히기" },
+    { tag: "📅 복습 · 15분", kind: "ok", title: "남은 SRS 복습 0개로 깔끔하게 비우기", desc: "머릿속 깔끔하게 정리 완료!", act: "srs", btn: "SRS 복습 →" }
+  ]},
+  { date: "2027-01-29", dow: "금", wk: "D-1 시험 전날 · 가볍게 유지 & 컨디션 최우선!", tasks: [
+    { tag: "📄 치트 · 20분", kind: "warn", title: "2쪽 오답 치트시트 2회독 (절대 새로운 문제 풀지 않기!)", desc: "아는 걸 안 틀리는 날! 치트시트만 가볍게 눈도장" },
+    { tag: "🔥 4단계 · 15분", kind: "hot", title: "🔥 내 오답 1·2번(빨간펜 교정) & 15·16번(6장 보고) 확인", desc: "가장 억울하게 틀릴 뻔했던 6곳만 마지막 체크", act: "king:kw_wrong_12356:4", btn: "가볍게 →" },
+    { tag: "💸 5분 컷 · 10분", kind: "ok", title: "8장 청문 4호 + 9장 과태료(30·60·90%) 5분 훑기", desc: "운전·관제·위험물 2기관 / A·2A·3A 공식만 리마인드", act: "sort:ks_8_hear", btn: "5분 컷 →" },
+    { tag: "🎒 준비 · 10분", kind: "ok", title: "수험표·신분증·컴퓨터용 사인펜·수정테이프 챙기고 일찍 취침!", desc: "충분한 수면이 시험장 +10점입니다!" }
+  ]},
+  { date: "2027-01-30", dow: "토", wk: "🏆 D-DAY 시험 당일 · 합격 가즈아!!", tasks: [
+    { tag: "⚡ 30초 · 5분", kind: "warn", title: "시험장 입장 전 오답 치트시트 하단 10공식 1회독", desc: "두꺼운 책 펴지 말고 딱 2쪽 치트시트만 가볍게!" },
+    { tag: "👀 발문 · 필수", kind: "hot", title: "발문 함정 3가지 동그라미 치며 풀기", desc: "'옳은 것/옳지 않은 것' · '상한/1회 금액' · '이상/이하' 2번 확인!" },
+    { tag: "🚄 전략 · 필수", kind: "ok", title: "철규·도규에서 만점 뽑고 안전법 차분하게 고득점!", desc: "모르는 1~2문제에 흔들리지 말고 아는 문제 다 맞히면 무조건 합격!" },
+    { tag: "🏆 완주", kind: "ok", title: "그동안 정말 고생 많았습니다 — 당당하게 합격하세요!", desc: "160제 기출 + 45오답 완벽 교정 + 4주 완주, 이미 충분합니다!" }
+  ]}
+];
+
+let todoViewDate = null;
+let todoCalOpen = false;
+
+function getClampedTodoDate(dateKey) {
+  if (!dateKey) dateKey = getLocalDateKey(0);
+  const first = STUDY_PLAN_29D[0].date;
+  const last = STUDY_PLAN_29D[STUDY_PLAN_29D.length - 1].date;
+  if (dateKey < first) return first;
+  if (dateKey > last) return last;
+  return dateKey;
+}
+
+function getPlanDayObj(dateKey) {
+  const k = getClampedTodoDate(dateKey);
+  return STUDY_PLAN_29D.find(d => d.date === k) || STUDY_PLAN_29D[0];
+}
+
+function isPlanTaskDone(dateKey, idx) {
+  const rec = profile && profile.planDone && profile.planDone[`${dateKey}#${idx}`];
+  return !!(rec && rec.done);
+}
+
+function renderDailyTodoCard() {
+  const card = document.getElementById("dailyTodoCard");
+  if (!card) return;
+  const todayKey = getLocalDateKey(0);
+  if (!todoViewDate) todoViewDate = getClampedTodoDate(todayKey);
+  const day = getPlanDayObj(todoViewDate);
+  const dayIdx = STUDY_PLAN_29D.findIndex(d => d.date === day.date);
+
+  const [yy, mm, dd] = day.date.split("-").map(Number);
+  const dObj = new Date(yy, mm - 1, dd);
+  const exam = new Date(2027, 0, 30);
+  const diff = Math.round((exam.getTime() - dObj.getTime()) / 86400000);
+  const dTag = diff > 0 ? `D-${diff}` : (diff === 0 ? "D-DAY 🏆" : `D+${Math.abs(diff)}`);
+  const isRealToday = day.date === getClampedTodoDate(todayKey);
+
+  const datePill = document.getElementById("todoDatePill");
+  if (datePill) datePill.textContent = `${mm}/${dd}(${day.dow}) · ${dTag}${isRealToday ? " · 오늘" : ""}`;
+
+  let doneCnt = 0;
+  day.tasks.forEach((_, ti) => { if (isPlanTaskDone(day.date, ti)) doneCnt++; });
+  const progPill = document.getElementById("todoProgPill");
+  if (progPill) {
+    progPill.textContent = doneCnt === day.tasks.length ? `✅ ${doneCnt}/${day.tasks.length} 완료!` : `${doneCnt}/${day.tasks.length} 완료`;
+    progPill.classList.toggle("all-done", doneCnt === day.tasks.length);
+  }
+
+  const todayBtn = document.getElementById("btnTodoToday");
+  if (todayBtn) todayBtn.classList.toggle("active", isRealToday);
+  const calBtn = document.getElementById("btnTodoCal");
+  if (calBtn) calBtn.classList.toggle("active", todoCalOpen);
+
+  let totalTasks = 0, totalDone = 0;
+  STUDY_PLAN_29D.forEach(d => {
+    d.tasks.forEach((_, ti) => {
+      totalTasks++;
+      if (isPlanTaskDone(d.date, ti)) totalDone++;
+    });
+  });
+  const wkEl = document.getElementById("todoWeekTheme");
+  if (wkEl) wkEl.textContent = `Day ${dayIdx + 1}/${STUDY_PLAN_29D.length} · ${day.wk}`;
+  const ovEl = document.getElementById("todoOverallStat");
+  if (ovEl) ovEl.textContent = `전체 누적 ${totalDone}/${totalTasks} (${Math.round(totalDone / Math.max(1, totalTasks) * 100)}%)`;
+
+  const listEl = document.getElementById("todoTaskList");
+  if (listEl) {
+    listEl.innerHTML = day.tasks.map((t, ti) => {
+      const done = isPlanTaskDone(day.date, ti);
+      const actBtn = t.act
+        ? `<button type="button" class="todo-go-btn" onclick="runTodoAction('${escapeHtml(t.act)}')">${escapeHtml(t.btn || "시작 →")}</button>`
+        : "";
+      return `<div class="todo-item${done ? " done" : ""}">
+        <button type="button" class="todo-chk" onclick="toggleDailyTodoTask('${day.date}', ${ti})" aria-label="완료 체크">${done ? "✓" : ""}</button>
+        <div class="todo-body" onclick="toggleDailyTodoTask('${day.date}', ${ti})">
+          <div class="todo-top">
+            <span class="todo-tag ${t.kind || ""}">${escapeHtml(t.tag)}</span>
+            <span class="todo-title">${escapeHtml(t.title)}</span>
+          </div>
+          <div class="todo-desc">${escapeHtml(t.desc)}</div>
+        </div>
+        ${actBtn}
+      </div>`;
+    }).join("");
+  }
+
+  const calEl = document.getElementById("todoCalDrawer");
+  if (calEl) {
+    calEl.classList.toggle("hidden", !todoCalOpen);
+    if (todoCalOpen) {
+      const groups = [
+        { label: "🚀 워밍업 + 1주차 (1/2 ~ 1/9 · 철규·도규·8·9장)", days: STUDY_PLAN_29D.slice(0, 8) },
+        { label: "🔥 2주차 (1/10 ~ 1/16 · 안전법 6·5·3장 약점 복구 + 중간 모의)", days: STUDY_PLAN_29D.slice(8, 15) },
+        { label: "⚡ 3주차 (1/17 ~ 1/23 · 전 범위 고속 2회독 + D-7 모의)", days: STUDY_PLAN_29D.slice(15, 22) },
+        { label: "🏆 4주차 파이널 (1/24 ~ 1/30 · 치트시트 + 4단계 굳히기 → 합격)", days: STUDY_PLAN_29D.slice(22) }
+      ];
+      const clampedToday = getClampedTodoDate(todayKey);
+      calEl.innerHTML = groups.map(g => {
+        const btns = g.days.map(d => {
+          const [, m, dy] = d.date.split("-").map(Number);
+          let c = 0;
+          d.tasks.forEach((_, ti) => { if (isPlanTaskDone(d.date, ti)) c++; });
+          const full = c === d.tasks.length;
+          const cls = [
+            "todo-cal-day",
+            d.date === day.date ? "sel" : "",
+            d.date === clampedToday ? "is-today" : "",
+            full ? "complete" : ""
+          ].filter(Boolean).join(" ");
+          return `<button type="button" class="${cls}" onclick="jumpDailyTodoDate('${d.date}')">
+            <span class="cd-d">${m}/${dy}(${d.dow})</span>
+            <span class="cd-s">${full ? "✅ 완료" : `${c}/${d.tasks.length}`}</span>
+          </button>`;
+        }).join("");
+        return `<div class="todo-cal-week"><div class="todo-cal-wk-hd">${escapeHtml(g.label)}</div><div class="todo-cal-grid">${btns}</div></div>`;
+      }).join("");
+    }
+  }
+}
+
+function toggleDailyTodoTask(dateKey, idx) {
+  if (!profile.planDone) profile.planDone = {};
+  const k = `${dateKey}#${idx}`;
+  const next = !isPlanTaskDone(dateKey, idx);
+  profile.planDone[k] = { done: next, ts: Date.now() };
+  saveProfile(true);
+  renderDailyTodoCard();
+  if (next) {
+    const day = getPlanDayObj(dateKey);
+    const allDone = day.tasks.every((_, ti) => isPlanTaskDone(dateKey, ti));
+    playSfx("ok", allDone ? 4 : 2);
+  }
+}
+
+function shiftDailyTodoDay(delta) {
+  const cur = getPlanDayObj(todoViewDate);
+  const idx = STUDY_PLAN_29D.findIndex(d => d.date === cur.date);
+  const nextIdx = Math.max(0, Math.min(STUDY_PLAN_29D.length - 1, idx + delta));
+  todoViewDate = STUDY_PLAN_29D[nextIdx].date;
+  renderDailyTodoCard();
+}
+
+function jumpDailyTodoToday() {
+  todoViewDate = getClampedTodoDate(getLocalDateKey(0));
+  renderDailyTodoCard();
+}
+
+function jumpDailyTodoDate(dateKey) {
+  todoViewDate = getClampedTodoDate(dateKey);
+  renderDailyTodoCard();
+}
+
+function toggleTodoCalendar() {
+  todoCalOpen = !todoCalOpen;
+  renderDailyTodoCard();
+}
+
+function runTodoAction(act) {
+  if (!act) return;
+  if (act.startsWith("king:")) {
+    const [, sheetId, lvStr] = act.split(":");
+    const idx = KING_BLURT_DATA.findIndex(s => s.id === sheetId);
+    const lv = parseInt(lvStr, 10) || 3;
+    if (idx >= 0) startKingBlurtMode(idx, lv, false, 3, false);
+    return;
+  }
+  if (act.startsWith("mc:")) {
+    const [, law, cntStr] = act.split(":");
+    state.law = law || "all";
+    state.selectedSet = "all";
+    state.roundSize = parseInt(cntStr, 10) || 20;
+    startGame("mc");
+    return;
+  }
+  if (act.startsWith("sort:")) {
+    const modeId = act.slice(5);
+    startKingSort(modeId, false);
+    return;
+  }
+  if (act === "compare") { startCompareMode(); return; }
+  if (act === "srs") { startSrsReview(); return; }
+  if (act === "repeat") { startRepeatDrill(); return; }
+  if (act === "busanKiller") { startBusanKillerPack(); return; }
+  if (act === "busanMock") { startBusanMock(30); return; }
 }
 
 let dailyOpenOffset = null;
